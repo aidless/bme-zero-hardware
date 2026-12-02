@@ -62,3 +62,5 @@ data/negative/*
 !data/conformal/grouped_metrics.json
 
 !data/clintox_repair_metrics.json
+
+!data/clintox_legal_threshold_metrics.json

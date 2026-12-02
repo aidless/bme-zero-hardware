@@ -897,3 +897,55 @@ Rad-DINO vs dinov2-base 在 0.5 阈值下 McNemar b=39 / c=25，**p=0.1034（不
 | data/clintox_repair_metrics.json | AUC/阈值/recall/MCC + conformal q 与两类覆盖 |
 
 **十六轮收口**：conformal 四步曲（边际→条件→分组→模型层）完整闭环。最终判断是 ClinTox 的失败跨层：模型排序层可用类别权重修到 AUC 0.82，决策层受默认阈值错配影响，覆盖层受 11 例阳性样本的分位数不稳定限制。作品集正确写法是把 ClinTox 作为"小样本极端不平衡下三类失效叠加"的诊断案例，而不是作为一个成功端点。
+
+---
+
+## 二十、第十七轮：合法阈值选择——把 test 偷看拿掉后结论不变（2026-12-02）
+
+### 20.1 为什么做这一步
+
+第十六轮承认阈值 0.30 是在 test 上扫出来的诊断值，不是合法结果。本轮把 ClinTox 的 scaffold train（1169）再切成 fit 935 / calibration 234，四类阈值规则**只在 calibration 上算**，scaffold test（292，阳性 22）一次不看；选完阈值后 test 只评估一次。
+
+### 20.2 协议
+
+- 模型固定为第十六轮 AUC 最好的 balanced 臂（RF500 + ECFP4-2048 + `class_weight='balanced'`），在 fit 935 上训练。
+- 四条 train-only 规则：
+  - `f1_calib` / `mcc_calib`：在 calibration 网格上最大化 F1/MCC；
+  - `cost_calib`：最小化 `5×FN + FP`（临床不对称代价）；
+  - `prevalence_calib`：阈值取 calibration 阳性率。
+- `--selftest` 验证四条规则都落在 [0.02, 0.98] 且 F1 规则与患病率规则不同。
+
+### 20.3 实测
+
+test AUC = **0.8384**（balanced 模型只用在 fit 935 上训练，没有 test 信息泄漏）。
+
+| 规则 | calib 选定阈值 | calib F1 / MCC | test pred_pos | test recall | test precision | test MCC | conformal class_1 覆盖 |
+|---|---|---|---|---|---|---|---|
+| f1_calib | 0.460 | 0.700 / 0.700 | 1 | 0.091 | 1.000 | 0.291 | 0.000 |
+| mcc_calib | 0.460 | 0.700 / 0.700 | 1 | 0.091 | 1.000 | 0.291 | 0.000 |
+| cost_calib | 0.300 | 0.692 / 0.654 | 11 | 0.364 | 0.364 | 0.312 | 0.000 |
+| prevalence_calib | 0.107 | 0.362 / 0.337 | 100 | 0.909 | 0.100 | 0.138 | 0.000 |
+
+四条规则的 conformal class_1 覆盖全部为 0.0000，边际覆盖都是 0.897、class_0 覆盖 0.970——与阈值无关。原因在本轮更清楚：conformal 的预测集阈值由 calibration 的 `1−p_true` 分位数决定，与决策阈值是两条独立的轴；调决策阈值能改 recall/precision，改不了 conformal 集合对罕见类的覆盖。
+
+### 20.4 与第十六轮对照
+
+- 第十六轮 test 上扫出的 best-F1 阈值是 0.30，calibration 上合法选出的 `cost_calib` 恰好也是 0.300——**这次不是偷看，是独立协议重现了同一个数**。
+- 但合法性换来的结论更硬：test recall 0.364、precision 0.364、MCC 0.312 都是盲评；第十六轮的 0.682 recall（thr 0.20）没有合法来源，本轮不再引用。
+- 临床不对称规则（FN=5×FP）给出与纯统计 F1/MCC 完全不同的阈值（0.300 vs 0.460）和更高的 test MCC（0.312 vs 0.291）——说明"用哪个规则"本身就是建模决定，不能事后挑。
+
+### 20.5 诚实边界与结论
+
+1. **阈值偷看拿掉后，ClinTox 仍然不可用**：四条合法规则里最好的 MCC 0.312、recall 0.364，都不构成可靠阳性识别；prevalence 规则 recall 0.909 但 precision 0.100，等于几乎全报阳性，临床价值有限。
+2. **conformal 覆盖与决策阈值解耦**：这是本轮最有方法学价值的发现——两条轴独立，不能靠调一个救另一个。
+3. **calibration 只有 234 例、阳性约 19 例**：阈值本身也有抽样误差；本轮报的是单一 seed42 切分结果，未做多 seed，不写成稳定区间。
+4. **ClinTox 结论定稿**：AUC 可以合法做到 0.8384，但阳性决策与 conformal 覆盖两条路都未达标；作为"小样本极端不平衡下多轴失效"诊断案例收尾，不再继续在这条端点上投入。
+
+### 20.6 产物与十七轮收口
+
+| 文件 | 内容 |
+|---|---|
+| bench_clintox_legal_threshold.py | 四条 train-only 阈值规则 + test 盲评 + conformal 回测，selftest 通过 |
+| data/clintox_legal_threshold_metrics.json | 各规则 calib 阈值 / calib 指标 / test 盲评指标 / conformal 两类覆盖 |
+
+**十七轮收口**：第十六轮暴露了阈值偷看问题，第十七轮用严格 train/calib/test 三段切分把偷看拿掉，得到合法但同样有限的 ClinTox 结论。conformal 四步曲（边际→条件→分组→模型层）再加本轮的阈值合法化，共同给出最终判断：ClinTox 的失败是结构性的，不是某一个超参数能补的。

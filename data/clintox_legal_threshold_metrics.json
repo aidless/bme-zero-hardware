@@ -1,0 +1,289 @@
+{
+  "protocol": {
+    "goal": "legally select ClinTox positive decision threshold on train/calibration, evaluate test ONCE",
+    "split": "scaffold train(1169) -> fit(935)/calibration(234); scaffold test(292) untouched",
+    "model": "RF500 ECFP4-2048 class_weight='balanced' (round-16 best-AUC arm)",
+    "rules": [
+      "f1_calib",
+      "mcc_calib",
+      "cost_calib(FN=5*FP)",
+      "prevalence_calib"
+    ],
+    "no_test_peeking": true
+  },
+  "arms": {
+    "f1": {
+      "rule": "f1",
+      "threshold_calib_selected": 0.46,
+      "calib_metrics": {
+        "threshold": 0.46,
+        "pred_pos": 15,
+        "tp": 14,
+        "fp": 1,
+        "fn": 11,
+        "tn": 207,
+        "precision": 0.9333333333333333,
+        "recall": 0.56,
+        "f1": 0.7000000000000001,
+        "mcc": 0.7001179875023714
+      },
+      "test_diagnostic": {
+        "n_test": 146,
+        "marginal_set_coverage": 0.8972602739726028,
+        "set_class_coverage": {
+          "class_0": {
+            "n": 135,
+            "coverage": 0.9703703703703703
+          },
+          "class_1": {
+            "n": 11,
+            "coverage": 0.0
+          }
+        },
+        "hard_decision": {
+          "threshold": 0.46,
+          "pred_pos": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 10,
+          "tn": 135,
+          "precision": 1.0,
+          "recall": 0.09090909090909091,
+          "f1": 0.16666666666666669,
+          "mcc": 0.29092868272585615
+        }
+      },
+      "test_diagnostic_95": {
+        "n_test": 146,
+        "marginal_set_coverage": 0.9726027397260274,
+        "set_class_coverage": {
+          "class_0": {
+            "n": 135,
+            "coverage": 1.0
+          },
+          "class_1": {
+            "n": 11,
+            "coverage": 0.6363636363636364
+          }
+        },
+        "hard_decision": {
+          "threshold": 0.46,
+          "pred_pos": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 10,
+          "tn": 135,
+          "precision": 1.0,
+          "recall": 0.09090909090909091,
+          "f1": 0.16666666666666669,
+          "mcc": 0.29092868272585615
+        }
+      }
+    },
+    "mcc": {
+      "rule": "mcc",
+      "threshold_calib_selected": 0.46,
+      "calib_metrics": {
+        "threshold": 0.46,
+        "pred_pos": 15,
+        "tp": 14,
+        "fp": 1,
+        "fn": 11,
+        "tn": 207,
+        "precision": 0.9333333333333333,
+        "recall": 0.56,
+        "f1": 0.7000000000000001,
+        "mcc": 0.7001179875023714
+      },
+      "test_diagnostic": {
+        "n_test": 146,
+        "marginal_set_coverage": 0.8972602739726028,
+        "set_class_coverage": {
+          "class_0": {
+            "n": 135,
+            "coverage": 0.9703703703703703
+          },
+          "class_1": {
+            "n": 11,
+            "coverage": 0.0
+          }
+        },
+        "hard_decision": {
+          "threshold": 0.46,
+          "pred_pos": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 10,
+          "tn": 135,
+          "precision": 1.0,
+          "recall": 0.09090909090909091,
+          "f1": 0.16666666666666669,
+          "mcc": 0.29092868272585615
+        }
+      },
+      "test_diagnostic_95": {
+        "n_test": 146,
+        "marginal_set_coverage": 0.9726027397260274,
+        "set_class_coverage": {
+          "class_0": {
+            "n": 135,
+            "coverage": 1.0
+          },
+          "class_1": {
+            "n": 11,
+            "coverage": 0.6363636363636364
+          }
+        },
+        "hard_decision": {
+          "threshold": 0.46,
+          "pred_pos": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 10,
+          "tn": 135,
+          "precision": 1.0,
+          "recall": 0.09090909090909091,
+          "f1": 0.16666666666666669,
+          "mcc": 0.29092868272585615
+        }
+      }
+    },
+    "cost": {
+      "rule": "cost",
+      "threshold_calib_selected": 0.30000000000000004,
+      "calib_metrics": {
+        "threshold": 0.30000000000000004,
+        "pred_pos": 27,
+        "tp": 18,
+        "fp": 9,
+        "fn": 7,
+        "tn": 199,
+        "precision": 0.6666666666666666,
+        "recall": 0.72,
+        "f1": 0.6923076923076923,
+        "mcc": 0.6543379405194887
+      },
+      "test_diagnostic": {
+        "n_test": 146,
+        "marginal_set_coverage": 0.8972602739726028,
+        "set_class_coverage": {
+          "class_0": {
+            "n": 135,
+            "coverage": 0.9703703703703703
+          },
+          "class_1": {
+            "n": 11,
+            "coverage": 0.0
+          }
+        },
+        "hard_decision": {
+          "threshold": 0.30000000000000004,
+          "pred_pos": 11,
+          "tp": 4,
+          "fp": 7,
+          "fn": 7,
+          "tn": 128,
+          "precision": 0.36363636363636365,
+          "recall": 0.36363636363636365,
+          "f1": 0.36363636363636365,
+          "mcc": 0.3117845117845118
+        }
+      },
+      "test_diagnostic_95": {
+        "n_test": 146,
+        "marginal_set_coverage": 0.9726027397260274,
+        "set_class_coverage": {
+          "class_0": {
+            "n": 135,
+            "coverage": 1.0
+          },
+          "class_1": {
+            "n": 11,
+            "coverage": 0.6363636363636364
+          }
+        },
+        "hard_decision": {
+          "threshold": 0.30000000000000004,
+          "pred_pos": 11,
+          "tp": 4,
+          "fp": 7,
+          "fn": 7,
+          "tn": 128,
+          "precision": 0.36363636363636365,
+          "recall": 0.36363636363636365,
+          "f1": 0.36363636363636365,
+          "mcc": 0.3117845117845118
+        }
+      }
+    },
+    "prevalence": {
+      "rule": "prevalence",
+      "threshold_calib_selected": 0.1072961373390558,
+      "calib_metrics": {
+        "threshold": 0.1072961373390558,
+        "pred_pos": 102,
+        "tp": 23,
+        "fp": 79,
+        "fn": 2,
+        "tn": 129,
+        "precision": 0.22549019607843138,
+        "recall": 0.92,
+        "f1": 0.36220472440944884,
+        "mcc": 0.33698792052110127
+      },
+      "test_diagnostic": {
+        "n_test": 146,
+        "marginal_set_coverage": 0.8972602739726028,
+        "set_class_coverage": {
+          "class_0": {
+            "n": 135,
+            "coverage": 0.9703703703703703
+          },
+          "class_1": {
+            "n": 11,
+            "coverage": 0.0
+          }
+        },
+        "hard_decision": {
+          "threshold": 0.1072961373390558,
+          "pred_pos": 100,
+          "tp": 10,
+          "fp": 90,
+          "fn": 1,
+          "tn": 45,
+          "precision": 0.1,
+          "recall": 0.9090909090909091,
+          "f1": 0.1801801801801802,
+          "mcc": 0.13774008863003637
+        }
+      },
+      "test_diagnostic_95": {
+        "n_test": 146,
+        "marginal_set_coverage": 0.9726027397260274,
+        "set_class_coverage": {
+          "class_0": {
+            "n": 135,
+            "coverage": 1.0
+          },
+          "class_1": {
+            "n": 11,
+            "coverage": 0.6363636363636364
+          }
+        },
+        "hard_decision": {
+          "threshold": 0.1072961373390558,
+          "pred_pos": 100,
+          "tp": 10,
+          "fp": 90,
+          "fn": 1,
+          "tn": 45,
+          "precision": 0.1,
+          "recall": 0.9090909090909091,
+          "f1": 0.1801801801801802,
+          "mcc": 0.13774008863003637
+        }
+      }
+    }
+  },
+  "train_test_auc": 0.8383838383838385
+}
