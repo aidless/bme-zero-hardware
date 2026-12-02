@@ -1,0 +1,243 @@
+{
+  "protocol": {
+    "goal": "restore ClinTox positive-class prediction via model-layer class weighting",
+    "features": "ECFP4-2048 (same as all prior molecular arms)",
+    "split": "DeepChem-style scaffold split, zero overlap (same as bench_mol_clintox.py)",
+    "n_train": 1169,
+    "n_test": 292,
+    "n_pos_train": 81,
+    "n_pos_test": 22,
+    "note": "threshold sweep evaluated on TEST for diagnosis only -- not a valid selection protocol; flagged as exploratory"
+  },
+  "arms": {
+    "baseline": {
+      "auc": 0.7236531986531985,
+      "thresholds": [
+        {
+          "threshold": 0.5,
+          "pred_pos": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 22,
+          "tn": 270,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "mcc": 0.0
+        },
+        {
+          "threshold": 0.3,
+          "pred_pos": 4,
+          "tp": 2,
+          "fp": 2,
+          "fn": 20,
+          "tn": 268,
+          "precision": 0.5,
+          "recall": 0.09090909090909091,
+          "f1": 0.15384615384615385,
+          "mcc": 0.18961042621620655
+        },
+        {
+          "threshold": 0.2,
+          "pred_pos": 12,
+          "tp": 5,
+          "fp": 7,
+          "fn": 17,
+          "tn": 263,
+          "precision": 0.4166666666666667,
+          "recall": 0.22727272727272727,
+          "f1": 0.29411764705882354,
+          "mcc": 0.26771229582620965
+        },
+        {
+          "threshold": 0.1,
+          "pred_pos": 52,
+          "tp": 10,
+          "fp": 42,
+          "fn": 12,
+          "tn": 228,
+          "precision": 0.19230769230769232,
+          "recall": 0.45454545454545453,
+          "f1": 0.27027027027027023,
+          "mcc": 0.2062730291350824
+        },
+        {
+          "threshold": 0.05,
+          "pred_pos": 156,
+          "tp": 17,
+          "fp": 139,
+          "fn": 5,
+          "tn": 131,
+          "precision": 0.10897435897435898,
+          "recall": 0.7727272727272727,
+          "f1": 0.19101123595505615,
+          "mcc": 0.13646893094754275
+        }
+      ],
+      "best_f1_threshold": 0.2
+    },
+    "balanced": {
+      "auc": 0.8184343434343434,
+      "thresholds": [
+        {
+          "threshold": 0.5,
+          "pred_pos": 3,
+          "tp": 1,
+          "fp": 2,
+          "fn": 21,
+          "tn": 268,
+          "precision": 0.3333333333333333,
+          "recall": 0.045454545454545456,
+          "f1": 0.08,
+          "mcc": 0.09958769210241354
+        },
+        {
+          "threshold": 0.3,
+          "pred_pos": 25,
+          "tp": 8,
+          "fp": 17,
+          "fn": 14,
+          "tn": 253,
+          "precision": 0.32,
+          "recall": 0.36363636363636365,
+          "f1": 0.3404255319148936,
+          "mcc": 0.2836368130871436
+        },
+        {
+          "threshold": 0.2,
+          "pred_pos": 74,
+          "tp": 15,
+          "fp": 59,
+          "fn": 7,
+          "tn": 211,
+          "precision": 0.20270270270270271,
+          "recall": 0.6818181818181818,
+          "f1": 0.3125,
+          "mcc": 0.2811325296350201
+        },
+        {
+          "threshold": 0.1,
+          "pred_pos": 192,
+          "tp": 21,
+          "fp": 171,
+          "fn": 1,
+          "tn": 99,
+          "precision": 0.109375,
+          "recall": 0.9545454545454546,
+          "f1": 0.19626168224299065,
+          "mcc": 0.17866296355275915
+        },
+        {
+          "threshold": 0.05,
+          "pred_pos": 267,
+          "tp": 21,
+          "fp": 246,
+          "fn": 1,
+          "tn": 24,
+          "precision": 0.07865168539325842,
+          "recall": 0.9545454545454546,
+          "f1": 0.1453287197231834,
+          "mcc": 0.04097329102826599
+        }
+      ],
+      "best_f1_threshold": 0.3
+    },
+    "balanced_subsample": {
+      "auc": 0.8229797979797981,
+      "thresholds": [
+        {
+          "threshold": 0.5,
+          "pred_pos": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 22,
+          "tn": 270,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "mcc": 0.0
+        },
+        {
+          "threshold": 0.3,
+          "pred_pos": 6,
+          "tp": 4,
+          "fp": 2,
+          "fn": 18,
+          "tn": 268,
+          "precision": 0.6666666666666666,
+          "recall": 0.18181818181818182,
+          "f1": 0.28571428571428575,
+          "mcc": 0.3244949117030807
+        },
+        {
+          "threshold": 0.2,
+          "pred_pos": 12,
+          "tp": 5,
+          "fp": 7,
+          "fn": 17,
+          "tn": 263,
+          "precision": 0.4166666666666667,
+          "recall": 0.22727272727272727,
+          "f1": 0.29411764705882354,
+          "mcc": 0.26771229582620965
+        },
+        {
+          "threshold": 0.1,
+          "pred_pos": 85,
+          "tp": 17,
+          "fp": 68,
+          "fn": 5,
+          "tn": 202,
+          "precision": 0.2,
+          "recall": 0.7727272727272727,
+          "f1": 0.31775700934579443,
+          "mcc": 0.3026442668709929
+        },
+        {
+          "threshold": 0.05,
+          "pred_pos": 189,
+          "tp": 21,
+          "fp": 168,
+          "fn": 1,
+          "tn": 102,
+          "precision": 0.1111111111111111,
+          "recall": 0.9545454545454546,
+          "f1": 0.1990521327014218,
+          "mcc": 0.18357114272864625
+        }
+      ],
+      "best_f1_threshold": 0.1
+    }
+  },
+  "conformal_80": {
+    "marginal": 0.9041095890410958,
+    "mean_set_size": 0.9726027397260274,
+    "by_true": {
+      "class_0": {
+        "n": 135,
+        "coverage": 0.9777777777777777
+      },
+      "class_1": {
+        "n": 11,
+        "coverage": 0.0
+      }
+    },
+    "q": 0.388
+  },
+  "conformal_95": {
+    "marginal": 0.958904109589041,
+    "mean_set_size": 1.1369863013698631,
+    "by_true": {
+      "class_0": {
+        "n": 135,
+        "coverage": 1.0
+      },
+      "class_1": {
+        "n": 11,
+        "coverage": 0.45454545454545453
+      }
+    },
+    "q": 0.754
+  },
+  "selected_arm_for_conformal": "balanced"
+}
