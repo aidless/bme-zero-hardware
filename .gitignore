@@ -58,3 +58,5 @@ data/negative/*
 !data/conformal/conformal_metrics.json
 
 !data/conformal/conditional_metrics.json
+
+!data/conformal/grouped_metrics.json

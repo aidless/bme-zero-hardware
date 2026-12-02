@@ -1,0 +1,1125 @@
+{
+  "protocol": {
+    "scope": "group-conditional (Mondrian) conformal vs global baseline",
+    "groups": "pred = argmax(probs), legal at test time; true = true label, oracle ceiling only",
+    "min_group": 10,
+    "subgroup_floor": "nominal - 0.10",
+    "seed": 42
+  },
+  "arms": {
+    "alpha_0.1": {
+      "imaging_raddino": {
+        "global": {
+          "marginal_coverage": 0.9166666666666666,
+          "by_true_label": {
+            "class_0": {
+              "n": 107,
+              "coverage": 0.7663551401869159
+            },
+            "class_1": {
+              "n": 205,
+              "coverage": 0.9951219512195122
+            }
+          },
+          "collapsed": [
+            "class_0"
+          ],
+          "conditional_ok": false
+        },
+        "mondrian_pred": {
+          "group_by": "pred",
+          "alpha": 0.1,
+          "nominal": 0.9,
+          "floor": 0.8,
+          "marginal_coverage": 0.8942307692307693,
+          "mean_set_size": 1.0032051282051282,
+          "empty_rate": 0.028846153846153848,
+          "q_map": {
+            "0": 0.2580481767654419,
+            "1": 0.9280975461006165
+          },
+          "global_q": 0.7981499433517456,
+          "fallback_groups": {},
+          "by_true_label": {
+            "class_0": {
+              "n": 107,
+              "coverage": 0.7009345794392523
+            },
+            "class_1": {
+              "n": 205,
+              "coverage": 0.9951219512195122
+            }
+          },
+          "by_pred_group": {
+            "pred_0": {
+              "n": 82,
+              "coverage": 0.8780487804878049
+            },
+            "pred_1": {
+              "n": 230,
+              "coverage": 0.9
+            }
+          },
+          "collapsed": [
+            "class_0"
+          ],
+          "conditional_ok": false
+        },
+        "mondrian_true_oracle": {
+          "group_by": "true",
+          "alpha": 0.1,
+          "nominal": 0.9,
+          "floor": 0.8,
+          "marginal_coverage": 0.8814102564102564,
+          "mean_set_size": 1.080128205128205,
+          "empty_rate": 0.08012820512820513,
+          "q_map": {
+            "0": 0.9963127970695496,
+            "1": 0.0013840198516845703
+          },
+          "global_q": 0.7981499433517456,
+          "fallback_groups": {},
+          "by_true_label": {
+            "class_0": {
+              "n": 107,
+              "coverage": 0.8878504672897196
+            },
+            "class_1": {
+              "n": 205,
+              "coverage": 0.8780487804878049
+            }
+          },
+          "by_pred_group": {
+            "pred_0": {
+              "n": 107,
+              "coverage": 0.8878504672897196
+            },
+            "pred_1": {
+              "n": 205,
+              "coverage": 0.8780487804878049
+            }
+          },
+          "collapsed": [],
+          "conditional_ok": true
+        }
+      },
+      "imaging_resnet18": {
+        "global": {
+          "marginal_coverage": 0.9166666666666666,
+          "by_true_label": {
+            "class_0": {
+              "n": 107,
+              "coverage": 0.7757009345794392
+            },
+            "class_1": {
+              "n": 205,
+              "coverage": 0.9902439024390244
+            }
+          },
+          "collapsed": [
+            "class_0"
+          ],
+          "conditional_ok": false
+        },
+        "mondrian_pred": {
+          "group_by": "pred",
+          "alpha": 0.1,
+          "nominal": 0.9,
+          "floor": 0.8,
+          "marginal_coverage": 0.9294871794871795,
+          "mean_set_size": 1.1314102564102564,
+          "empty_rate": 0.0,
+          "q_map": {
+            "0": 0.42481517791748047,
+            "1": 0.998156726360321
+          },
+          "global_q": 0.9903027415275574,
+          "fallback_groups": {},
+          "by_true_label": {
+            "class_0": {
+              "n": 107,
+              "coverage": 0.822429906542056
+            },
+            "class_1": {
+              "n": 205,
+              "coverage": 0.9853658536585366
+            }
+          },
+          "by_pred_group": {
+            "pred_0": {
+              "n": 71,
+              "coverage": 0.9577464788732394
+            },
+            "pred_1": {
+              "n": 241,
+              "coverage": 0.921161825726141
+            }
+          },
+          "collapsed": [],
+          "conditional_ok": true
+        },
+        "mondrian_true_oracle": {
+          "group_by": "true",
+          "alpha": 0.1,
+          "nominal": 0.9,
+          "floor": 0.8,
+          "marginal_coverage": 0.8974358974358975,
+          "mean_set_size": 1.1474358974358974,
+          "empty_rate": 0.05128205128205128,
+          "q_map": {
+            "0": 0.9997753500938416,
+            "1": 0.010972976684570312
+          },
+          "global_q": 0.9903027415275574,
+          "fallback_groups": {},
+          "by_true_label": {
+            "class_0": {
+              "n": 107,
+              "coverage": 0.8691588785046729
+            },
+            "class_1": {
+              "n": 205,
+              "coverage": 0.9121951219512195
+            }
+          },
+          "by_pred_group": {
+            "pred_0": {
+              "n": 107,
+              "coverage": 0.8691588785046729
+            },
+            "pred_1": {
+              "n": 205,
+              "coverage": 0.9121951219512195
+            }
+          },
+          "collapsed": [],
+          "conditional_ok": true
+        }
+      },
+      "imaging_dinov2": {
+        "global": {
+          "marginal_coverage": 0.9423076923076923,
+          "by_true_label": {
+            "class_0": {
+              "n": 107,
+              "coverage": 0.8411214953271028
+            },
+            "class_1": {
+              "n": 205,
+              "coverage": 0.9951219512195122
+            }
+          },
+          "collapsed": [],
+          "conditional_ok": true
+        },
+        "mondrian_pred": {
+          "group_by": "pred",
+          "alpha": 0.1,
+          "nominal": 0.9,
+          "floor": 0.8,
+          "marginal_coverage": 0.9262820512820513,
+          "mean_set_size": 1.0705128205128205,
+          "empty_rate": 0.016025641025641024,
+          "q_map": {
+            "0": 0.3231666684150696,
+            "1": 0.9950681924819946
+          },
+          "global_q": 0.9745683670043945,
+          "fallback_groups": {},
+          "by_true_label": {
+            "class_0": {
+              "n": 107,
+              "coverage": 0.8317757009345794
+            },
+            "class_1": {
+              "n": 205,
+              "coverage": 0.975609756097561
+            }
+          },
+          "by_pred_group": {
+            "pred_0": {
+              "n": 82,
+              "coverage": 0.9146341463414634
+            },
+            "pred_1": {
+              "n": 230,
+              "coverage": 0.9304347826086956
+            }
+          },
+          "collapsed": [],
+          "conditional_ok": true
+        },
+        "mondrian_true_oracle": {
+          "group_by": "true",
+          "alpha": 0.1,
+          "nominal": 0.9,
+          "floor": 0.8,
+          "marginal_coverage": 0.8974358974358975,
+          "mean_set_size": 1.1314102564102564,
+          "empty_rate": 0.0673076923076923,
+          "q_map": {
+            "0": 0.9998273253440857,
+            "1": 0.003762960433959961
+          },
+          "global_q": 0.9745683670043945,
+          "fallback_groups": {},
+          "by_true_label": {
+            "class_0": {
+              "n": 107,
+              "coverage": 0.897196261682243
+            },
+            "class_1": {
+              "n": 205,
+              "coverage": 0.8975609756097561
+            }
+          },
+          "by_pred_group": {
+            "pred_0": {
+              "n": 107,
+              "coverage": 0.897196261682243
+            },
+            "pred_1": {
+              "n": 205,
+              "coverage": 0.8975609756097561
+            }
+          },
+          "collapsed": [],
+          "conditional_ok": true
+        }
+      },
+      "mol_bbbp": {
+        "global": {
+          "marginal_coverage": 0.9040404040404041,
+          "by_true_label": {
+            "class_0": {
+              "n": 35,
+              "coverage": 0.4857142857142857
+            },
+            "class_1": {
+              "n": 163,
+              "coverage": 0.9938650306748467
+            }
+          },
+          "collapsed": [
+            "class_0"
+          ],
+          "conditional_ok": false
+        },
+        "mondrian_pred": {
+          "group_by": "pred",
+          "alpha": 0.1,
+          "nominal": 0.9,
+          "floor": 0.8,
+          "marginal_coverage": 0.9040404040404041,
+          "mean_set_size": 1.1363636363636365,
+          "empty_rate": 0.0,
+          "q_map": {
+            "0": 0.97,
+            "1": 0.688
+          },
+          "global_q": 0.722,
+          "fallback_groups": {},
+          "by_true_label": {
+            "class_0": {
+              "n": 35,
+              "coverage": 0.45714285714285713
+            },
+            "class_1": {
+              "n": 163,
+              "coverage": 1.0
+            }
+          },
+          "by_pred_group": {
+            "pred_0": {
+              "n": 13,
+              "coverage": 1.0
+            },
+            "pred_1": {
+              "n": 185,
+              "coverage": 0.8972972972972973
+            }
+          },
+          "collapsed": [
+            "class_0"
+          ],
+          "conditional_ok": false
+        },
+        "mondrian_true_oracle": {
+          "group_by": "true",
+          "alpha": 0.1,
+          "nominal": 0.9,
+          "floor": 0.8,
+          "marginal_coverage": 0.9545454545454546,
+          "mean_set_size": 1.1363636363636365,
+          "empty_rate": 0.03535353535353535,
+          "q_map": {
+            "0": 0.938,
+            "1": 0.34633333333333327
+          },
+          "global_q": 0.722,
+          "fallback_groups": {},
+          "by_true_label": {
+            "class_0": {
+              "n": 35,
+              "coverage": 0.9714285714285714
+            },
+            "class_1": {
+              "n": 163,
+              "coverage": 0.950920245398773
+            }
+          },
+          "by_pred_group": {
+            "pred_0": {
+              "n": 35,
+              "coverage": 0.9714285714285714
+            },
+            "pred_1": {
+              "n": 163,
+              "coverage": 0.950920245398773
+            }
+          },
+          "collapsed": [],
+          "conditional_ok": true
+        }
+      },
+      "mol_bace": {
+        "global": {
+          "marginal_coverage": 0.9006622516556292,
+          "by_true_label": {
+            "class_0": {
+              "n": 99,
+              "coverage": 0.9393939393939394
+            },
+            "class_1": {
+              "n": 52,
+              "coverage": 0.8269230769230769
+            }
+          },
+          "collapsed": [],
+          "conditional_ok": true
+        },
+        "mondrian_pred": {
+          "group_by": "pred",
+          "alpha": 0.1,
+          "nominal": 0.9,
+          "floor": 0.8,
+          "marginal_coverage": 0.9337748344370861,
+          "mean_set_size": 1.304635761589404,
+          "empty_rate": 0.0,
+          "q_map": {
+            "0": 0.654,
+            "1": 0.866
+          },
+          "global_q": 0.6646666666666666,
+          "fallback_groups": {},
+          "by_true_label": {
+            "class_0": {
+              "n": 99,
+              "coverage": 0.98989898989899
+            },
+            "class_1": {
+              "n": 52,
+              "coverage": 0.8269230769230769
+            }
+          },
+          "by_pred_group": {
+            "pred_0": {
+              "n": 103,
+              "coverage": 0.912621359223301
+            },
+            "pred_1": {
+              "n": 48,
+              "coverage": 0.9791666666666666
+            }
+          },
+          "collapsed": [],
+          "conditional_ok": true
+        },
+        "mondrian_true_oracle": {
+          "group_by": "true",
+          "alpha": 0.1,
+          "nominal": 0.9,
+          "floor": 0.8,
+          "marginal_coverage": 0.8940397350993378,
+          "mean_set_size": 1.1986754966887416,
+          "empty_rate": 0.0,
+          "q_map": {
+            "0": 0.5303333333333333,
+            "1": 0.7785
+          },
+          "global_q": 0.6646666666666666,
+          "fallback_groups": {},
+          "by_true_label": {
+            "class_0": {
+              "n": 99,
+              "coverage": 0.898989898989899
+            },
+            "class_1": {
+              "n": 52,
+              "coverage": 0.8846153846153846
+            }
+          },
+          "by_pred_group": {
+            "pred_0": {
+              "n": 99,
+              "coverage": 0.898989898989899
+            },
+            "pred_1": {
+              "n": 52,
+              "coverage": 0.8846153846153846
+            }
+          },
+          "collapsed": [],
+          "conditional_ok": true
+        }
+      },
+      "mol_clintox": {
+        "global": {
+          "marginal_coverage": 0.8972602739726028,
+          "by_true_label": {
+            "class_0": {
+              "n": 135,
+              "coverage": 0.9703703703703703
+            },
+            "class_1": {
+              "n": 11,
+              "coverage": 0.0
+            }
+          },
+          "collapsed": [
+            "class_1"
+          ],
+          "conditional_ok": false
+        },
+        "mondrian_pred": {
+          "group_by": "pred",
+          "alpha": 0.1,
+          "nominal": 0.9,
+          "floor": 0.8,
+          "marginal_coverage": 0.8972602739726028,
+          "mean_set_size": 0.952054794520548,
+          "empty_rate": 0.04794520547945205,
+          "q_map": {
+            "0": 0.20799999999999996
+          },
+          "global_q": 0.20799999999999996,
+          "fallback_groups": {},
+          "by_true_label": {
+            "class_0": {
+              "n": 135,
+              "coverage": 0.9703703703703703
+            },
+            "class_1": {
+              "n": 11,
+              "coverage": 0.0
+            }
+          },
+          "by_pred_group": {
+            "pred_0": {
+              "n": 146,
+              "coverage": 0.8972602739726028
+            }
+          },
+          "collapsed": [
+            "class_1"
+          ],
+          "conditional_ok": false
+        },
+        "mondrian_true_oracle": {
+          "group_by": "true",
+          "alpha": 0.1,
+          "nominal": 0.9,
+          "floor": 0.8,
+          "marginal_coverage": 0.8424657534246576,
+          "mean_set_size": 0.9178082191780822,
+          "empty_rate": 0.136986301369863,
+          "q_map": {
+            "0": 0.11599999999999999,
+            "1": 0.962
+          },
+          "global_q": 0.20799999999999996,
+          "fallback_groups": {},
+          "by_true_label": {
+            "class_0": {
+              "n": 135,
+              "coverage": 0.8518518518518519
+            },
+            "class_1": {
+              "n": 11,
+              "coverage": 0.7272727272727273
+            }
+          },
+          "by_pred_group": {
+            "pred_0": {
+              "n": 135,
+              "coverage": 0.8518518518518519
+            },
+            "pred_1": {
+              "n": 11,
+              "coverage": 0.7272727272727273
+            }
+          },
+          "collapsed": [
+            "class_1",
+            "pred_1"
+          ],
+          "conditional_ok": false
+        }
+      }
+    },
+    "alpha_0.05": {
+      "imaging_raddino": {
+        "global": {
+          "marginal_coverage": 0.9551282051282052,
+          "by_true_label": {
+            "class_0": {
+              "n": 107,
+              "coverage": 0.8691588785046729
+            },
+            "class_1": {
+              "n": 205,
+              "coverage": 1.0
+            }
+          },
+          "collapsed": [],
+          "conditional_ok": true
+        },
+        "mondrian_pred": {
+          "group_by": "pred",
+          "alpha": 0.05,
+          "nominal": 0.95,
+          "floor": 0.85,
+          "marginal_coverage": 0.9711538461538461,
+          "mean_set_size": 1.1506410256410255,
+          "empty_rate": 0.003205128205128205,
+          "q_map": {
+            "0": 0.4910780191421509,
+            "1": 0.9997058510780334
+          },
+          "global_q": 0.9908484220504761,
+          "fallback_groups": {},
+          "by_true_label": {
+            "class_0": {
+              "n": 107,
+              "coverage": 0.9252336448598131
+            },
+            "class_1": {
+              "n": 205,
+              "coverage": 0.9951219512195122
+            }
+          },
+          "by_pred_group": {
+            "pred_0": {
+              "n": 82,
+              "coverage": 0.975609756097561
+            },
+            "pred_1": {
+              "n": 230,
+              "coverage": 0.9695652173913043
+            }
+          },
+          "collapsed": [],
+          "conditional_ok": true
+        },
+        "mondrian_true_oracle": {
+          "group_by": "true",
+          "alpha": 0.05,
+          "nominal": 0.95,
+          "floor": 0.85,
+          "marginal_coverage": 0.9455128205128205,
+          "mean_set_size": 1.2115384615384615,
+          "empty_rate": 0.035256410256410256,
+          "q_map": {
+            "0": 0.9999282360076904,
+            "1": 0.03937864303588867
+          },
+          "global_q": 0.9908484220504761,
+          "fallback_groups": {},
+          "by_true_label": {
+            "class_0": {
+              "n": 107,
+              "coverage": 0.9439252336448598
+            },
+            "class_1": {
+              "n": 205,
+              "coverage": 0.9463414634146341
+            }
+          },
+          "by_pred_group": {
+            "pred_0": {
+              "n": 107,
+              "coverage": 0.9439252336448598
+            },
+            "pred_1": {
+              "n": 205,
+              "coverage": 0.9463414634146341
+            }
+          },
+          "collapsed": [],
+          "conditional_ok": true
+        }
+      },
+      "imaging_resnet18": {
+        "global": {
+          "marginal_coverage": 0.9423076923076923,
+          "by_true_label": {
+            "class_0": {
+              "n": 107,
+              "coverage": 0.8317757009345794
+            },
+            "class_1": {
+              "n": 205,
+              "coverage": 1.0
+            }
+          },
+          "collapsed": [
+            "class_0"
+          ],
+          "conditional_ok": false
+        },
+        "mondrian_pred": {
+          "group_by": "pred",
+          "alpha": 0.05,
+          "nominal": 0.95,
+          "floor": 0.85,
+          "marginal_coverage": 0.9487179487179487,
+          "mean_set_size": 1.2564102564102564,
+          "empty_rate": 0.0,
+          "q_map": {
+            "0": 0.9576040506362915,
+            "1": 0.9999191761016846
+          },
+          "global_q": 0.9995037317276001,
+          "fallback_groups": {},
+          "by_true_label": {
+            "class_0": {
+              "n": 107,
+              "coverage": 0.8785046728971962
+            },
+            "class_1": {
+              "n": 205,
+              "coverage": 0.9853658536585366
+            }
+          },
+          "by_pred_group": {
+            "pred_0": {
+              "n": 71,
+              "coverage": 0.9577464788732394
+            },
+            "pred_1": {
+              "n": 241,
+              "coverage": 0.946058091286307
+            }
+          },
+          "collapsed": [],
+          "conditional_ok": true
+        },
+        "mondrian_true_oracle": {
+          "group_by": "true",
+          "alpha": 0.05,
+          "nominal": 0.95,
+          "floor": 0.85,
+          "marginal_coverage": 0.9455128205128205,
+          "mean_set_size": 1.2371794871794872,
+          "empty_rate": 0.016025641025641024,
+          "q_map": {
+            "0": 0.999994158744812,
+            "1": 0.09360861778259277
+          },
+          "global_q": 0.9995037317276001,
+          "fallback_groups": {},
+          "by_true_label": {
+            "class_0": {
+              "n": 107,
+              "coverage": 0.9158878504672897
+            },
+            "class_1": {
+              "n": 205,
+              "coverage": 0.9609756097560975
+            }
+          },
+          "by_pred_group": {
+            "pred_0": {
+              "n": 107,
+              "coverage": 0.9158878504672897
+            },
+            "pred_1": {
+              "n": 205,
+              "coverage": 0.9609756097560975
+            }
+          },
+          "collapsed": [],
+          "conditional_ok": true
+        }
+      },
+      "imaging_dinov2": {
+        "global": {
+          "marginal_coverage": 0.9615384615384616,
+          "by_true_label": {
+            "class_0": {
+              "n": 107,
+              "coverage": 0.8878504672897196
+            },
+            "class_1": {
+              "n": 205,
+              "coverage": 1.0
+            }
+          },
+          "collapsed": [],
+          "conditional_ok": true
+        },
+        "mondrian_pred": {
+          "group_by": "pred",
+          "alpha": 0.05,
+          "nominal": 0.95,
+          "floor": 0.85,
+          "marginal_coverage": 0.967948717948718,
+          "mean_set_size": 1.2403846153846154,
+          "empty_rate": 0.0,
+          "q_map": {
+            "0": 0.9754728674888611,
+            "1": 0.9999023675918579
+          },
+          "global_q": 0.9993574023246765,
+          "fallback_groups": {},
+          "by_true_label": {
+            "class_0": {
+              "n": 107,
+              "coverage": 0.9158878504672897
+            },
+            "class_1": {
+              "n": 205,
+              "coverage": 0.9951219512195122
+            }
+          },
+          "by_pred_group": {
+            "pred_0": {
+              "n": 82,
+              "coverage": 0.9878048780487805
+            },
+            "pred_1": {
+              "n": 230,
+              "coverage": 0.9608695652173913
+            }
+          },
+          "collapsed": [],
+          "conditional_ok": true
+        },
+        "mondrian_true_oracle": {
+          "group_by": "true",
+          "alpha": 0.05,
+          "nominal": 0.95,
+          "floor": 0.85,
+          "marginal_coverage": 0.9551282051282052,
+          "mean_set_size": 1.2724358974358974,
+          "empty_rate": 0.038461538461538464,
+          "q_map": {
+            "0": 0.9999977350234985,
+            "1": 0.057422518730163574
+          },
+          "global_q": 0.9993574023246765,
+          "fallback_groups": {},
+          "by_true_label": {
+            "class_0": {
+              "n": 107,
+              "coverage": 0.9906542056074766
+            },
+            "class_1": {
+              "n": 205,
+              "coverage": 0.9365853658536586
+            }
+          },
+          "by_pred_group": {
+            "pred_0": {
+              "n": 107,
+              "coverage": 0.9906542056074766
+            },
+            "pred_1": {
+              "n": 205,
+              "coverage": 0.9365853658536586
+            }
+          },
+          "collapsed": [],
+          "conditional_ok": true
+        }
+      },
+      "mol_bbbp": {
+        "global": {
+          "marginal_coverage": 0.9747474747474747,
+          "by_true_label": {
+            "class_0": {
+              "n": 35,
+              "coverage": 0.8571428571428571
+            },
+            "class_1": {
+              "n": 163,
+              "coverage": 1.0
+            }
+          },
+          "collapsed": [],
+          "conditional_ok": true
+        },
+        "mondrian_pred": {
+          "group_by": "pred",
+          "alpha": 0.05,
+          "nominal": 0.95,
+          "floor": 0.85,
+          "marginal_coverage": 0.9696969696969697,
+          "mean_set_size": 1.4646464646464648,
+          "empty_rate": 0.0,
+          "q_map": {
+            "0": 0.97,
+            "1": 0.86
+          },
+          "global_q": 0.863,
+          "fallback_groups": {},
+          "by_true_label": {
+            "class_0": {
+              "n": 35,
+              "coverage": 0.8285714285714286
+            },
+            "class_1": {
+              "n": 163,
+              "coverage": 1.0
+            }
+          },
+          "by_pred_group": {
+            "pred_0": {
+              "n": 13,
+              "coverage": 1.0
+            },
+            "pred_1": {
+              "n": 185,
+              "coverage": 0.9675675675675676
+            }
+          },
+          "collapsed": [
+            "class_0"
+          ],
+          "conditional_ok": false
+        },
+        "mondrian_true_oracle": {
+          "group_by": "true",
+          "alpha": 0.05,
+          "nominal": 0.95,
+          "floor": 0.85,
+          "marginal_coverage": 0.9949494949494949,
+          "mean_set_size": 1.1767676767676767,
+          "empty_rate": 0.0,
+          "q_map": {
+            "0": 0.992,
+            "1": 0.511
+          },
+          "global_q": 0.863,
+          "fallback_groups": {},
+          "by_true_label": {
+            "class_0": {
+              "n": 35,
+              "coverage": 1.0
+            },
+            "class_1": {
+              "n": 163,
+              "coverage": 0.9938650306748467
+            }
+          },
+          "by_pred_group": {
+            "pred_0": {
+              "n": 35,
+              "coverage": 1.0
+            },
+            "pred_1": {
+              "n": 163,
+              "coverage": 0.9938650306748467
+            }
+          },
+          "collapsed": [],
+          "conditional_ok": true
+        }
+      },
+      "mol_bace": {
+        "global": {
+          "marginal_coverage": 0.9536423841059603,
+          "by_true_label": {
+            "class_0": {
+              "n": 99,
+              "coverage": 0.9595959595959596
+            },
+            "class_1": {
+              "n": 52,
+              "coverage": 0.9423076923076923
+            }
+          },
+          "collapsed": [],
+          "conditional_ok": true
+        },
+        "mondrian_pred": {
+          "group_by": "pred",
+          "alpha": 0.05,
+          "nominal": 0.95,
+          "floor": 0.85,
+          "marginal_coverage": 0.9536423841059603,
+          "mean_set_size": 1.4304635761589404,
+          "empty_rate": 0.0,
+          "q_map": {
+            "0": 0.7785,
+            "1": 0.878
+          },
+          "global_q": 0.8183571428571429,
+          "fallback_groups": {},
+          "by_true_label": {
+            "class_0": {
+              "n": 99,
+              "coverage": 0.98989898989899
+            },
+            "class_1": {
+              "n": 52,
+              "coverage": 0.8846153846153846
+            }
+          },
+          "by_pred_group": {
+            "pred_0": {
+              "n": 103,
+              "coverage": 0.941747572815534
+            },
+            "pred_1": {
+              "n": 48,
+              "coverage": 0.9791666666666666
+            }
+          },
+          "collapsed": [],
+          "conditional_ok": true
+        },
+        "mondrian_true_oracle": {
+          "group_by": "true",
+          "alpha": 0.05,
+          "nominal": 0.95,
+          "floor": 0.85,
+          "marginal_coverage": 0.9735099337748344,
+          "mean_set_size": 1.5496688741721854,
+          "empty_rate": 0.0,
+          "q_map": {
+            "0": 0.8183571428571429,
+            "1": 0.882
+          },
+          "global_q": 0.8183571428571429,
+          "fallback_groups": {},
+          "by_true_label": {
+            "class_0": {
+              "n": 99,
+              "coverage": 0.9595959595959596
+            },
+            "class_1": {
+              "n": 52,
+              "coverage": 1.0
+            }
+          },
+          "by_pred_group": {
+            "pred_0": {
+              "n": 99,
+              "coverage": 0.9595959595959596
+            },
+            "pred_1": {
+              "n": 52,
+              "coverage": 1.0
+            }
+          },
+          "collapsed": [],
+          "conditional_ok": true
+        }
+      },
+      "mol_clintox": {
+        "global": {
+          "marginal_coverage": 0.958904109589041,
+          "by_true_label": {
+            "class_0": {
+              "n": 135,
+              "coverage": 1.0
+            },
+            "class_1": {
+              "n": 11,
+              "coverage": 0.45454545454545453
+            }
+          },
+          "collapsed": [
+            "class_1"
+          ],
+          "conditional_ok": false
+        },
+        "mondrian_pred": {
+          "group_by": "pred",
+          "alpha": 0.05,
+          "nominal": 0.95,
+          "floor": 0.85,
+          "marginal_coverage": 0.958904109589041,
+          "mean_set_size": 1.273972602739726,
+          "empty_rate": 0.0,
+          "q_map": {
+            "0": 0.92
+          },
+          "global_q": 0.92,
+          "fallback_groups": {},
+          "by_true_label": {
+            "class_0": {
+              "n": 135,
+              "coverage": 1.0
+            },
+            "class_1": {
+              "n": 11,
+              "coverage": 0.45454545454545453
+            }
+          },
+          "by_pred_group": {
+            "pred_0": {
+              "n": 146,
+              "coverage": 0.958904109589041
+            }
+          },
+          "collapsed": [
+            "class_1"
+          ],
+          "conditional_ok": false
+        },
+        "mondrian_true_oracle": {
+          "group_by": "true",
+          "alpha": 0.05,
+          "nominal": 0.95,
+          "floor": 0.85,
+          "marginal_coverage": 0.8835616438356164,
+          "mean_set_size": 0.958904109589041,
+          "empty_rate": 0.0958904109589041,
+          "q_map": {
+            "0": 0.13,
+            "1": 0.962
+          },
+          "global_q": 0.92,
+          "fallback_groups": {},
+          "by_true_label": {
+            "class_0": {
+              "n": 135,
+              "coverage": 0.8962962962962963
+            },
+            "class_1": {
+              "n": 11,
+              "coverage": 0.7272727272727273
+            }
+          },
+          "by_pred_group": {
+            "pred_0": {
+              "n": 135,
+              "coverage": 0.8962962962962963
+            },
+            "pred_1": {
+              "n": 11,
+              "coverage": 0.7272727272727273
+            }
+          },
+          "collapsed": [
+            "class_1",
+            "pred_1"
+          ],
+          "conditional_ok": false
+        }
+      }
+    }
+  }
+}
