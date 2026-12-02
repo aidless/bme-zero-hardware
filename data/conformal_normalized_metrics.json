@@ -1,0 +1,205 @@
+{
+  "protocol": {
+    "task": "normalized conformal regression on BACE pIC50",
+    "goal": "fix round-20 conditional collapse (RF alpha0.10 bands 0.760/1.000/0.846)",
+    "scale": "kNN(k=25) median |train residual| in StandardScaler-fitted 8-d descriptor space, eps=0.001",
+    "split": "same scaffold split + same seed42 test 50/50 calib/eval as round 20",
+    "conditional_gate": "every pIC50 tercile >= 0.85",
+    "marginal_gate": ">= 1-alpha-0.03",
+    "red_team": "permute eval labels"
+  },
+  "arms": {
+    "ridge": {
+      "alpha_0.1": {
+        "constant_baseline": {
+          "marginal_coverage": 0.8874172185430463,
+          "mean_interval_width": 2.7260158211521404,
+          "by_band": {
+            "band_0": {
+              "n": 50,
+              "coverage": 0.9
+            },
+            "band_1": {
+              "n": 49,
+              "coverage": 0.9387755102040817
+            },
+            "band_2": {
+              "n": 52,
+              "coverage": 0.8269230769230769
+            }
+          }
+        },
+        "normalized": {
+          "alpha": 0.1,
+          "q_normalized": 5.414026915976936,
+          "mean_interval_width": 2.7238947838340155,
+          "marginal_coverage": 0.8675496688741722,
+          "marginal_ok": false,
+          "by_band": {
+            "band_0": {
+              "n": 50,
+              "coverage": 0.84
+            },
+            "band_1": {
+              "n": 49,
+              "coverage": 0.8775510204081632
+            },
+            "band_2": {
+              "n": 52,
+              "coverage": 0.8846153846153846
+            }
+          },
+          "min_band_coverage": 0.84,
+          "conditional_ok": false,
+          "red_team": {
+            "permuted_coverage": 0.5231788079470199,
+            "collapsed": true
+          }
+        }
+      },
+      "alpha_0.05": {
+        "constant_baseline": {
+          "marginal_coverage": 0.9735099337748344,
+          "mean_interval_width": 3.599550393541074,
+          "by_band": {
+            "band_0": {
+              "n": 50,
+              "coverage": 0.98
+            },
+            "band_1": {
+              "n": 49,
+              "coverage": 0.9795918367346939
+            },
+            "band_2": {
+              "n": 52,
+              "coverage": 0.9615384615384616
+            }
+          }
+        },
+        "normalized": {
+          "alpha": 0.05,
+          "q_normalized": 7.010239964039455,
+          "mean_interval_width": 3.5269784151093746,
+          "marginal_coverage": 0.9536423841059603,
+          "marginal_ok": true,
+          "by_band": {
+            "band_0": {
+              "n": 50,
+              "coverage": 0.96
+            },
+            "band_1": {
+              "n": 49,
+              "coverage": 0.9795918367346939
+            },
+            "band_2": {
+              "n": 52,
+              "coverage": 0.9230769230769231
+            }
+          },
+          "min_band_coverage": 0.9230769230769231,
+          "conditional_ok": true,
+          "red_team": {
+            "permuted_coverage": 0.6556291390728477,
+            "collapsed": true
+          }
+        }
+      }
+    },
+    "rf": {
+      "alpha_0.1": {
+        "constant_baseline": {
+          "marginal_coverage": 0.8675496688741722,
+          "mean_interval_width": 2.703290102933341,
+          "by_band": {
+            "band_0": {
+              "n": 50,
+              "coverage": 0.76
+            },
+            "band_1": {
+              "n": 49,
+              "coverage": 1.0
+            },
+            "band_2": {
+              "n": 52,
+              "coverage": 0.8461538461538461
+            }
+          }
+        },
+        "normalized": {
+          "alpha": 0.1,
+          "q_normalized": 9.645021169108455,
+          "mean_interval_width": 2.732399227318825,
+          "marginal_coverage": 0.847682119205298,
+          "marginal_ok": false,
+          "by_band": {
+            "band_0": {
+              "n": 50,
+              "coverage": 0.8
+            },
+            "band_1": {
+              "n": 49,
+              "coverage": 0.9387755102040817
+            },
+            "band_2": {
+              "n": 52,
+              "coverage": 0.8076923076923077
+            }
+          },
+          "min_band_coverage": 0.8,
+          "conditional_ok": false,
+          "red_team": {
+            "permuted_coverage": 0.5894039735099338,
+            "collapsed": true
+          }
+        }
+      },
+      "alpha_0.05": {
+        "constant_baseline": {
+          "marginal_coverage": 0.9536423841059603,
+          "mean_interval_width": 3.47297721582666,
+          "by_band": {
+            "band_0": {
+              "n": 50,
+              "coverage": 0.94
+            },
+            "band_1": {
+              "n": 49,
+              "coverage": 1.0
+            },
+            "band_2": {
+              "n": 52,
+              "coverage": 0.9230769230769231
+            }
+          }
+        },
+        "normalized": {
+          "alpha": 0.05,
+          "q_normalized": 13.877836013728688,
+          "mean_interval_width": 3.931540194252863,
+          "marginal_coverage": 0.9668874172185431,
+          "marginal_ok": true,
+          "by_band": {
+            "band_0": {
+              "n": 50,
+              "coverage": 0.92
+            },
+            "band_1": {
+              "n": 49,
+              "coverage": 1.0
+            },
+            "band_2": {
+              "n": 52,
+              "coverage": 0.9807692307692307
+            }
+          },
+          "min_band_coverage": 0.92,
+          "conditional_ok": true,
+          "red_team": {
+            "permuted_coverage": 0.6688741721854304,
+            "collapsed": true
+          }
+        }
+      }
+    }
+  }
+}

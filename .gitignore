@@ -70,3 +70,5 @@ data/negative/*
 !data/ensemble_metrics.json
 
 !data/conformal_regression_metrics.json
+
+!data/conformal_normalized_metrics.json
