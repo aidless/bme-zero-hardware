@@ -56,3 +56,5 @@ data/negative/*
 # Round 13 conformal prediction metrics
 !data/conformal/
 !data/conformal/conformal_metrics.json
+
+!data/conformal/conditional_metrics.json

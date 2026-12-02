@@ -1,0 +1,790 @@
+{
+  "protocol": {
+    "scope": "conditional coverage of round-13 conformal prediction sets",
+    "subgroups": [
+      "by true class",
+      "by max-probability bin (0-0.7 / 0.7-0.9 / 0.9-1)"
+    ],
+    "subgroup_floor": "nominal - 0.1 (relaxed; small subgroups have high binomial SE)",
+    "theory": "Vovk 2012 / Lei & Wasserman 2014: nontrivial finite-sample conditional coverage impossible distribution-free",
+    "reuse": "same prob arrays and 50/50 seed=42 split as bench_conformal.py"
+  },
+  "arms": {
+    "alpha_0.1": {
+      "imaging_raddino": {
+        "alpha": 0.1,
+        "nominal": 0.9,
+        "subgroup_floor": 0.8,
+        "n_test": 312,
+        "thr": {
+          "q": 0.7981499433517456,
+          "marginal_coverage": 0.9166666666666666,
+          "subgroups": {
+            "class_0": {
+              "n": 107,
+              "coverage": 0.7663551401869159
+            },
+            "class_1": {
+              "n": 205,
+              "coverage": 0.9951219512195122
+            },
+            "conf_0.0_0.7": {
+              "n": 8,
+              "coverage": 1.0
+            },
+            "conf_0.7_0.9": {
+              "n": 12,
+              "coverage": 0.75
+            },
+            "conf_0.9_1.01": {
+              "n": 292,
+              "coverage": 0.9212328767123288
+            }
+          },
+          "collapsed_subgroups": [
+            "class_0",
+            "conf_0.7_0.9"
+          ],
+          "conditional_ok": false
+        },
+        "aps": {
+          "q": 0.9782260306929214,
+          "marginal_coverage": 0.9006410256410257,
+          "subgroups": {
+            "class_0": {
+              "n": 107,
+              "coverage": 0.7850467289719626
+            },
+            "class_1": {
+              "n": 205,
+              "coverage": 0.9609756097560975
+            },
+            "conf_0.0_0.7": {
+              "n": 8,
+              "coverage": 1.0
+            },
+            "conf_0.7_0.9": {
+              "n": 12,
+              "coverage": 0.9166666666666666
+            },
+            "conf_0.9_1.01": {
+              "n": 292,
+              "coverage": 0.8972602739726028
+            }
+          },
+          "collapsed_subgroups": [
+            "class_0"
+          ],
+          "conditional_ok": false
+        }
+      },
+      "imaging_resnet18": {
+        "alpha": 0.1,
+        "nominal": 0.9,
+        "subgroup_floor": 0.8,
+        "n_test": 312,
+        "thr": {
+          "q": 0.9903027415275574,
+          "marginal_coverage": 0.9166666666666666,
+          "subgroups": {
+            "class_0": {
+              "n": 107,
+              "coverage": 0.7757009345794392
+            },
+            "class_1": {
+              "n": 205,
+              "coverage": 0.9902439024390244
+            },
+            "conf_0.0_0.7": {
+              "n": 11,
+              "coverage": 1.0
+            },
+            "conf_0.7_0.9": {
+              "n": 14,
+              "coverage": 1.0
+            },
+            "conf_0.9_1.01": {
+              "n": 287,
+              "coverage": 0.9094076655052264
+            }
+          },
+          "collapsed_subgroups": [
+            "class_0"
+          ],
+          "conditional_ok": false
+        },
+        "aps": {
+          "q": 0.9976647312728262,
+          "marginal_coverage": 0.9262820512820513,
+          "subgroups": {
+            "class_0": {
+              "n": 107,
+              "coverage": 0.794392523364486
+            },
+            "class_1": {
+              "n": 205,
+              "coverage": 0.9951219512195122
+            },
+            "conf_0.0_0.7": {
+              "n": 11,
+              "coverage": 1.0
+            },
+            "conf_0.7_0.9": {
+              "n": 14,
+              "coverage": 1.0
+            },
+            "conf_0.9_1.01": {
+              "n": 287,
+              "coverage": 0.9198606271777003
+            }
+          },
+          "collapsed_subgroups": [
+            "class_0"
+          ],
+          "conditional_ok": false
+        }
+      },
+      "imaging_dinov2": {
+        "alpha": 0.1,
+        "nominal": 0.9,
+        "subgroup_floor": 0.8,
+        "n_test": 312,
+        "thr": {
+          "q": 0.9745683670043945,
+          "marginal_coverage": 0.9423076923076923,
+          "subgroups": {
+            "class_0": {
+              "n": 107,
+              "coverage": 0.8411214953271028
+            },
+            "class_1": {
+              "n": 205,
+              "coverage": 0.9951219512195122
+            },
+            "conf_0.0_0.7": {
+              "n": 10,
+              "coverage": 1.0
+            },
+            "conf_0.7_0.9": {
+              "n": 17,
+              "coverage": 1.0
+            },
+            "conf_0.9_1.01": {
+              "n": 285,
+              "coverage": 0.9368421052631579
+            }
+          },
+          "collapsed_subgroups": [],
+          "conditional_ok": true
+        },
+        "aps": {
+          "q": 0.9938654723638357,
+          "marginal_coverage": 0.9423076923076923,
+          "subgroups": {
+            "class_0": {
+              "n": 107,
+              "coverage": 0.8317757009345794
+            },
+            "class_1": {
+              "n": 205,
+              "coverage": 1.0
+            },
+            "conf_0.0_0.7": {
+              "n": 10,
+              "coverage": 1.0
+            },
+            "conf_0.7_0.9": {
+              "n": 17,
+              "coverage": 1.0
+            },
+            "conf_0.9_1.01": {
+              "n": 285,
+              "coverage": 0.9368421052631579
+            }
+          },
+          "collapsed_subgroups": [],
+          "conditional_ok": true
+        }
+      },
+      "mol_bbbp": {
+        "alpha": 0.1,
+        "nominal": 0.9,
+        "subgroup_floor": 0.8,
+        "n_test": 198,
+        "thr": {
+          "q": 0.722,
+          "marginal_coverage": 0.9040404040404041,
+          "subgroups": {
+            "class_0": {
+              "n": 35,
+              "coverage": 0.4857142857142857
+            },
+            "class_1": {
+              "n": 163,
+              "coverage": 0.9938650306748467
+            },
+            "conf_0.0_0.7": {
+              "n": 22,
+              "coverage": 1.0
+            },
+            "conf_0.7_0.9": {
+              "n": 107,
+              "coverage": 0.8504672897196262
+            },
+            "conf_0.9_1.01": {
+              "n": 69,
+              "coverage": 0.9565217391304348
+            }
+          },
+          "collapsed_subgroups": [
+            "class_0"
+          ],
+          "conditional_ok": false
+        },
+        "aps": {
+          "q": 0.905787366232948,
+          "marginal_coverage": 0.9141414141414141,
+          "subgroups": {
+            "class_0": {
+              "n": 35,
+              "coverage": 0.5714285714285714
+            },
+            "class_1": {
+              "n": 163,
+              "coverage": 0.9877300613496932
+            },
+            "conf_0.0_0.7": {
+              "n": 22,
+              "coverage": 0.9545454545454546
+            },
+            "conf_0.7_0.9": {
+              "n": 107,
+              "coverage": 0.8878504672897196
+            },
+            "conf_0.9_1.01": {
+              "n": 69,
+              "coverage": 0.9420289855072463
+            }
+          },
+          "collapsed_subgroups": [
+            "class_0"
+          ],
+          "conditional_ok": false
+        }
+      },
+      "mol_bace": {
+        "alpha": 0.1,
+        "nominal": 0.9,
+        "subgroup_floor": 0.8,
+        "n_test": 151,
+        "thr": {
+          "q": 0.6646666666666666,
+          "marginal_coverage": 0.9006622516556292,
+          "subgroups": {
+            "class_0": {
+              "n": 99,
+              "coverage": 0.9393939393939394
+            },
+            "class_1": {
+              "n": 52,
+              "coverage": 0.8269230769230769
+            },
+            "conf_0.0_0.7": {
+              "n": 36,
+              "coverage": 0.9444444444444444
+            },
+            "conf_0.7_0.9": {
+              "n": 74,
+              "coverage": 0.8378378378378378
+            },
+            "conf_0.9_1.01": {
+              "n": 41,
+              "coverage": 0.975609756097561
+            }
+          },
+          "collapsed_subgroups": [],
+          "conditional_ok": true
+        },
+        "aps": {
+          "q": 0.889601681284052,
+          "marginal_coverage": 0.9006622516556292,
+          "subgroups": {
+            "class_0": {
+              "n": 99,
+              "coverage": 0.9292929292929293
+            },
+            "class_1": {
+              "n": 52,
+              "coverage": 0.8461538461538461
+            },
+            "conf_0.0_0.7": {
+              "n": 36,
+              "coverage": 0.9166666666666666
+            },
+            "conf_0.7_0.9": {
+              "n": 74,
+              "coverage": 0.8783783783783784
+            },
+            "conf_0.9_1.01": {
+              "n": 41,
+              "coverage": 0.926829268292683
+            }
+          },
+          "collapsed_subgroups": [],
+          "conditional_ok": true
+        }
+      },
+      "mol_clintox": {
+        "alpha": 0.1,
+        "nominal": 0.9,
+        "subgroup_floor": 0.8,
+        "n_test": 146,
+        "thr": {
+          "q": 0.20799999999999996,
+          "marginal_coverage": 0.8972602739726028,
+          "subgroups": {
+            "class_0": {
+              "n": 135,
+              "coverage": 0.9703703703703703
+            },
+            "class_1": {
+              "n": 11,
+              "coverage": 0.0
+            },
+            "conf_0.0_0.7": {
+              "n": 3,
+              "coverage": 0.0
+            },
+            "conf_0.7_0.9": {
+              "n": 25,
+              "coverage": 0.76
+            },
+            "conf_0.9_1.01": {
+              "n": 118,
+              "coverage": 0.9491525423728814
+            }
+          },
+          "collapsed_subgroups": [
+            "class_1",
+            "conf_0.7_0.9"
+          ],
+          "conditional_ok": false
+        },
+        "aps": {
+          "q": 0.9124967107250066,
+          "marginal_coverage": 0.8904109589041096,
+          "subgroups": {
+            "class_0": {
+              "n": 135,
+              "coverage": 0.9555555555555556
+            },
+            "class_1": {
+              "n": 11,
+              "coverage": 0.09090909090909091
+            },
+            "conf_0.0_0.7": {
+              "n": 3,
+              "coverage": 0.3333333333333333
+            },
+            "conf_0.7_0.9": {
+              "n": 25,
+              "coverage": 0.92
+            },
+            "conf_0.9_1.01": {
+              "n": 118,
+              "coverage": 0.8983050847457628
+            }
+          },
+          "collapsed_subgroups": [
+            "class_1"
+          ],
+          "conditional_ok": false
+        }
+      }
+    },
+    "alpha_0.05": {
+      "imaging_raddino": {
+        "alpha": 0.05,
+        "nominal": 0.95,
+        "subgroup_floor": 0.85,
+        "n_test": 312,
+        "thr": {
+          "q": 0.9908484220504761,
+          "marginal_coverage": 0.9551282051282052,
+          "subgroups": {
+            "class_0": {
+              "n": 107,
+              "coverage": 0.8691588785046729
+            },
+            "class_1": {
+              "n": 205,
+              "coverage": 1.0
+            },
+            "conf_0.0_0.7": {
+              "n": 8,
+              "coverage": 1.0
+            },
+            "conf_0.7_0.9": {
+              "n": 12,
+              "coverage": 1.0
+            },
+            "conf_0.9_1.01": {
+              "n": 292,
+              "coverage": 0.952054794520548
+            }
+          },
+          "collapsed_subgroups": [],
+          "conditional_ok": true
+        },
+        "aps": {
+          "q": 0.9985693646256532,
+          "marginal_coverage": 0.9615384615384616,
+          "subgroups": {
+            "class_0": {
+              "n": 107,
+              "coverage": 0.8878504672897196
+            },
+            "class_1": {
+              "n": 205,
+              "coverage": 1.0
+            },
+            "conf_0.0_0.7": {
+              "n": 8,
+              "coverage": 1.0
+            },
+            "conf_0.7_0.9": {
+              "n": 12,
+              "coverage": 1.0
+            },
+            "conf_0.9_1.01": {
+              "n": 292,
+              "coverage": 0.958904109589041
+            }
+          },
+          "collapsed_subgroups": [],
+          "conditional_ok": true
+        }
+      },
+      "imaging_resnet18": {
+        "alpha": 0.05,
+        "nominal": 0.95,
+        "subgroup_floor": 0.85,
+        "n_test": 312,
+        "thr": {
+          "q": 0.9995037317276001,
+          "marginal_coverage": 0.9423076923076923,
+          "subgroups": {
+            "class_0": {
+              "n": 107,
+              "coverage": 0.8317757009345794
+            },
+            "class_1": {
+              "n": 205,
+              "coverage": 1.0
+            },
+            "conf_0.0_0.7": {
+              "n": 11,
+              "coverage": 1.0
+            },
+            "conf_0.7_0.9": {
+              "n": 14,
+              "coverage": 1.0
+            },
+            "conf_0.9_1.01": {
+              "n": 287,
+              "coverage": 0.9372822299651568
+            }
+          },
+          "collapsed_subgroups": [
+            "class_0"
+          ],
+          "conditional_ok": false
+        },
+        "aps": {
+          "q": 0.9998077508075752,
+          "marginal_coverage": 0.9455128205128205,
+          "subgroups": {
+            "class_0": {
+              "n": 107,
+              "coverage": 0.8411214953271028
+            },
+            "class_1": {
+              "n": 205,
+              "coverage": 1.0
+            },
+            "conf_0.0_0.7": {
+              "n": 11,
+              "coverage": 1.0
+            },
+            "conf_0.7_0.9": {
+              "n": 14,
+              "coverage": 1.0
+            },
+            "conf_0.9_1.01": {
+              "n": 287,
+              "coverage": 0.9407665505226481
+            }
+          },
+          "collapsed_subgroups": [
+            "class_0"
+          ],
+          "conditional_ok": false
+        }
+      },
+      "imaging_dinov2": {
+        "alpha": 0.05,
+        "nominal": 0.95,
+        "subgroup_floor": 0.85,
+        "n_test": 312,
+        "thr": {
+          "q": 0.9993574023246765,
+          "marginal_coverage": 0.9615384615384616,
+          "subgroups": {
+            "class_0": {
+              "n": 107,
+              "coverage": 0.8878504672897196
+            },
+            "class_1": {
+              "n": 205,
+              "coverage": 1.0
+            },
+            "conf_0.0_0.7": {
+              "n": 10,
+              "coverage": 1.0
+            },
+            "conf_0.7_0.9": {
+              "n": 17,
+              "coverage": 1.0
+            },
+            "conf_0.9_1.01": {
+              "n": 285,
+              "coverage": 0.9578947368421052
+            }
+          },
+          "collapsed_subgroups": [],
+          "conditional_ok": true
+        },
+        "aps": {
+          "q": 0.9998106153584239,
+          "marginal_coverage": 0.9583333333333334,
+          "subgroups": {
+            "class_0": {
+              "n": 107,
+              "coverage": 0.8785046728971962
+            },
+            "class_1": {
+              "n": 205,
+              "coverage": 1.0
+            },
+            "conf_0.0_0.7": {
+              "n": 10,
+              "coverage": 1.0
+            },
+            "conf_0.7_0.9": {
+              "n": 17,
+              "coverage": 1.0
+            },
+            "conf_0.9_1.01": {
+              "n": 285,
+              "coverage": 0.9543859649122807
+            }
+          },
+          "collapsed_subgroups": [],
+          "conditional_ok": true
+        }
+      },
+      "mol_bbbp": {
+        "alpha": 0.05,
+        "nominal": 0.95,
+        "subgroup_floor": 0.85,
+        "n_test": 198,
+        "thr": {
+          "q": 0.863,
+          "marginal_coverage": 0.9747474747474747,
+          "subgroups": {
+            "class_0": {
+              "n": 35,
+              "coverage": 0.8571428571428571
+            },
+            "class_1": {
+              "n": 163,
+              "coverage": 1.0
+            },
+            "conf_0.0_0.7": {
+              "n": 22,
+              "coverage": 1.0
+            },
+            "conf_0.7_0.9": {
+              "n": 107,
+              "coverage": 0.9813084112149533
+            },
+            "conf_0.9_1.01": {
+              "n": 69,
+              "coverage": 0.9565217391304348
+            }
+          },
+          "collapsed_subgroups": [],
+          "conditional_ok": true
+        },
+        "aps": {
+          "q": 0.9606633897422552,
+          "marginal_coverage": 0.9696969696969697,
+          "subgroups": {
+            "class_0": {
+              "n": 35,
+              "coverage": 0.8285714285714286
+            },
+            "class_1": {
+              "n": 163,
+              "coverage": 1.0
+            },
+            "conf_0.0_0.7": {
+              "n": 22,
+              "coverage": 1.0
+            },
+            "conf_0.7_0.9": {
+              "n": 107,
+              "coverage": 0.9532710280373832
+            },
+            "conf_0.9_1.01": {
+              "n": 69,
+              "coverage": 0.9855072463768116
+            }
+          },
+          "collapsed_subgroups": [
+            "class_0"
+          ],
+          "conditional_ok": false
+        }
+      },
+      "mol_bace": {
+        "alpha": 0.05,
+        "nominal": 0.95,
+        "subgroup_floor": 0.85,
+        "n_test": 151,
+        "thr": {
+          "q": 0.8183571428571429,
+          "marginal_coverage": 0.9536423841059603,
+          "subgroups": {
+            "class_0": {
+              "n": 99,
+              "coverage": 0.9595959595959596
+            },
+            "class_1": {
+              "n": 52,
+              "coverage": 0.9423076923076923
+            },
+            "conf_0.0_0.7": {
+              "n": 36,
+              "coverage": 1.0
+            },
+            "conf_0.7_0.9": {
+              "n": 74,
+              "coverage": 0.918918918918919
+            },
+            "conf_0.9_1.01": {
+              "n": 41,
+              "coverage": 0.975609756097561
+            }
+          },
+          "collapsed_subgroups": [],
+          "conditional_ok": true
+        },
+        "aps": {
+          "q": 0.9423766596108416,
+          "marginal_coverage": 0.9536423841059603,
+          "subgroups": {
+            "class_0": {
+              "n": 99,
+              "coverage": 0.9696969696969697
+            },
+            "class_1": {
+              "n": 52,
+              "coverage": 0.9230769230769231
+            },
+            "conf_0.0_0.7": {
+              "n": 36,
+              "coverage": 0.9722222222222222
+            },
+            "conf_0.7_0.9": {
+              "n": 74,
+              "coverage": 0.9324324324324325
+            },
+            "conf_0.9_1.01": {
+              "n": 41,
+              "coverage": 0.975609756097561
+            }
+          },
+          "collapsed_subgroups": [],
+          "conditional_ok": true
+        }
+      },
+      "mol_clintox": {
+        "alpha": 0.05,
+        "nominal": 0.95,
+        "subgroup_floor": 0.85,
+        "n_test": 146,
+        "thr": {
+          "q": 0.92,
+          "marginal_coverage": 0.958904109589041,
+          "subgroups": {
+            "class_0": {
+              "n": 135,
+              "coverage": 1.0
+            },
+            "class_1": {
+              "n": 11,
+              "coverage": 0.45454545454545453
+            },
+            "conf_0.0_0.7": {
+              "n": 3,
+              "coverage": 1.0
+            },
+            "conf_0.7_0.9": {
+              "n": 25,
+              "coverage": 1.0
+            },
+            "conf_0.9_1.01": {
+              "n": 118,
+              "coverage": 0.9491525423728814
+            }
+          },
+          "collapsed_subgroups": [
+            "class_1"
+          ],
+          "conditional_ok": false
+        },
+        "aps": {
+          "q": 0.9602680377058292,
+          "marginal_coverage": 0.9452054794520548,
+          "subgroups": {
+            "class_0": {
+              "n": 135,
+              "coverage": 0.9777777777777777
+            },
+            "class_1": {
+              "n": 11,
+              "coverage": 0.5454545454545454
+            },
+            "conf_0.0_0.7": {
+              "n": 3,
+              "coverage": 1.0
+            },
+            "conf_0.7_0.9": {
+              "n": 25,
+              "coverage": 1.0
+            },
+            "conf_0.9_1.01": {
+              "n": 118,
+              "coverage": 0.9322033898305084
+            }
+          },
+          "collapsed_subgroups": [
+            "class_1"
+          ],
+          "conditional_ok": false
+        }
+      }
+    }
+  }
+}
