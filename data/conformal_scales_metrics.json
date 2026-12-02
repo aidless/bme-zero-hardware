@@ -1,0 +1,602 @@
+{
+  "protocol": {
+    "task": "alternative scales for normalized conformal regression (BACE pIC50)",
+    "motivation": "round-21 kNN(k=25) descriptor scale failed; try tree variance + k sweep",
+    "split": "same scaffold + same seed42 calib/eval as rounds 20-21",
+    "scales": [
+      "constant",
+      "knn_k10",
+      "knn_k25",
+      "knn_k50",
+      "knn_k100",
+      "rf_tree_std"
+    ],
+    "gate": "marginal >= 1-alpha-0.03 AND all three pIC50 terciles >= 0.85 AND permutation red team collapses"
+  },
+  "arms": {
+    "ridge": {
+      "alpha_0.1": {
+        "constant": {
+          "q": 1.3630079105760702,
+          "mean_interval_width": 2.7260158211521404,
+          "marginal_coverage": 0.8874172185430463,
+          "by_band": {
+            "band_0": {
+              "n": 50,
+              "coverage": 0.9
+            },
+            "band_1": {
+              "n": 49,
+              "coverage": 0.9387755102040817
+            },
+            "band_2": {
+              "n": 52,
+              "coverage": 0.8269230769230769
+            }
+          },
+          "min_band_coverage": 0.8269230769230769,
+          "marginal_ok": true,
+          "conditional_ok": false,
+          "red_team": {
+            "permuted_coverage": 0.5827814569536424,
+            "collapsed": true
+          }
+        },
+        "knn_k10": {
+          "q": 6.661069183521744,
+          "mean_interval_width": 3.3623599479617163,
+          "marginal_coverage": 0.8940397350993378,
+          "by_band": {
+            "band_0": {
+              "n": 50,
+              "coverage": 0.86
+            },
+            "band_1": {
+              "n": 49,
+              "coverage": 0.9387755102040817
+            },
+            "band_2": {
+              "n": 52,
+              "coverage": 0.8846153846153846
+            }
+          },
+          "min_band_coverage": 0.86,
+          "marginal_ok": true,
+          "conditional_ok": true,
+          "red_team": {
+            "permuted_coverage": 0.6225165562913907,
+            "collapsed": true
+          }
+        },
+        "knn_k25": {
+          "q": 5.414026915976936,
+          "mean_interval_width": 2.7238947838340155,
+          "marginal_coverage": 0.8675496688741722,
+          "by_band": {
+            "band_0": {
+              "n": 50,
+              "coverage": 0.84
+            },
+            "band_1": {
+              "n": 49,
+              "coverage": 0.8775510204081632
+            },
+            "band_2": {
+              "n": 52,
+              "coverage": 0.8846153846153846
+            }
+          },
+          "min_band_coverage": 0.84,
+          "marginal_ok": false,
+          "conditional_ok": false,
+          "red_team": {
+            "permuted_coverage": 0.5231788079470199,
+            "collapsed": true
+          }
+        },
+        "knn_k50": {
+          "q": 5.67328972557448,
+          "mean_interval_width": 2.8187931560941464,
+          "marginal_coverage": 0.9006622516556292,
+          "by_band": {
+            "band_0": {
+              "n": 50,
+              "coverage": 0.9
+            },
+            "band_1": {
+              "n": 49,
+              "coverage": 0.9183673469387755
+            },
+            "band_2": {
+              "n": 52,
+              "coverage": 0.8846153846153846
+            }
+          },
+          "min_band_coverage": 0.8846153846153846,
+          "marginal_ok": true,
+          "conditional_ok": true,
+          "red_team": {
+            "permuted_coverage": 0.5364238410596026,
+            "collapsed": true
+          }
+        },
+        "knn_k100": {
+          "q": 5.408565853186866,
+          "mean_interval_width": 2.613894610746549,
+          "marginal_coverage": 0.8609271523178808,
+          "by_band": {
+            "band_0": {
+              "n": 50,
+              "coverage": 0.82
+            },
+            "band_1": {
+              "n": 49,
+              "coverage": 0.9183673469387755
+            },
+            "band_2": {
+              "n": 52,
+              "coverage": 0.8461538461538461
+            }
+          },
+          "min_band_coverage": 0.82,
+          "marginal_ok": false,
+          "conditional_ok": false,
+          "red_team": {
+            "permuted_coverage": 0.5827814569536424,
+            "collapsed": true
+          }
+        }
+      },
+      "alpha_0.05": {
+        "constant": {
+          "q": 1.799775196770537,
+          "mean_interval_width": 3.5995503935410724,
+          "marginal_coverage": 0.9735099337748344,
+          "by_band": {
+            "band_0": {
+              "n": 50,
+              "coverage": 0.98
+            },
+            "band_1": {
+              "n": 49,
+              "coverage": 0.9795918367346939
+            },
+            "band_2": {
+              "n": 52,
+              "coverage": 0.9615384615384616
+            }
+          },
+          "min_band_coverage": 0.9615384615384616,
+          "marginal_ok": true,
+          "conditional_ok": true,
+          "red_team": {
+            "permuted_coverage": 0.6225165562913907,
+            "collapsed": true
+          }
+        },
+        "knn_k10": {
+          "q": 8.977450045129231,
+          "mean_interval_width": 4.531617617970817,
+          "marginal_coverage": 0.9735099337748344,
+          "by_band": {
+            "band_0": {
+              "n": 50,
+              "coverage": 0.96
+            },
+            "band_1": {
+              "n": 49,
+              "coverage": 1.0
+            },
+            "band_2": {
+              "n": 52,
+              "coverage": 0.9615384615384616
+            }
+          },
+          "min_band_coverage": 0.96,
+          "marginal_ok": true,
+          "conditional_ok": true,
+          "red_team": {
+            "permuted_coverage": 0.7218543046357616,
+            "collapsed": true
+          }
+        },
+        "knn_k25": {
+          "q": 7.010239964039455,
+          "mean_interval_width": 3.5269784151093746,
+          "marginal_coverage": 0.9536423841059603,
+          "by_band": {
+            "band_0": {
+              "n": 50,
+              "coverage": 0.96
+            },
+            "band_1": {
+              "n": 49,
+              "coverage": 0.9795918367346939
+            },
+            "band_2": {
+              "n": 52,
+              "coverage": 0.9230769230769231
+            }
+          },
+          "min_band_coverage": 0.9230769230769231,
+          "marginal_ok": true,
+          "conditional_ok": true,
+          "red_team": {
+            "permuted_coverage": 0.6556291390728477,
+            "collapsed": true
+          }
+        },
+        "knn_k50": {
+          "q": 7.299688859273089,
+          "mean_interval_width": 3.626875057231825,
+          "marginal_coverage": 0.9668874172185431,
+          "by_band": {
+            "band_0": {
+              "n": 50,
+              "coverage": 0.96
+            },
+            "band_1": {
+              "n": 49,
+              "coverage": 1.0
+            },
+            "band_2": {
+              "n": 52,
+              "coverage": 0.9423076923076923
+            }
+          },
+          "min_band_coverage": 0.9423076923076923,
+          "marginal_ok": true,
+          "conditional_ok": true,
+          "red_team": {
+            "permuted_coverage": 0.6556291390728477,
+            "collapsed": true
+          }
+        },
+        "knn_k100": {
+          "q": 7.5657451953731565,
+          "mean_interval_width": 3.656433355769335,
+          "marginal_coverage": 0.9801324503311258,
+          "by_band": {
+            "band_0": {
+              "n": 50,
+              "coverage": 0.98
+            },
+            "band_1": {
+              "n": 49,
+              "coverage": 1.0
+            },
+            "band_2": {
+              "n": 52,
+              "coverage": 0.9615384615384616
+            }
+          },
+          "min_band_coverage": 0.9615384615384616,
+          "marginal_ok": true,
+          "conditional_ok": true,
+          "red_team": {
+            "permuted_coverage": 0.6357615894039735,
+            "collapsed": true
+          }
+        }
+      }
+    },
+    "rf": {
+      "alpha_0.1": {
+        "constant": {
+          "q": 1.3516450514666714,
+          "mean_interval_width": 2.703290102933343,
+          "marginal_coverage": 0.8675496688741722,
+          "by_band": {
+            "band_0": {
+              "n": 50,
+              "coverage": 0.76
+            },
+            "band_1": {
+              "n": 49,
+              "coverage": 1.0
+            },
+            "band_2": {
+              "n": 52,
+              "coverage": 0.8461538461538461
+            }
+          },
+          "min_band_coverage": 0.76,
+          "marginal_ok": false,
+          "conditional_ok": false,
+          "red_team": {
+            "permuted_coverage": 0.5960264900662252,
+            "collapsed": true
+          }
+        },
+        "knn_k10": {
+          "q": 9.507415368901626,
+          "mean_interval_width": 2.837667691355752,
+          "marginal_coverage": 0.8410596026490066,
+          "by_band": {
+            "band_0": {
+              "n": 50,
+              "coverage": 0.74
+            },
+            "band_1": {
+              "n": 49,
+              "coverage": 0.9183673469387755
+            },
+            "band_2": {
+              "n": 52,
+              "coverage": 0.8653846153846154
+            }
+          },
+          "min_band_coverage": 0.74,
+          "marginal_ok": false,
+          "conditional_ok": false,
+          "red_team": {
+            "permuted_coverage": 0.6158940397350994,
+            "collapsed": true
+          }
+        },
+        "knn_k25": {
+          "q": 9.645021169108295,
+          "mean_interval_width": 2.73239922731878,
+          "marginal_coverage": 0.847682119205298,
+          "by_band": {
+            "band_0": {
+              "n": 50,
+              "coverage": 0.8
+            },
+            "band_1": {
+              "n": 49,
+              "coverage": 0.9387755102040817
+            },
+            "band_2": {
+              "n": 52,
+              "coverage": 0.8076923076923077
+            }
+          },
+          "min_band_coverage": 0.8,
+          "marginal_ok": false,
+          "conditional_ok": false,
+          "red_team": {
+            "permuted_coverage": 0.5894039735099338,
+            "collapsed": true
+          }
+        },
+        "knn_k50": {
+          "q": 9.700072672437736,
+          "mean_interval_width": 2.609782064681471,
+          "marginal_coverage": 0.8410596026490066,
+          "by_band": {
+            "band_0": {
+              "n": 50,
+              "coverage": 0.72
+            },
+            "band_1": {
+              "n": 49,
+              "coverage": 0.9591836734693877
+            },
+            "band_2": {
+              "n": 52,
+              "coverage": 0.8461538461538461
+            }
+          },
+          "min_band_coverage": 0.72,
+          "marginal_ok": false,
+          "conditional_ok": false,
+          "red_team": {
+            "permuted_coverage": 0.5827814569536424,
+            "collapsed": true
+          }
+        },
+        "knn_k100": {
+          "q": 9.701799559026638,
+          "mean_interval_width": 2.5822093986396495,
+          "marginal_coverage": 0.8543046357615894,
+          "by_band": {
+            "band_0": {
+              "n": 50,
+              "coverage": 0.74
+            },
+            "band_1": {
+              "n": 49,
+              "coverage": 0.9795918367346939
+            },
+            "band_2": {
+              "n": 52,
+              "coverage": 0.8461538461538461
+            }
+          },
+          "min_band_coverage": 0.74,
+          "marginal_ok": false,
+          "conditional_ok": false,
+          "red_team": {
+            "permuted_coverage": 0.5629139072847682,
+            "collapsed": true
+          }
+        },
+        "rf_tree_std": {
+          "q": 1.435405002682598,
+          "mean_interval_width": 2.320739668647455,
+          "marginal_coverage": 0.8410596026490066,
+          "by_band": {
+            "band_0": {
+              "n": 50,
+              "coverage": 0.74
+            },
+            "band_1": {
+              "n": 49,
+              "coverage": 0.9183673469387755
+            },
+            "band_2": {
+              "n": 52,
+              "coverage": 0.8653846153846154
+            }
+          },
+          "min_band_coverage": 0.74,
+          "marginal_ok": false,
+          "conditional_ok": false,
+          "red_team": {
+            "permuted_coverage": 0.5496688741721855,
+            "collapsed": true
+          }
+        }
+      },
+      "alpha_0.05": {
+        "constant": {
+          "q": 1.736488607913329,
+          "mean_interval_width": 3.4729772158266585,
+          "marginal_coverage": 0.9536423841059603,
+          "by_band": {
+            "band_0": {
+              "n": 50,
+              "coverage": 0.94
+            },
+            "band_1": {
+              "n": 49,
+              "coverage": 1.0
+            },
+            "band_2": {
+              "n": 52,
+              "coverage": 0.9230769230769231
+            }
+          },
+          "min_band_coverage": 0.9230769230769231,
+          "marginal_ok": true,
+          "conditional_ok": true,
+          "red_team": {
+            "permuted_coverage": 0.7086092715231788,
+            "collapsed": true
+          }
+        },
+        "knn_k10": {
+          "q": 15.794324664645835,
+          "mean_interval_width": 4.7141145167855045,
+          "marginal_coverage": 0.9735099337748344,
+          "by_band": {
+            "band_0": {
+              "n": 50,
+              "coverage": 0.92
+            },
+            "band_1": {
+              "n": 49,
+              "coverage": 1.0
+            },
+            "band_2": {
+              "n": 52,
+              "coverage": 1.0
+            }
+          },
+          "min_band_coverage": 0.92,
+          "marginal_ok": true,
+          "conditional_ok": true,
+          "red_team": {
+            "permuted_coverage": 0.7086092715231788,
+            "collapsed": true
+          }
+        },
+        "knn_k25": {
+          "q": 13.87783601372868,
+          "mean_interval_width": 3.9315401942528614,
+          "marginal_coverage": 0.9668874172185431,
+          "by_band": {
+            "band_0": {
+              "n": 50,
+              "coverage": 0.92
+            },
+            "band_1": {
+              "n": 49,
+              "coverage": 1.0
+            },
+            "band_2": {
+              "n": 52,
+              "coverage": 0.9807692307692307
+            }
+          },
+          "min_band_coverage": 0.92,
+          "marginal_ok": true,
+          "conditional_ok": true,
+          "red_team": {
+            "permuted_coverage": 0.6688741721854304,
+            "collapsed": true
+          }
+        },
+        "knn_k50": {
+          "q": 12.317359912636531,
+          "mean_interval_width": 3.3139571289569316,
+          "marginal_coverage": 0.9470198675496688,
+          "by_band": {
+            "band_0": {
+              "n": 50,
+              "coverage": 0.9
+            },
+            "band_1": {
+              "n": 49,
+              "coverage": 1.0
+            },
+            "band_2": {
+              "n": 52,
+              "coverage": 0.9423076923076923
+            }
+          },
+          "min_band_coverage": 0.9,
+          "marginal_ok": true,
+          "conditional_ok": true,
+          "red_team": {
+            "permuted_coverage": 0.7350993377483444,
+            "collapsed": true
+          }
+        },
+        "knn_k100": {
+          "q": 11.31857334783029,
+          "mean_interval_width": 3.0125263153645174,
+          "marginal_coverage": 0.9271523178807947,
+          "by_band": {
+            "band_0": {
+              "n": 50,
+              "coverage": 0.84
+            },
+            "band_1": {
+              "n": 49,
+              "coverage": 1.0
+            },
+            "band_2": {
+              "n": 52,
+              "coverage": 0.9423076923076923
+            }
+          },
+          "min_band_coverage": 0.84,
+          "marginal_ok": true,
+          "conditional_ok": false,
+          "red_team": {
+            "permuted_coverage": 0.7152317880794702,
+            "collapsed": true
+          }
+        },
+        "rf_tree_std": {
+          "q": 2.0292867399415915,
+          "mean_interval_width": 3.2809180876765365,
+          "marginal_coverage": 0.9337748344370861,
+          "by_band": {
+            "band_0": {
+              "n": 50,
+              "coverage": 0.86
+            },
+            "band_1": {
+              "n": 49,
+              "coverage": 0.9795918367346939
+            },
+            "band_2": {
+              "n": 52,
+              "coverage": 0.9615384615384616
+            }
+          },
+          "min_band_coverage": 0.86,
+          "marginal_ok": true,
+          "conditional_ok": true,
+          "red_team": {
+            "permuted_coverage": 0.6622516556291391,
+            "collapsed": true
+          }
+        }
+      }
+    }
+  }
+}

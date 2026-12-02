@@ -72,3 +72,6 @@ data/negative/*
 !data/conformal_regression_metrics.json
 
 !data/conformal_normalized_metrics.json
+
+!data/conformal_scales_metrics.json
+!data/conformal_scales_seed_stability.json

@@ -1,0 +1,39 @@
+{
+  "protocol": {
+    "purpose": "seed-stability check for round-22 knn_k50 winner (selection-effect probe)",
+    "note": "k=50 was selected on seed42 eval; this checks 5 other calib/eval seeds on the SAME scaffold test",
+    "gate": "marginal>=0.87 AND min_band>=0.85"
+  },
+  "seeds": {
+    "0": {
+      "marginal": 0.9338,
+      "min_band": 0.9,
+      "pass": true
+    },
+    "1": {
+      "marginal": 0.9338,
+      "min_band": 0.8824,
+      "pass": true
+    },
+    "2": {
+      "marginal": 0.8477,
+      "min_band": 0.7843,
+      "pass": false
+    },
+    "3": {
+      "marginal": 0.8278,
+      "min_band": 0.76,
+      "pass": false
+    },
+    "4": {
+      "marginal": 0.8609,
+      "min_band": 0.84,
+      "pass": false
+    },
+    "42": {
+      "marginal": 0.9007,
+      "min_band": 0.8846,
+      "pass": true
+    }
+  }
+}
