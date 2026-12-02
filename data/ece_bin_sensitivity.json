@@ -1,0 +1,138 @@
+{
+  "n_test": 624,
+  "n_pos": 390,
+  "schemes": {
+    "ew5": {
+      "scheme": {
+        "kind": "equal_width",
+        "bins": 5
+      },
+      "ece": {
+        "raddino": 0.09954249948854202,
+        "resnet18": 0.14581568063332295,
+        "dinov2": 0.11156246596529414
+      },
+      "ranking_best_to_worst": [
+        "raddino",
+        "dinov2",
+        "resnet18"
+      ]
+    },
+    "ew10": {
+      "scheme": {
+        "kind": "equal_width",
+        "bins": 10
+      },
+      "ece": {
+        "raddino": 0.10069976675395785,
+        "resnet18": 0.14813965131552553,
+        "dinov2": 0.11771399578831801
+      },
+      "ranking_best_to_worst": [
+        "raddino",
+        "dinov2",
+        "resnet18"
+      ]
+    },
+    "ew15": {
+      "scheme": {
+        "kind": "equal_width",
+        "bins": 15
+      },
+      "ece": {
+        "raddino": 0.1015452410524281,
+        "resnet18": 0.1473978656002332,
+        "dinov2": 0.11827981975735527
+      },
+      "ranking_best_to_worst": [
+        "raddino",
+        "dinov2",
+        "resnet18"
+      ]
+    },
+    "ew20": {
+      "scheme": {
+        "kind": "equal_width",
+        "bins": 20
+      },
+      "ece": {
+        "raddino": 0.10342560639270604,
+        "resnet18": 0.14813964265079282,
+        "dinov2": 0.12025315462811614
+      },
+      "ranking_best_to_worst": [
+        "raddino",
+        "dinov2",
+        "resnet18"
+      ]
+    },
+    "ew50": {
+      "scheme": {
+        "kind": "equal_width",
+        "bins": 50
+      },
+      "ece": {
+        "raddino": 0.11024256461435775,
+        "resnet18": 0.15482640266418454,
+        "dinov2": 0.12820438789323166
+      },
+      "ranking_best_to_worst": [
+        "raddino",
+        "dinov2",
+        "resnet18"
+      ]
+    },
+    "freq10": {
+      "scheme": {
+        "kind": "equal_freq",
+        "bins": 10
+      },
+      "ece": {
+        "raddino": 0.10166211227057761,
+        "resnet18": 0.14586614918271995,
+        "dinov2": 0.1186306542717247
+      },
+      "ranking_best_to_worst": [
+        "raddino",
+        "dinov2",
+        "resnet18"
+      ]
+    }
+  },
+  "ranking_at_ew15": [
+    "raddino",
+    "dinov2",
+    "resnet18"
+  ],
+  "ranking_stable_across_all_schemes": true,
+  "distinct_rankings": [
+    [
+      "raddino",
+      "dinov2",
+      "resnet18"
+    ]
+  ],
+  "bootstrap_ci_ew15": {
+    "raddino_minus_resnet18": {
+      "ci": [
+        -0.06930303873881574,
+        -0.01982279933844652
+      ],
+      "point": -0.045852624547805115
+    },
+    "raddino_minus_dinov2": {
+      "ci": [
+        -0.03694913816858063,
+        0.007262794736090641
+      ],
+      "point": -0.016734578704927172
+    },
+    "dinov2_minus_resnet18": {
+      "ci": [
+        -0.05109737664712992,
+        -0.006461837891457947
+      ],
+      "point": -0.029118045842877943
+    }
+  }
+}

@@ -77,3 +77,5 @@ data/negative/*
 !data/conformal_scales_seed_stability.json
 
 !data/claim_audit_round23.json
+
+!data/ece_bin_sensitivity.json
