@@ -64,3 +64,5 @@ data/negative/*
 !data/clintox_repair_metrics.json
 
 !data/clintox_legal_threshold_metrics.json
+
+!data/claim_audit_round18.json

@@ -1,0 +1,3912 @@
+{
+  "audit_scope": {
+    "report": "BME-DEEP-DIVE.md",
+    "report_lines": "687-951",
+    "sections": "16-20",
+    "evidence_files": [
+      "data/conformal/conformal_metrics.json",
+      "data/conformal/conditional_metrics.json",
+      "data/conformal/grouped_metrics.json",
+      "data/clintox_repair_metrics.json",
+      "data/clintox_legal_threshold_metrics.json"
+    ],
+    "zero_context_rule": "Only the report body lines 687-951 and the five listed JSON files were read.",
+    "status_definitions": {
+      "exact": "Value/flag/count is directly and exactly supported by the JSON.",
+      "rounding": "Report value equals the JSON value after rounding to the displayed precision.",
+      "mismatch": "Report value, direction, denominator, or unqualified scope is contradicted by the JSON.",
+      "missing": "No corresponding field exists in the allowed JSON, or the causal/scope claim exceeds JSON support."
+    }
+  },
+  "n_claim_units": 130,
+  "n_exact": 28,
+  "n_rounding": 69,
+  "n_mismatch": 4,
+  "n_missing": 29,
+  "top_issues": [
+    "S20-C12: legal-threshold table's test hard-decision metrics come from arms.*.test_diagnostic.n_test=146, while report line 907 frames the blind test as 292 examples.",
+    "S20-C19: 'calibration positives ≈19' is contradicted by all calibration confusion matrices (tp+fn=25).",
+    "S20-C08: 'conformal class_1 coverage all 0.0000' is true only for alpha=0.10; alpha=0.95 records 0.6364."
+  ],
+  "details": [
+    {
+      "id": "S16-C01",
+      "section": 16,
+      "report_lines": [
+        695
+      ],
+      "quote": "split conformal; held-out test random 50/50; seed=42",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "protocol.split",
+          "value": "random 50/50 of held-out test set -> calibration / evaluation"
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "protocol.reuse",
+          "value": "same prob arrays and 50/50 seed=42 split as bench_conformal.py"
+        }
+      ],
+      "reason": "Split and seed are directly recorded."
+    },
+    {
+      "id": "S16-C02",
+      "section": 16,
+      "report_lines": [
+        700
+      ],
+      "quote": "coverage gate = 1-alpha-0.03",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "protocol.coverage_gate",
+          "value": "empirical coverage >= 1-alpha-0.03 under exchangeability"
+        }
+      ],
+      "reason": "Gate string matches."
+    },
+    {
+      "id": "S16-C03",
+      "section": 16,
+      "report_lines": [
+        707
+      ],
+      "quote": "α=0.10 imaging_raddino table row",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.1.imaging_raddino.thr.coverage",
+          "value": 0.9166666666666666
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.1.imaging_raddino.thr.mean_set_size",
+          "value": 1.0512820512820513
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.1.imaging_raddino.aps.coverage",
+          "value": 0.9006410256410257
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.1.imaging_raddino.aps.mean_set_size",
+          "value": 1.044871794871795
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.1.imaging_raddino.n_calib",
+          "value": 312
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.1.imaging_raddino.n_test",
+          "value": 312
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.1.imaging_raddino.coverage_ok_thr",
+          "value": true
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.1.imaging_raddino.coverage_ok_aps",
+          "value": true
+        }
+      ],
+      "reason": "Report row values are the JSON values rounded to the displayed precision; pass flags are true."
+    },
+    {
+      "id": "S16-C04",
+      "section": 16,
+      "report_lines": [
+        708
+      ],
+      "quote": "α=0.10 imaging_resnet18 table row",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.1.imaging_resnet18.thr.coverage",
+          "value": 0.9166666666666666
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.1.imaging_resnet18.thr.mean_set_size",
+          "value": 1.1634615384615385
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.1.imaging_resnet18.aps.coverage",
+          "value": 0.9262820512820513
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.1.imaging_resnet18.aps.mean_set_size",
+          "value": 1.189102564102564
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.1.imaging_resnet18.n_calib",
+          "value": 312
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.1.imaging_resnet18.n_test",
+          "value": 312
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.1.imaging_resnet18.coverage_ok_thr",
+          "value": true
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.1.imaging_resnet18.coverage_ok_aps",
+          "value": true
+        }
+      ],
+      "reason": "Report row values are the JSON values rounded to the displayed precision; pass flags are true."
+    },
+    {
+      "id": "S16-C05",
+      "section": 16,
+      "report_lines": [
+        709
+      ],
+      "quote": "α=0.10 imaging_dinov2 table row",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.1.imaging_dinov2.thr.coverage",
+          "value": 0.9423076923076923
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.1.imaging_dinov2.thr.mean_set_size",
+          "value": 1.125
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.1.imaging_dinov2.aps.coverage",
+          "value": 0.9423076923076923
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.1.imaging_dinov2.aps.mean_set_size",
+          "value": 1.1378205128205128
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.1.imaging_dinov2.n_calib",
+          "value": 312
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.1.imaging_dinov2.n_test",
+          "value": 312
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.1.imaging_dinov2.coverage_ok_thr",
+          "value": true
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.1.imaging_dinov2.coverage_ok_aps",
+          "value": true
+        }
+      ],
+      "reason": "Report row values are the JSON values rounded to the displayed precision; pass flags are true."
+    },
+    {
+      "id": "S16-C06",
+      "section": 16,
+      "report_lines": [
+        710
+      ],
+      "quote": "α=0.10 mol_bbbp table row",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.1.mol_bbbp.thr.coverage",
+          "value": 0.9040404040404041
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.1.mol_bbbp.thr.mean_set_size",
+          "value": 1.1363636363636365
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.1.mol_bbbp.aps.coverage",
+          "value": 0.9141414141414141
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.1.mol_bbbp.aps.mean_set_size",
+          "value": 1.2626262626262625
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.1.mol_bbbp.n_calib",
+          "value": 197
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.1.mol_bbbp.n_test",
+          "value": 198
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.1.mol_bbbp.coverage_ok_thr",
+          "value": true
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.1.mol_bbbp.coverage_ok_aps",
+          "value": true
+        }
+      ],
+      "reason": "Report row values are the JSON values rounded to the displayed precision; pass flags are true."
+    },
+    {
+      "id": "S16-C07",
+      "section": 16,
+      "report_lines": [
+        711
+      ],
+      "quote": "α=0.10 mol_bace table row",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.1.mol_bace.thr.coverage",
+          "value": 0.9006622516556292
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.1.mol_bace.thr.mean_set_size",
+          "value": 1.185430463576159
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.1.mol_bace.aps.coverage",
+          "value": 0.9006622516556292
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.1.mol_bace.aps.mean_set_size",
+          "value": 1.3178807947019868
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.1.mol_bace.n_calib",
+          "value": 151
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.1.mol_bace.n_test",
+          "value": 151
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.1.mol_bace.coverage_ok_thr",
+          "value": true
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.1.mol_bace.coverage_ok_aps",
+          "value": true
+        }
+      ],
+      "reason": "Report row values are the JSON values rounded to the displayed precision; pass flags are true."
+    },
+    {
+      "id": "S16-C08",
+      "section": 16,
+      "report_lines": [
+        712
+      ],
+      "quote": "α=0.10 mol_clintox table row",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.1.mol_clintox.thr.coverage",
+          "value": 0.8972602739726028
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.1.mol_clintox.thr.mean_set_size",
+          "value": 0.952054794520548
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.1.mol_clintox.aps.coverage",
+          "value": 0.8904109589041096
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.1.mol_clintox.aps.mean_set_size",
+          "value": 1.047945205479452
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.1.mol_clintox.n_calib",
+          "value": 146
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.1.mol_clintox.n_test",
+          "value": 146
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.1.mol_clintox.coverage_ok_thr",
+          "value": true
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.1.mol_clintox.coverage_ok_aps",
+          "value": true
+        }
+      ],
+      "reason": "Report row values are the JSON values rounded to the displayed precision; pass flags are true."
+    },
+    {
+      "id": "S16-C09",
+      "section": 16,
+      "report_lines": [
+        713
+      ],
+      "quote": "α=0.05 imaging_raddino table row",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.05.imaging_raddino.thr.coverage",
+          "value": 0.9551282051282052
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.05.imaging_raddino.thr.mean_set_size",
+          "value": 1.189102564102564
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.05.imaging_raddino.aps.coverage",
+          "value": 0.9615384615384616
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.05.imaging_raddino.aps.mean_set_size",
+          "value": 1.2211538461538463
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.05.imaging_raddino.n_calib",
+          "value": 312
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.05.imaging_raddino.n_test",
+          "value": 312
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.05.imaging_raddino.coverage_ok_thr",
+          "value": true
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.05.imaging_raddino.coverage_ok_aps",
+          "value": true
+        }
+      ],
+      "reason": "Report row values are the JSON values rounded to the displayed precision; pass flags are true."
+    },
+    {
+      "id": "S16-C10",
+      "section": 16,
+      "report_lines": [
+        714
+      ],
+      "quote": "α=0.05 imaging_resnet18 table row",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.05.imaging_resnet18.thr.coverage",
+          "value": 0.9423076923076923
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.05.imaging_resnet18.thr.mean_set_size",
+          "value": 1.2756410256410255
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.05.imaging_resnet18.aps.coverage",
+          "value": 0.9455128205128205
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.05.imaging_resnet18.aps.mean_set_size",
+          "value": 1.2788461538461537
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.05.imaging_resnet18.n_calib",
+          "value": 312
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.05.imaging_resnet18.n_test",
+          "value": 312
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.05.imaging_resnet18.coverage_ok_thr",
+          "value": true
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.05.imaging_resnet18.coverage_ok_aps",
+          "value": true
+        }
+      ],
+      "reason": "Report row values are the JSON values rounded to the displayed precision; pass flags are true."
+    },
+    {
+      "id": "S16-C11",
+      "section": 16,
+      "report_lines": [
+        715
+      ],
+      "quote": "α=0.05 imaging_dinov2 table row",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.05.imaging_dinov2.thr.coverage",
+          "value": 0.9615384615384616
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.05.imaging_dinov2.thr.mean_set_size",
+          "value": 1.2467948717948718
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.05.imaging_dinov2.aps.coverage",
+          "value": 0.9583333333333334
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.05.imaging_dinov2.aps.mean_set_size",
+          "value": 1.266025641025641
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.05.imaging_dinov2.n_calib",
+          "value": 312
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.05.imaging_dinov2.n_test",
+          "value": 312
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.05.imaging_dinov2.coverage_ok_thr",
+          "value": true
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.05.imaging_dinov2.coverage_ok_aps",
+          "value": true
+        }
+      ],
+      "reason": "Report row values are the JSON values rounded to the displayed precision; pass flags are true."
+    },
+    {
+      "id": "S16-C12",
+      "section": 16,
+      "report_lines": [
+        716
+      ],
+      "quote": "α=0.05 mol_bbbp table row",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.05.mol_bbbp.thr.coverage",
+          "value": 0.9747474747474747
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.05.mol_bbbp.thr.mean_set_size",
+          "value": 1.47979797979798
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.05.mol_bbbp.aps.coverage",
+          "value": 0.9696969696969697
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.05.mol_bbbp.aps.mean_set_size",
+          "value": 1.606060606060606
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.05.mol_bbbp.n_calib",
+          "value": 197
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.05.mol_bbbp.n_test",
+          "value": 198
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.05.mol_bbbp.coverage_ok_thr",
+          "value": true
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.05.mol_bbbp.coverage_ok_aps",
+          "value": true
+        }
+      ],
+      "reason": "Report row values are the JSON values rounded to the displayed precision; pass flags are true."
+    },
+    {
+      "id": "S16-C13",
+      "section": 16,
+      "report_lines": [
+        717
+      ],
+      "quote": "α=0.05 mol_bace table row",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.05.mol_bace.thr.coverage",
+          "value": 0.9536423841059603
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.05.mol_bace.thr.mean_set_size",
+          "value": 1.490066225165563
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.05.mol_bace.aps.coverage",
+          "value": 0.9536423841059603
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.05.mol_bace.aps.mean_set_size",
+          "value": 1.576158940397351
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.05.mol_bace.n_calib",
+          "value": 151
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.05.mol_bace.n_test",
+          "value": 151
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.05.mol_bace.coverage_ok_thr",
+          "value": true
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.05.mol_bace.coverage_ok_aps",
+          "value": true
+        }
+      ],
+      "reason": "Report row values are the JSON values rounded to the displayed precision; pass flags are true."
+    },
+    {
+      "id": "S16-C14",
+      "section": 16,
+      "report_lines": [
+        718
+      ],
+      "quote": "α=0.05 mol_clintox table row",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.05.mol_clintox.thr.coverage",
+          "value": 0.958904109589041
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.05.mol_clintox.thr.mean_set_size",
+          "value": 1.273972602739726
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.05.mol_clintox.aps.coverage",
+          "value": 0.9452054794520548
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.05.mol_clintox.aps.mean_set_size",
+          "value": 1.3150684931506849
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.05.mol_clintox.n_calib",
+          "value": 146
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.05.mol_clintox.n_test",
+          "value": 146
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.05.mol_clintox.coverage_ok_thr",
+          "value": true
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.05.mol_clintox.coverage_ok_aps",
+          "value": true
+        }
+      ],
+      "reason": "Report row values are the JSON values rounded to the displayed precision; pass flags are true."
+    },
+    {
+      "id": "S16-C15",
+      "section": 16,
+      "report_lines": [
+        720,
+        736
+      ],
+      "quote": "12/12 arm、两种评分器全部达到门",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.*.coverage_ok_thr",
+          "value": "all 12 true"
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.*.coverage_ok_aps",
+          "value": "all 12 true"
+        }
+      ],
+      "reason": "Recomputed 24 booleans; all are true."
+    },
+    {
+      "id": "S16-C16",
+      "section": 16,
+      "report_lines": [
+        720,
+        771
+      ],
+      "quote": "平均集大小从约 1.05–1.19 涨到 1.19–1.61",
+      "status": "mismatch",
+      "evidence": [
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.1.mol_bace.aps.mean_set_size",
+          "value": 1.3178807947019868
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.1.imaging_raddino.aps.mean_set_size",
+          "value": 1.044871794871795
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.05.mol_bbbp.aps.mean_set_size",
+          "value": 1.606060606060606
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.05.imaging_raddino.thr.mean_set_size",
+          "value": 1.189102564102564
+        }
+      ],
+      "reason": "If the range covers both THR and APS, alpha=0.10 upper bound is 1.318, not 1.19. The quoted 1.05–1.19 is only the THR range.",
+      "fix": "Write two ranges: THR-only 1.05–1.19 -> 1.19–1.49, or both scorers 1.04–1.32 -> 1.19–1.61.",
+      "verifier": {
+        "report_lines": [
+          720,
+          771
+        ],
+        "json_fields": [
+          "arms.alpha_0.1.mol_bace.aps.mean_set_size",
+          "arms.alpha_0.1.imaging_raddino.aps.mean_set_size",
+          "arms.alpha_0.05.mol_bbbp.aps.mean_set_size"
+        ],
+        "computation": "max(alpha=0.10, both scorers)=1.3178807947019868; reported upper bound=1.19"
+      }
+    },
+    {
+      "id": "S16-C17",
+      "section": 16,
+      "report_lines": [
+        724
+      ],
+      "quote": "scaffold split 后保证只能作经验近似，不能当严格理论承诺",
+      "status": "missing",
+      "evidence": [
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "protocol.assumption",
+          "value": "exchangeability ... molecular split is scaffold (weaker)"
+        }
+      ],
+      "reason": "JSON says scaffold split is weaker but contains no field declaring the theoretical guarantee invalid or merely empirical."
+    },
+    {
+      "id": "S16-C18",
+      "section": 16,
+      "report_lines": [
+        727
+      ],
+      "quote": "ClinTox alpha=0.10 THR mean size 0.952<1; empty_rate 已含",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.1.mol_clintox.thr.mean_set_size",
+          "value": 0.952054794520548
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.alpha_0.1.mol_clintox.thr.empty_rate",
+          "value": 0.04794520547945205
+        }
+      ],
+      "reason": "Set size rounds to 0.952; empty_rate is positive and present."
+    },
+    {
+      "id": "S16-C19",
+      "section": 16,
+      "report_lines": [
+        727
+      ],
+      "quote": "空集在临床语境需要回退到人工复核",
+      "status": "missing",
+      "evidence": [],
+      "reason": "Clinical fallback policy is not a JSON field."
+    },
+    {
+      "id": "S17-C01",
+      "section": 17,
+      "report_lines": [
+        748
+      ],
+      "quote": "复用第十三轮概率与同一 50/50 seed=42 切分",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "protocol.reuse",
+          "value": "same prob arrays and 50/50 seed=42 split as bench_conformal.py"
+        }
+      ],
+      "reason": "Recorded directly."
+    },
+    {
+      "id": "S17-C02",
+      "section": 17,
+      "report_lines": [
+        750,
+        752
+      ],
+      "quote": "子群门限 1-alpha-0.10；n<10 不判定；红队只破坏 class_1",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "protocol.subgroup_floor",
+          "value": "nominal - 0.1 (relaxed; small subgroups have high binomial SE)"
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "protocol.scope",
+          "value": "conditional coverage of round-13 conformal prediction sets"
+        }
+      ],
+      "reason": "Floor is recorded; all collapsed_subgroups in JSON have n>=10, while n<10 bins are not listed as collapsed."
+    },
+    {
+      "id": "S17-C03",
+      "section": 17,
+      "report_lines": [
+        754,
+        794
+      ],
+      "quote": "边际 12/12 PASS",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.*.coverage_ok_thr",
+          "value": "all 12 true"
+        },
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.*.coverage_ok_aps",
+          "value": "all 12 true"
+        }
+      ],
+      "reason": "Recomputed from 24 coverage_ok booleans."
+    },
+    {
+      "id": "S17-C04",
+      "section": 17,
+      "report_lines": [
+        758
+      ],
+      "quote": "α=0.10 imaging_raddino THR conditional-coverage row",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.1.imaging_raddino.thr.marginal_coverage",
+          "value": 0.9166666666666666
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.1.imaging_raddino.thr.subgroups.class_0.coverage",
+          "value": 0.7663551401869159
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.1.imaging_raddino.thr.subgroups.class_0.n",
+          "value": 107
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.1.imaging_raddino.thr.subgroups.class_1.coverage",
+          "value": 0.9951219512195122
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.1.imaging_raddino.thr.subgroups.class_1.n",
+          "value": 205
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.1.imaging_raddino.thr.collapsed_subgroups",
+          "value": [
+            "class_0",
+            "conf_0.7_0.9"
+          ]
+        }
+      ],
+      "reason": "Report row values and collapsed-subgroup labels are the JSON values rounded to displayed precision."
+    },
+    {
+      "id": "S17-C05",
+      "section": 17,
+      "report_lines": [
+        759
+      ],
+      "quote": "α=0.10 imaging_resnet18 THR conditional-coverage row",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.1.imaging_resnet18.thr.marginal_coverage",
+          "value": 0.9166666666666666
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.1.imaging_resnet18.thr.subgroups.class_0.coverage",
+          "value": 0.7757009345794392
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.1.imaging_resnet18.thr.subgroups.class_0.n",
+          "value": 107
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.1.imaging_resnet18.thr.subgroups.class_1.coverage",
+          "value": 0.9902439024390244
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.1.imaging_resnet18.thr.subgroups.class_1.n",
+          "value": 205
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.1.imaging_resnet18.thr.collapsed_subgroups",
+          "value": [
+            "class_0"
+          ]
+        }
+      ],
+      "reason": "Report row values and collapsed-subgroup labels are the JSON values rounded to displayed precision."
+    },
+    {
+      "id": "S17-C06",
+      "section": 17,
+      "report_lines": [
+        760
+      ],
+      "quote": "α=0.10 imaging_dinov2 THR conditional-coverage row",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.1.imaging_dinov2.thr.marginal_coverage",
+          "value": 0.9423076923076923
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.1.imaging_dinov2.thr.subgroups.class_0.coverage",
+          "value": 0.8411214953271028
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.1.imaging_dinov2.thr.subgroups.class_0.n",
+          "value": 107
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.1.imaging_dinov2.thr.subgroups.class_1.coverage",
+          "value": 0.9951219512195122
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.1.imaging_dinov2.thr.subgroups.class_1.n",
+          "value": 205
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.1.imaging_dinov2.thr.collapsed_subgroups",
+          "value": []
+        }
+      ],
+      "reason": "Report row values and collapsed-subgroup labels are the JSON values rounded to displayed precision."
+    },
+    {
+      "id": "S17-C07",
+      "section": 17,
+      "report_lines": [
+        761
+      ],
+      "quote": "α=0.10 mol_bbbp THR conditional-coverage row",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.1.mol_bbbp.thr.marginal_coverage",
+          "value": 0.9040404040404041
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.1.mol_bbbp.thr.subgroups.class_0.coverage",
+          "value": 0.4857142857142857
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.1.mol_bbbp.thr.subgroups.class_0.n",
+          "value": 35
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.1.mol_bbbp.thr.subgroups.class_1.coverage",
+          "value": 0.9938650306748467
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.1.mol_bbbp.thr.subgroups.class_1.n",
+          "value": 163
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.1.mol_bbbp.thr.collapsed_subgroups",
+          "value": [
+            "class_0"
+          ]
+        }
+      ],
+      "reason": "Report row values and collapsed-subgroup labels are the JSON values rounded to displayed precision."
+    },
+    {
+      "id": "S17-C08",
+      "section": 17,
+      "report_lines": [
+        762
+      ],
+      "quote": "α=0.10 mol_bace THR conditional-coverage row",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.1.mol_bace.thr.marginal_coverage",
+          "value": 0.9006622516556292
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.1.mol_bace.thr.subgroups.class_0.coverage",
+          "value": 0.9393939393939394
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.1.mol_bace.thr.subgroups.class_0.n",
+          "value": 99
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.1.mol_bace.thr.subgroups.class_1.coverage",
+          "value": 0.8269230769230769
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.1.mol_bace.thr.subgroups.class_1.n",
+          "value": 52
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.1.mol_bace.thr.collapsed_subgroups",
+          "value": []
+        }
+      ],
+      "reason": "Report row values and collapsed-subgroup labels are the JSON values rounded to displayed precision."
+    },
+    {
+      "id": "S17-C09",
+      "section": 17,
+      "report_lines": [
+        763
+      ],
+      "quote": "α=0.10 mol_clintox THR conditional-coverage row",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.1.mol_clintox.thr.marginal_coverage",
+          "value": 0.8972602739726028
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.1.mol_clintox.thr.subgroups.class_0.coverage",
+          "value": 0.9703703703703703
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.1.mol_clintox.thr.subgroups.class_0.n",
+          "value": 135
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.1.mol_clintox.thr.subgroups.class_1.coverage",
+          "value": 0.0
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.1.mol_clintox.thr.subgroups.class_1.n",
+          "value": 11
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.1.mol_clintox.thr.collapsed_subgroups",
+          "value": [
+            "class_1",
+            "conf_0.7_0.9"
+          ]
+        }
+      ],
+      "reason": "Report row values and collapsed-subgroup labels are the JSON values rounded to displayed precision."
+    },
+    {
+      "id": "S17-C10",
+      "section": 17,
+      "report_lines": [
+        764
+      ],
+      "quote": "α=0.05 imaging_raddino THR conditional-coverage row",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.05.imaging_raddino.thr.marginal_coverage",
+          "value": 0.9551282051282052
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.05.imaging_raddino.thr.subgroups.class_0.coverage",
+          "value": 0.8691588785046729
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.05.imaging_raddino.thr.subgroups.class_0.n",
+          "value": 107
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.05.imaging_raddino.thr.subgroups.class_1.coverage",
+          "value": 1.0
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.05.imaging_raddino.thr.subgroups.class_1.n",
+          "value": 205
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.05.imaging_raddino.thr.collapsed_subgroups",
+          "value": []
+        }
+      ],
+      "reason": "Report row values and collapsed-subgroup labels are the JSON values rounded to displayed precision."
+    },
+    {
+      "id": "S17-C11",
+      "section": 17,
+      "report_lines": [
+        765
+      ],
+      "quote": "α=0.05 imaging_resnet18 THR conditional-coverage row",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.05.imaging_resnet18.thr.marginal_coverage",
+          "value": 0.9423076923076923
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.05.imaging_resnet18.thr.subgroups.class_0.coverage",
+          "value": 0.8317757009345794
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.05.imaging_resnet18.thr.subgroups.class_0.n",
+          "value": 107
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.05.imaging_resnet18.thr.subgroups.class_1.coverage",
+          "value": 1.0
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.05.imaging_resnet18.thr.subgroups.class_1.n",
+          "value": 205
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.05.imaging_resnet18.thr.collapsed_subgroups",
+          "value": [
+            "class_0"
+          ]
+        }
+      ],
+      "reason": "Report row values and collapsed-subgroup labels are the JSON values rounded to displayed precision."
+    },
+    {
+      "id": "S17-C12",
+      "section": 17,
+      "report_lines": [
+        766
+      ],
+      "quote": "α=0.05 imaging_dinov2 THR conditional-coverage row",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.05.imaging_dinov2.thr.marginal_coverage",
+          "value": 0.9615384615384616
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.05.imaging_dinov2.thr.subgroups.class_0.coverage",
+          "value": 0.8878504672897196
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.05.imaging_dinov2.thr.subgroups.class_0.n",
+          "value": 107
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.05.imaging_dinov2.thr.subgroups.class_1.coverage",
+          "value": 1.0
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.05.imaging_dinov2.thr.subgroups.class_1.n",
+          "value": 205
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.05.imaging_dinov2.thr.collapsed_subgroups",
+          "value": []
+        }
+      ],
+      "reason": "Report row values and collapsed-subgroup labels are the JSON values rounded to displayed precision."
+    },
+    {
+      "id": "S17-C13",
+      "section": 17,
+      "report_lines": [
+        767
+      ],
+      "quote": "α=0.05 mol_bbbp THR conditional-coverage row",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.05.mol_bbbp.thr.marginal_coverage",
+          "value": 0.9747474747474747
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.05.mol_bbbp.thr.subgroups.class_0.coverage",
+          "value": 0.8571428571428571
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.05.mol_bbbp.thr.subgroups.class_0.n",
+          "value": 35
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.05.mol_bbbp.thr.subgroups.class_1.coverage",
+          "value": 1.0
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.05.mol_bbbp.thr.subgroups.class_1.n",
+          "value": 163
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.05.mol_bbbp.thr.collapsed_subgroups",
+          "value": []
+        }
+      ],
+      "reason": "Report row values and collapsed-subgroup labels are the JSON values rounded to displayed precision."
+    },
+    {
+      "id": "S17-C14",
+      "section": 17,
+      "report_lines": [
+        768
+      ],
+      "quote": "α=0.05 mol_bace THR conditional-coverage row",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.05.mol_bace.thr.marginal_coverage",
+          "value": 0.9536423841059603
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.05.mol_bace.thr.subgroups.class_0.coverage",
+          "value": 0.9595959595959596
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.05.mol_bace.thr.subgroups.class_0.n",
+          "value": 99
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.05.mol_bace.thr.subgroups.class_1.coverage",
+          "value": 0.9423076923076923
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.05.mol_bace.thr.subgroups.class_1.n",
+          "value": 52
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.05.mol_bace.thr.collapsed_subgroups",
+          "value": []
+        }
+      ],
+      "reason": "Report row values and collapsed-subgroup labels are the JSON values rounded to displayed precision."
+    },
+    {
+      "id": "S17-C15",
+      "section": 17,
+      "report_lines": [
+        769
+      ],
+      "quote": "α=0.05 mol_clintox THR conditional-coverage row",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.05.mol_clintox.thr.marginal_coverage",
+          "value": 0.958904109589041
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.05.mol_clintox.thr.subgroups.class_0.coverage",
+          "value": 1.0
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.05.mol_clintox.thr.subgroups.class_0.n",
+          "value": 135
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.05.mol_clintox.thr.subgroups.class_1.coverage",
+          "value": 0.45454545454545453
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.05.mol_clintox.thr.subgroups.class_1.n",
+          "value": 11
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.05.mol_clintox.thr.collapsed_subgroups",
+          "value": [
+            "class_1"
+          ]
+        }
+      ],
+      "reason": "Report row values and collapsed-subgroup labels are the JSON values rounded to displayed precision."
+    },
+    {
+      "id": "S17-C16",
+      "section": 17,
+      "report_lines": [
+        771
+      ],
+      "quote": "alpha=0.10 THR 4/6、APS 4/6；alpha=0.05 THR 2/6、APS 2/6",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.1.*.thr.conditional_ok",
+          "value": "false for raddino,resnet18,bbbp,clintox = 4/6"
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.1.*.aps.conditional_ok",
+          "value": "false for raddino,resnet18,bbbp,clintox = 4/6"
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.05.*.thr.conditional_ok",
+          "value": "false for resnet18,clintox = 2/6"
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.05.*.aps.conditional_ok",
+          "value": "false for bbbp,clintox = 2/6"
+        }
+      ],
+      "reason": "Counts recomputed from conditional_ok flags."
+    },
+    {
+      "id": "S17-C17",
+      "section": 17,
+      "report_lines": [
+        775
+      ],
+      "quote": "所有塌陷臂边际覆盖都达标",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.*.thr.conditional_ok=false -> marginal_coverage",
+          "value": "all >= corresponding nominal-0.03"
+        }
+      ],
+      "reason": "Every false conditional_ok arm has marginal coverage above its gate."
+    },
+    {
+      "id": "S17-C18",
+      "section": 17,
+      "report_lines": [
+        775
+      ],
+      "quote": "影像臂 class_1 0.99–1.00、class_0 0.77–0.85",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.1.imaging_*.thr.subgroups.class_1.coverage",
+          "value": [
+            0.9951219512195122,
+            0.9902439024390244,
+            0.9951219512195122
+          ]
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.1.imaging_*.thr.subgroups.class_0.coverage",
+          "value": [
+            0.7663551401869159,
+            0.7757009345794392,
+            0.8411214953271028
+          ]
+        }
+      ],
+      "reason": "For alpha=0.10 the ranges round to the quoted values."
+    },
+    {
+      "id": "S17-C19",
+      "section": 17,
+      "report_lines": [
+        776
+      ],
+      "quote": "ClinTox alpha=0.10 class_1 0.0000 (n=11); alpha=0.05 0.4545 below 0.85",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.1.mol_clintox.thr.subgroups.class_1.coverage",
+          "value": 0.0
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.1.mol_clintox.thr.subgroups.class_1.n",
+          "value": 11
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.05.mol_clintox.thr.subgroups.class_1.coverage",
+          "value": 0.45454545454545453
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.05.mol_clintox.subgroup_floor",
+          "value": 0.85
+        }
+      ],
+      "reason": "Coverage values and floor match after rounding."
+    },
+    {
+      "id": "S17-C20",
+      "section": 17,
+      "report_lines": [
+        776
+      ],
+      "quote": "三个独立信号互相印证",
+      "status": "missing",
+      "evidence": [],
+      "reason": "Allowed JSON supports set-size<1, but the negative-control empirical-p signal is not present in the five allowed files."
+    },
+    {
+      "id": "S17-C21",
+      "section": 17,
+      "report_lines": [
+        776,
+        782
+      ],
+      "quote": "该端点在当前协议下不可用/不能当稳定估计",
+      "status": "missing",
+      "evidence": [
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.1.mol_clintox.thr.conditional_ok",
+          "value": false
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.05.mol_clintox.thr.conditional_ok",
+          "value": false
+        }
+      ],
+      "reason": "JSON records conditional_ok=false; it does not record an endpoint-level unusable verdict."
+    },
+    {
+      "id": "S17-C22",
+      "section": 17,
+      "report_lines": [
+        777
+      ],
+      "quote": "BBBP class_0 0.4857 -> 0.8571; n=35",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.1.mol_bbbp.thr.subgroups.class_0.coverage",
+          "value": 0.4857142857142857
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.05.mol_bbbp.thr.subgroups.class_0.coverage",
+          "value": 0.8571428571428571
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.1.mol_bbbp.thr.subgroups.class_0.n",
+          "value": 35
+        }
+      ],
+      "reason": "Numbers match after rounding."
+    },
+    {
+      "id": "S17-C23",
+      "section": 17,
+      "report_lines": [
+        777
+      ],
+      "quote": "类别不平衡让阈值迁就多数类、难类被系统性排除",
+      "status": "missing",
+      "evidence": [
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.1.mol_bbbp.thr.subgroups.class_0.n",
+          "value": 35
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.1.mol_bbbp.thr.subgroups.class_1.n",
+          "value": 163
+        }
+      ],
+      "reason": "Class counts support imbalance, but the causal mechanism ('threshold panders to majority') is not a JSON field."
+    },
+    {
+      "id": "S17-C24",
+      "section": 17,
+      "report_lines": [
+        778
+      ],
+      "quote": "Vovk/Lei-Wasserman 分布自由条件覆盖不可能",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "protocol.theory",
+          "value": "Vovk 2012 / Lei & Wasserman 2014: nontrivial finite-sample conditional coverage impossible distribution-free"
+        }
+      ],
+      "reason": "Theory statement is recorded in protocol.theory."
+    },
+    {
+      "id": "S17-C25",
+      "section": 17,
+      "report_lines": [
+        782
+      ],
+      "quote": "n=11 每例翻转改变约 9 个百分点",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.1.mol_clintox.thr.subgroups.class_1.n",
+          "value": 11
+        }
+      ],
+      "reason": "1/11 = 9.09 percentage points."
+    },
+    {
+      "id": "S17-C26",
+      "section": 17,
+      "report_lines": [
+        783
+      ],
+      "quote": "条件覆盖塌陷不推翻边际结论",
+      "status": "missing",
+      "evidence": [],
+      "reason": "Different-guarantee-level interpretation is not a JSON field."
+    },
+    {
+      "id": "S17-C27",
+      "section": 17,
+      "report_lines": [
+        784
+      ],
+      "quote": "不能用预测集排除影像 class_0/ClinTox class_1；需要分组 conformal",
+      "status": "missing",
+      "evidence": [],
+      "reason": "Clinical exclusion rule and 'need' claim are not JSON fields."
+    },
+    {
+      "id": "S17-C28",
+      "section": 17,
+      "report_lines": [
+        794
+      ],
+      "quote": "边际 12/12 PASS 与条件覆盖 4/6 FAIL 同时成立",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/conformal/conformal_metrics.json",
+          "field": "arms.*.coverage_ok_thr/aps",
+          "value": "all true"
+        },
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.1.*.thr.conditional_ok",
+          "value": "4/6 false"
+        }
+      ],
+      "reason": "Both counts recompute from the two JSON files."
+    },
+    {
+      "id": "S17-C29",
+      "section": 17,
+      "report_lines": [
+        794
+      ],
+      "quote": "ClinTox 阳性类在该协议下从未被覆盖",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/conformal/conditional_metrics.json",
+          "field": "arms.alpha_0.1.mol_clintox.thr.subgroups.class_1.coverage",
+          "value": 0.0
+        }
+      ],
+      "reason": "At alpha=0.10 THR the coverage is exactly 0."
+    },
+    {
+      "id": "S18-C01",
+      "section": 18,
+      "report_lines": [
+        807
+      ],
+      "quote": "fallback_groups 全空",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.*.*.fallback_groups",
+          "value": "{} for all 12 arms x 3 protocols"
+        }
+      ],
+      "reason": "All 36 fallback_groups objects are empty."
+    },
+    {
+      "id": "S18-C02",
+      "section": 18,
+      "report_lines": [
+        809,
+        818,
+        824,
+        829
+      ],
+      "quote": "pred 分组修不动 ClinTox；oracle 只到 0.727",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.1.mol_clintox.mondrian_pred.by_true_label.class_1.coverage",
+          "value": 0.0
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.05.mol_clintox.mondrian_pred.by_true_label.class_1.coverage",
+          "value": 0.45454545454545453
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.1.mol_clintox.mondrian_true_oracle.by_true_label.class_1.coverage",
+          "value": 0.7272727272727273
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.05.mol_clintox.mondrian_true_oracle.by_true_label.class_1.coverage",
+          "value": 0.7272727272727273
+        }
+      ],
+      "reason": "Values round to the reported 0.000/0.455 and 0.727."
+    },
+    {
+      "id": "S18-C03",
+      "section": 18,
+      "report_lines": [
+        813
+      ],
+      "quote": "α=0.10 imaging_raddino global/pred/oracle row",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.1.imaging_raddino.global.by_true_label.class_0.coverage",
+          "value": 0.7663551401869159
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.1.imaging_raddino.global.by_true_label.class_1.coverage",
+          "value": 0.9951219512195122
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.1.imaging_raddino.mondrian_pred.by_true_label.class_0.coverage",
+          "value": 0.7009345794392523
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.1.imaging_raddino.mondrian_pred.by_true_label.class_1.coverage",
+          "value": 0.9951219512195122
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.1.imaging_raddino.mondrian_true_oracle.by_true_label.class_0.coverage",
+          "value": 0.8878504672897196
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.1.imaging_raddino.mondrian_true_oracle.by_true_label.class_1.coverage",
+          "value": 0.8780487804878049
+        }
+      ],
+      "reason": "Report row values are the JSON values rounded to three decimals; direction words (micro-up/reverse-down) follow these values."
+    },
+    {
+      "id": "S18-C04",
+      "section": 18,
+      "report_lines": [
+        814
+      ],
+      "quote": "α=0.10 imaging_resnet18 global/pred/oracle row",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.1.imaging_resnet18.global.by_true_label.class_0.coverage",
+          "value": 0.7757009345794392
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.1.imaging_resnet18.global.by_true_label.class_1.coverage",
+          "value": 0.9902439024390244
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.1.imaging_resnet18.mondrian_pred.by_true_label.class_0.coverage",
+          "value": 0.822429906542056
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.1.imaging_resnet18.mondrian_pred.by_true_label.class_1.coverage",
+          "value": 0.9853658536585366
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.1.imaging_resnet18.mondrian_true_oracle.by_true_label.class_0.coverage",
+          "value": 0.8691588785046729
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.1.imaging_resnet18.mondrian_true_oracle.by_true_label.class_1.coverage",
+          "value": 0.9121951219512195
+        }
+      ],
+      "reason": "Report row values are the JSON values rounded to three decimals; direction words (micro-up/reverse-down) follow these values."
+    },
+    {
+      "id": "S18-C05",
+      "section": 18,
+      "report_lines": [
+        815
+      ],
+      "quote": "α=0.10 imaging_dinov2 global/pred/oracle row",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.1.imaging_dinov2.global.by_true_label.class_0.coverage",
+          "value": 0.8411214953271028
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.1.imaging_dinov2.global.by_true_label.class_1.coverage",
+          "value": 0.9951219512195122
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.1.imaging_dinov2.mondrian_pred.by_true_label.class_0.coverage",
+          "value": 0.8317757009345794
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.1.imaging_dinov2.mondrian_pred.by_true_label.class_1.coverage",
+          "value": 0.975609756097561
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.1.imaging_dinov2.mondrian_true_oracle.by_true_label.class_0.coverage",
+          "value": 0.897196261682243
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.1.imaging_dinov2.mondrian_true_oracle.by_true_label.class_1.coverage",
+          "value": 0.8975609756097561
+        }
+      ],
+      "reason": "Report row values are the JSON values rounded to three decimals; direction words (micro-up/reverse-down) follow these values."
+    },
+    {
+      "id": "S18-C06",
+      "section": 18,
+      "report_lines": [
+        816
+      ],
+      "quote": "α=0.10 mol_bbbp global/pred/oracle row",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.1.mol_bbbp.global.by_true_label.class_0.coverage",
+          "value": 0.4857142857142857
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.1.mol_bbbp.global.by_true_label.class_1.coverage",
+          "value": 0.9938650306748467
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.1.mol_bbbp.mondrian_pred.by_true_label.class_0.coverage",
+          "value": 0.45714285714285713
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.1.mol_bbbp.mondrian_pred.by_true_label.class_1.coverage",
+          "value": 1.0
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.1.mol_bbbp.mondrian_true_oracle.by_true_label.class_0.coverage",
+          "value": 0.9714285714285714
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.1.mol_bbbp.mondrian_true_oracle.by_true_label.class_1.coverage",
+          "value": 0.950920245398773
+        }
+      ],
+      "reason": "Report row values are the JSON values rounded to three decimals; direction words (micro-up/reverse-down) follow these values."
+    },
+    {
+      "id": "S18-C07",
+      "section": 18,
+      "report_lines": [
+        817
+      ],
+      "quote": "α=0.10 mol_bace global/pred/oracle row",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.1.mol_bace.global.by_true_label.class_0.coverage",
+          "value": 0.9393939393939394
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.1.mol_bace.global.by_true_label.class_1.coverage",
+          "value": 0.8269230769230769
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.1.mol_bace.mondrian_pred.by_true_label.class_0.coverage",
+          "value": 0.98989898989899
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.1.mol_bace.mondrian_pred.by_true_label.class_1.coverage",
+          "value": 0.8269230769230769
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.1.mol_bace.mondrian_true_oracle.by_true_label.class_0.coverage",
+          "value": 0.898989898989899
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.1.mol_bace.mondrian_true_oracle.by_true_label.class_1.coverage",
+          "value": 0.8846153846153846
+        }
+      ],
+      "reason": "Report row values are the JSON values rounded to three decimals; direction words (micro-up/reverse-down) follow these values."
+    },
+    {
+      "id": "S18-C08",
+      "section": 18,
+      "report_lines": [
+        818
+      ],
+      "quote": "α=0.10 mol_clintox global/pred/oracle row",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.1.mol_clintox.global.by_true_label.class_0.coverage",
+          "value": 0.9703703703703703
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.1.mol_clintox.global.by_true_label.class_1.coverage",
+          "value": 0.0
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.1.mol_clintox.mondrian_pred.by_true_label.class_0.coverage",
+          "value": 0.9703703703703703
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.1.mol_clintox.mondrian_pred.by_true_label.class_1.coverage",
+          "value": 0.0
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.1.mol_clintox.mondrian_true_oracle.by_true_label.class_0.coverage",
+          "value": 0.8518518518518519
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.1.mol_clintox.mondrian_true_oracle.by_true_label.class_1.coverage",
+          "value": 0.7272727272727273
+        }
+      ],
+      "reason": "Report row values are the JSON values rounded to three decimals; direction words (micro-up/reverse-down) follow these values."
+    },
+    {
+      "id": "S18-C09",
+      "section": 18,
+      "report_lines": [
+        819
+      ],
+      "quote": "α=0.05 imaging_raddino global/pred/oracle row",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.05.imaging_raddino.global.by_true_label.class_0.coverage",
+          "value": 0.8691588785046729
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.05.imaging_raddino.global.by_true_label.class_1.coverage",
+          "value": 1.0
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.05.imaging_raddino.mondrian_pred.by_true_label.class_0.coverage",
+          "value": 0.9252336448598131
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.05.imaging_raddino.mondrian_pred.by_true_label.class_1.coverage",
+          "value": 0.9951219512195122
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.05.imaging_raddino.mondrian_true_oracle.by_true_label.class_0.coverage",
+          "value": 0.9439252336448598
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.05.imaging_raddino.mondrian_true_oracle.by_true_label.class_1.coverage",
+          "value": 0.9463414634146341
+        }
+      ],
+      "reason": "Report row values are the JSON values rounded to three decimals; direction words (micro-up/reverse-down) follow these values."
+    },
+    {
+      "id": "S18-C10",
+      "section": 18,
+      "report_lines": [
+        820
+      ],
+      "quote": "α=0.05 imaging_resnet18 global/pred/oracle row",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.05.imaging_resnet18.global.by_true_label.class_0.coverage",
+          "value": 0.8317757009345794
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.05.imaging_resnet18.global.by_true_label.class_1.coverage",
+          "value": 1.0
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.05.imaging_resnet18.mondrian_pred.by_true_label.class_0.coverage",
+          "value": 0.8785046728971962
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.05.imaging_resnet18.mondrian_pred.by_true_label.class_1.coverage",
+          "value": 0.9853658536585366
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.05.imaging_resnet18.mondrian_true_oracle.by_true_label.class_0.coverage",
+          "value": 0.9158878504672897
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.05.imaging_resnet18.mondrian_true_oracle.by_true_label.class_1.coverage",
+          "value": 0.9609756097560975
+        }
+      ],
+      "reason": "Report row values are the JSON values rounded to three decimals; direction words (micro-up/reverse-down) follow these values."
+    },
+    {
+      "id": "S18-C11",
+      "section": 18,
+      "report_lines": [
+        821
+      ],
+      "quote": "α=0.05 imaging_dinov2 global/pred/oracle row",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.05.imaging_dinov2.global.by_true_label.class_0.coverage",
+          "value": 0.8878504672897196
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.05.imaging_dinov2.global.by_true_label.class_1.coverage",
+          "value": 1.0
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.05.imaging_dinov2.mondrian_pred.by_true_label.class_0.coverage",
+          "value": 0.9158878504672897
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.05.imaging_dinov2.mondrian_pred.by_true_label.class_1.coverage",
+          "value": 0.9951219512195122
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.05.imaging_dinov2.mondrian_true_oracle.by_true_label.class_0.coverage",
+          "value": 0.9906542056074766
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.05.imaging_dinov2.mondrian_true_oracle.by_true_label.class_1.coverage",
+          "value": 0.9365853658536586
+        }
+      ],
+      "reason": "Report row values are the JSON values rounded to three decimals; direction words (micro-up/reverse-down) follow these values."
+    },
+    {
+      "id": "S18-C12",
+      "section": 18,
+      "report_lines": [
+        822
+      ],
+      "quote": "α=0.05 mol_bbbp global/pred/oracle row",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.05.mol_bbbp.global.by_true_label.class_0.coverage",
+          "value": 0.8571428571428571
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.05.mol_bbbp.global.by_true_label.class_1.coverage",
+          "value": 1.0
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.05.mol_bbbp.mondrian_pred.by_true_label.class_0.coverage",
+          "value": 0.8285714285714286
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.05.mol_bbbp.mondrian_pred.by_true_label.class_1.coverage",
+          "value": 1.0
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.05.mol_bbbp.mondrian_true_oracle.by_true_label.class_0.coverage",
+          "value": 1.0
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.05.mol_bbbp.mondrian_true_oracle.by_true_label.class_1.coverage",
+          "value": 0.9938650306748467
+        }
+      ],
+      "reason": "Report row values are the JSON values rounded to three decimals; direction words (micro-up/reverse-down) follow these values."
+    },
+    {
+      "id": "S18-C13",
+      "section": 18,
+      "report_lines": [
+        823
+      ],
+      "quote": "α=0.05 mol_bace global/pred/oracle row",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.05.mol_bace.global.by_true_label.class_0.coverage",
+          "value": 0.9595959595959596
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.05.mol_bace.global.by_true_label.class_1.coverage",
+          "value": 0.9423076923076923
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.05.mol_bace.mondrian_pred.by_true_label.class_0.coverage",
+          "value": 0.98989898989899
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.05.mol_bace.mondrian_pred.by_true_label.class_1.coverage",
+          "value": 0.8846153846153846
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.05.mol_bace.mondrian_true_oracle.by_true_label.class_0.coverage",
+          "value": 0.9595959595959596
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.05.mol_bace.mondrian_true_oracle.by_true_label.class_1.coverage",
+          "value": 1.0
+        }
+      ],
+      "reason": "Report row values are the JSON values rounded to three decimals; direction words (micro-up/reverse-down) follow these values."
+    },
+    {
+      "id": "S18-C14",
+      "section": 18,
+      "report_lines": [
+        824
+      ],
+      "quote": "α=0.05 mol_clintox global/pred/oracle row",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.05.mol_clintox.global.by_true_label.class_0.coverage",
+          "value": 1.0
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.05.mol_clintox.global.by_true_label.class_1.coverage",
+          "value": 0.45454545454545453
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.05.mol_clintox.mondrian_pred.by_true_label.class_0.coverage",
+          "value": 1.0
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.05.mol_clintox.mondrian_pred.by_true_label.class_1.coverage",
+          "value": 0.45454545454545453
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.05.mol_clintox.mondrian_true_oracle.by_true_label.class_0.coverage",
+          "value": 0.8962962962962963
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.05.mol_clintox.mondrian_true_oracle.by_true_label.class_1.coverage",
+          "value": 0.7272727272727273
+        }
+      ],
+      "reason": "Report row values are the JSON values rounded to three decimals; direction words (micro-up/reverse-down) follow these values."
+    },
+    {
+      "id": "S18-C15",
+      "section": 18,
+      "report_lines": [
+        828
+      ],
+      "quote": "pred 分组 ClinTox class_1 0.0000/0.4545 与全局相同；pred_1 无样本无阈值",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.1.mol_clintox.mondrian_pred.by_pred_group",
+          "value": {
+            "pred_0": {
+              "n": 146,
+              "coverage": 0.8972602739726028
+            }
+          }
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.1.mol_clintox.mondrian_pred.q_map",
+          "value": {
+            "0": 0.208
+          }
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.05.mol_clintox.mondrian_pred.q_map",
+          "value": {
+            "0": 0.92
+          }
+        }
+      ],
+      "reason": "Only pred_0 exists in grouped JSON; class_1 coverage equals global at both alphas."
+    },
+    {
+      "id": "S18-C16",
+      "section": 18,
+      "report_lines": [
+        828
+      ],
+      "quote": "argmax 预测阳性 0；292 个样本全判阴性",
+      "status": "missing",
+      "evidence": [
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.1.mol_clintox.mondrian_pred.by_pred_group.pred_0.n",
+          "value": 146
+        }
+      ],
+      "reason": "Allowed grouped JSON records pred_0 n=146 for the conformal-evaluation subset; no 292-sample argmax field exists here."
+    },
+    {
+      "id": "S18-C17",
+      "section": 18,
+      "report_lines": [
+        828
+      ],
+      "quote": "selftest 红队正是模型死亡场景",
+      "status": "missing",
+      "evidence": [],
+      "reason": "Selftest result is not recorded in the allowed JSON."
+    },
+    {
+      "id": "S18-C18",
+      "section": 18,
+      "report_lines": [
+        829
+      ],
+      "quote": "oracle class_1 0.7273/0.7273，低于 0.80/0.85",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.1.mol_clintox.mondrian_true_oracle.by_true_label.class_1.coverage",
+          "value": 0.7272727272727273
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.05.mol_clintox.mondrian_true_oracle.by_true_label.class_1.coverage",
+          "value": 0.7272727272727273
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.1.mol_clintox.mondrian_true_oracle.floor",
+          "value": 0.8
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.05.mol_clintox.mondrian_true_oracle.floor",
+          "value": 0.85
+        }
+      ],
+      "reason": "Value and floors match."
+    },
+    {
+      "id": "S18-C19",
+      "section": 18,
+      "report_lines": [
+        829
+      ],
+      "quote": "11 个阳性、7.5% 正类率",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.1.mol_clintox.global.by_true_label.class_1.n",
+          "value": 11
+        },
+        {
+          "file": "data/clintox_repair_metrics.json",
+          "field": "protocol.n_pos_test",
+          "value": 22
+        },
+        {
+          "file": "data/clintox_repair_metrics.json",
+          "field": "protocol.n_test",
+          "value": 292
+        }
+      ],
+      "reason": "11/146=7.53%; full-test protocol 22/292=7.53%."
+    },
+    {
+      "id": "S18-C20",
+      "section": 18,
+      "report_lines": [
+        829
+      ],
+      "quote": "失败是模型+样本量联合失败，不是阈值协议能修",
+      "status": "missing",
+      "evidence": [],
+      "reason": "Causal attribution is not a JSON field."
+    },
+    {
+      "id": "S18-C21",
+      "section": 18,
+      "report_lines": [
+        830
+      ],
+      "quote": "BBBP 0.486->0.457、oracle 0.971；raddino 0.701<0.766",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.1.mol_bbbp.global.by_true_label.class_0.coverage",
+          "value": 0.4857142857142857
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.1.mol_bbbp.mondrian_pred.by_true_label.class_0.coverage",
+          "value": 0.45714285714285713
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.1.mol_bbbp.mondrian_true_oracle.by_true_label.class_0.coverage",
+          "value": 0.9714285714285714
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.1.imaging_raddino.mondrian_pred.by_true_label.class_0.coverage",
+          "value": 0.7009345794392523
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.1.imaging_raddino.global.by_true_label.class_0.coverage",
+          "value": 0.7663551401869159
+        }
+      ],
+      "reason": "All reported directions and rounded values match JSON."
+    },
+    {
+      "id": "S18-C22",
+      "section": 18,
+      "report_lines": [
+        830
+      ],
+      "quote": "分组只在组内样本足且模型会预测该组时有效",
+      "status": "missing",
+      "evidence": [],
+      "reason": "General causal rule is not recorded in JSON."
+    },
+    {
+      "id": "S18-C23",
+      "section": 18,
+      "report_lines": [
+        831
+      ],
+      "quote": "oracle 把两类拉近：dinov2 0.897/0.898、raddino 0.888/0.878",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.1.imaging_dinov2.mondrian_true_oracle.by_true_label.class_0.coverage",
+          "value": 0.897196261682243
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.1.imaging_dinov2.mondrian_true_oracle.by_true_label.class_1.coverage",
+          "value": 0.8975609756097561
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.1.imaging_raddino.mondrian_true_oracle.by_true_label.class_0.coverage",
+          "value": 0.8878504672897196
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.1.imaging_raddino.mondrian_true_oracle.by_true_label.class_1.coverage",
+          "value": 0.8780487804878049
+        }
+      ],
+      "reason": "Values match after rounding."
+    },
+    {
+      "id": "S18-C24",
+      "section": 18,
+      "report_lines": [
+        835
+      ],
+      "quote": "true 分组是 oracle 上界；pred 分组测试时合法",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "protocol.groups",
+          "value": "pred = argmax(probs), legal at test time; true = true label, oracle ceiling only"
+        }
+      ],
+      "reason": "Protocol string matches."
+    },
+    {
+      "id": "S18-C25",
+      "section": 18,
+      "report_lines": [
+        835
+      ],
+      "quote": "true 分组禁止写进作品集当方法结果",
+      "status": "missing",
+      "evidence": [],
+      "reason": "Reporting prohibition is not a JSON field."
+    },
+    {
+      "id": "S18-C26",
+      "section": 18,
+      "report_lines": [
+        835
+      ],
+      "quote": "pred 分组对 ClinTox 无效",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.1.mol_clintox.mondrian_pred.conditional_ok",
+          "value": false
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.05.mol_clintox.mondrian_pred.conditional_ok",
+          "value": false
+        }
+      ],
+      "reason": "Both pred arms have conditional_ok=false."
+    },
+    {
+      "id": "S18-C27",
+      "section": 18,
+      "report_lines": [
+        836
+      ],
+      "quote": "需要 class weighting/阈值下调/换特征先让模型预测阳性",
+      "status": "missing",
+      "evidence": [],
+      "reason": "Remedy list is not a JSON field."
+    },
+    {
+      "id": "S18-C28",
+      "section": 18,
+      "report_lines": [
+        837
+      ],
+      "quote": "三个独立失效信号，标记当前不可用端点",
+      "status": "missing",
+      "evidence": [],
+      "reason": "Negative-control signal absent from allowed JSON; endpoint-level verdict absent."
+    },
+    {
+      "id": "S18-C29",
+      "section": 18,
+      "report_lines": [
+        846
+      ],
+      "quote": "oracle 分组把 BBBP/raddino 救到 0.89–1.00",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.1.imaging_raddino.mondrian_true_oracle.by_true_label.class_0.coverage",
+          "value": 0.8878504672897196
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.05.imaging_raddino.mondrian_true_oracle.by_true_label.class_1.coverage",
+          "value": 0.9463414634146341
+        },
+        {
+          "file": "data/conformal/grouped_metrics.json",
+          "field": "arms.alpha_0.05.mol_bbbp.mondrian_true_oracle.by_true_label.class_0.coverage",
+          "value": 1.0
+        }
+      ],
+      "reason": "Range is supported by rounded oracle coverage values."
+    },
+    {
+      "id": "S18-C30",
+      "section": 18,
+      "report_lines": [
+        846
+      ],
+      "quote": "修复需要从模型层重做",
+      "status": "missing",
+      "evidence": [],
+      "reason": "Causal remedy claim is not recorded in allowed JSON."
+    },
+    {
+      "id": "S19-C01",
+      "section": 19,
+      "report_lines": [
+        854
+      ],
+      "quote": "同 ECFP4-2048、同 scaffold split，只改 RF 类别权重",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/clintox_repair_metrics.json",
+          "field": "protocol.features",
+          "value": "ECFP4-2048 (same as all prior molecular arms)"
+        },
+        {
+          "file": "data/clintox_repair_metrics.json",
+          "field": "protocol.split",
+          "value": "DeepChem-style scaffold split, zero overlap (same as bench_mol_clintox.py)"
+        }
+      ],
+      "reason": "Protocol fields match."
+    },
+    {
+      "id": "S19-C02",
+      "section": 19,
+      "report_lines": [
+        858
+      ],
+      "quote": "train 1169(pos81)/test292(pos22,7.5%)",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/clintox_repair_metrics.json",
+          "field": "protocol.n_train",
+          "value": 1169
+        },
+        {
+          "file": "data/clintox_repair_metrics.json",
+          "field": "protocol.n_pos_train",
+          "value": 81
+        },
+        {
+          "file": "data/clintox_repair_metrics.json",
+          "field": "protocol.n_test",
+          "value": 292
+        },
+        {
+          "file": "data/clintox_repair_metrics.json",
+          "field": "protocol.n_pos_test",
+          "value": 22
+        }
+      ],
+      "reason": "Counts exact; 22/292=7.53% rounds to 7.5%."
+    },
+    {
+      "id": "S19-C03",
+      "section": 19,
+      "report_lines": [
+        858
+      ],
+      "quote": "1484 行 canonical 去重",
+      "status": "missing",
+      "evidence": [],
+      "reason": "No raw-row/canonicalization field in the allowed repair JSON."
+    },
+    {
+      "id": "S19-C04",
+      "section": 19,
+      "report_lines": [
+        859
+      ],
+      "quote": "RF500、seed42",
+      "status": "missing",
+      "evidence": [],
+      "reason": "Model depth and seed are not present in the allowed repair JSON."
+    },
+    {
+      "id": "S19-C05",
+      "section": 19,
+      "report_lines": [
+        860
+      ],
+      "quote": "阈值扫描 0.5/0.3/0.2/0.1/0.05",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/clintox_repair_metrics.json",
+          "field": "arms.baseline.thresholds[*].threshold",
+          "value": [
+            0.5,
+            0.3,
+            0.2,
+            0.1,
+            0.05
+          ]
+        }
+      ],
+      "reason": "Threshold list matches."
+    },
+    {
+      "id": "S19-C06",
+      "section": 19,
+      "report_lines": [
+        861
+      ],
+      "quote": "阈值在 test 上扫，只作诊断，不是合法选择协议",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/clintox_repair_metrics.json",
+          "field": "protocol.note",
+          "value": "threshold sweep evaluated on TEST for diagnosis only -- not a valid selection protocol; flagged as exploratory"
+        }
+      ],
+      "reason": "Protocol warning matches."
+    },
+    {
+      "id": "S19-C07",
+      "section": 19,
+      "report_lines": [
+        862
+      ],
+      "quote": "selftest 造 8% 正类合成数据",
+      "status": "missing",
+      "evidence": [],
+      "reason": "Selftest configuration not present in allowed JSON."
+    },
+    {
+      "id": "S19-C08",
+      "section": 19,
+      "report_lines": [
+        868
+      ],
+      "quote": "baseline AUC 0.7237; thr0.5 pred_pos0 recall0 MCC0; best-F1 0.20",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/clintox_repair_metrics.json",
+          "field": "arms.baseline.auc",
+          "value": 0.7236531986531985
+        },
+        {
+          "file": "data/clintox_repair_metrics.json",
+          "field": "arms.baseline.thresholds[0].pred_pos",
+          "value": 0
+        },
+        {
+          "file": "data/clintox_repair_metrics.json",
+          "field": "arms.baseline.thresholds[0].recall",
+          "value": 0.0
+        },
+        {
+          "file": "data/clintox_repair_metrics.json",
+          "field": "arms.baseline.thresholds[0].mcc",
+          "value": 0.0
+        },
+        {
+          "file": "data/clintox_repair_metrics.json",
+          "field": "arms.baseline.best_f1_threshold",
+          "value": 0.2
+        }
+      ],
+      "reason": "All values round exactly as reported."
+    },
+    {
+      "id": "S19-C09",
+      "section": 19,
+      "report_lines": [
+        869
+      ],
+      "quote": "balanced AUC 0.8184; thr0.5 pred_pos3 recall0.045 MCC0.100; best-F1 0.30",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/clintox_repair_metrics.json",
+          "field": "arms.balanced.auc",
+          "value": 0.8184343434343434
+        },
+        {
+          "file": "data/clintox_repair_metrics.json",
+          "field": "arms.balanced.thresholds[0].pred_pos",
+          "value": 3
+        },
+        {
+          "file": "data/clintox_repair_metrics.json",
+          "field": "arms.balanced.thresholds[0].recall",
+          "value": 0.045454545454545456
+        },
+        {
+          "file": "data/clintox_repair_metrics.json",
+          "field": "arms.balanced.thresholds[0].mcc",
+          "value": 0.09958769210241354
+        },
+        {
+          "file": "data/clintox_repair_metrics.json",
+          "field": "arms.balanced.best_f1_threshold",
+          "value": 0.3
+        }
+      ],
+      "reason": "All values round exactly as reported."
+    },
+    {
+      "id": "S19-C10",
+      "section": 19,
+      "report_lines": [
+        870
+      ],
+      "quote": "balanced_subsample AUC 0.8230; thr0.5 pred_pos0 recall0 MCC0; best-F1 0.10",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/clintox_repair_metrics.json",
+          "field": "arms.balanced_subsample.auc",
+          "value": 0.8229797979797981
+        },
+        {
+          "file": "data/clintox_repair_metrics.json",
+          "field": "arms.balanced_subsample.thresholds[0].pred_pos",
+          "value": 0
+        },
+        {
+          "file": "data/clintox_repair_metrics.json",
+          "field": "arms.balanced_subsample.thresholds[0].recall",
+          "value": 0.0
+        },
+        {
+          "file": "data/clintox_repair_metrics.json",
+          "field": "arms.balanced_subsample.thresholds[0].mcc",
+          "value": 0.0
+        },
+        {
+          "file": "data/clintox_repair_metrics.json",
+          "field": "arms.balanced_subsample.best_f1_threshold",
+          "value": 0.1
+        }
+      ],
+      "reason": "All values round exactly as reported."
+    },
+    {
+      "id": "S19-C11",
+      "section": 19,
+      "report_lines": [
+        872
+      ],
+      "quote": "AUC 0.7237->0.8230 (+0.0993)",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/clintox_repair_metrics.json",
+          "field": "arms.baseline.auc",
+          "value": 0.7236531986531985
+        },
+        {
+          "file": "data/clintox_repair_metrics.json",
+          "field": "arms.balanced_subsample.auc",
+          "value": 0.8229797979797981
+        }
+      ],
+      "reason": "Difference = 0.0993265993265996, rounds to +0.0993."
+    },
+    {
+      "id": "S19-C12",
+      "section": 19,
+      "report_lines": [
+        874
+      ],
+      "quote": "balanced thr=0.30 pred_pos25 recall0.364 MCC0.284",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/clintox_repair_metrics.json",
+          "field": "arms.balanced.thresholds[1].pred_pos",
+          "value": 25
+        },
+        {
+          "file": "data/clintox_repair_metrics.json",
+          "field": "arms.balanced.thresholds[1].recall",
+          "value": 0.36363636363636365
+        },
+        {
+          "file": "data/clintox_repair_metrics.json",
+          "field": "arms.balanced.thresholds[1].mcc",
+          "value": 0.2836368130871436
+        }
+      ],
+      "reason": "Values round as reported."
+    },
+    {
+      "id": "S19-C13",
+      "section": 19,
+      "report_lines": [
+        874
+      ],
+      "quote": "balanced thr=0.20 recall0.682 MCC0.281",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/clintox_repair_metrics.json",
+          "field": "arms.balanced.thresholds[2].recall",
+          "value": 0.6818181818181818
+        },
+        {
+          "file": "data/clintox_repair_metrics.json",
+          "field": "arms.balanced.thresholds[2].mcc",
+          "value": 0.2811325296350201
+        }
+      ],
+      "reason": "Values round as reported."
+    },
+    {
+      "id": "S19-C14",
+      "section": 19,
+      "report_lines": [
+        874
+      ],
+      "quote": "baseline thr=0.20 recall0.227 MCC0.268",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/clintox_repair_metrics.json",
+          "field": "arms.baseline.thresholds[2].recall",
+          "value": 0.22727272727272727
+        },
+        {
+          "file": "data/clintox_repair_metrics.json",
+          "field": "arms.baseline.thresholds[2].mcc",
+          "value": 0.26771229582620965
+        }
+      ],
+      "reason": "Values round as reported."
+    },
+    {
+      "id": "S19-C15",
+      "section": 19,
+      "report_lines": [
+        874
+      ],
+      "quote": "阳性问题相当程度上是默认阈值错配",
+      "status": "missing",
+      "evidence": [],
+      "reason": "Causal diagnosis is not a JSON field."
+    },
+    {
+      "id": "S19-C16",
+      "section": 19,
+      "report_lines": [
+        880
+      ],
+      "quote": "alpha=0.10 q=0.388 -> threshold0.612; marginal0.9041; size0.973; class1 0 n11",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/clintox_repair_metrics.json",
+          "field": "conformal_80.q",
+          "value": 0.388
+        },
+        {
+          "file": "data/clintox_repair_metrics.json",
+          "field": "conformal_80.marginal",
+          "value": 0.9041095890410958
+        },
+        {
+          "file": "data/clintox_repair_metrics.json",
+          "field": "conformal_80.mean_set_size",
+          "value": 0.9726027397260274
+        },
+        {
+          "file": "data/clintox_repair_metrics.json",
+          "field": "conformal_80.by_true.class_1.coverage",
+          "value": 0.0
+        },
+        {
+          "file": "data/clintox_repair_metrics.json",
+          "field": "conformal_80.by_true.class_1.n",
+          "value": 11
+        }
+      ],
+      "reason": "1-q=0.612; other values round as reported."
+    },
+    {
+      "id": "S19-C17",
+      "section": 19,
+      "report_lines": [
+        881
+      ],
+      "quote": "alpha=0.05 q=0.754 -> threshold0.246; marginal0.9589; size1.137; class1 0.4545 n11",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/clintox_repair_metrics.json",
+          "field": "conformal_95.q",
+          "value": 0.754
+        },
+        {
+          "file": "data/clintox_repair_metrics.json",
+          "field": "conformal_95.marginal",
+          "value": 0.958904109589041
+        },
+        {
+          "file": "data/clintox_repair_metrics.json",
+          "field": "conformal_95.mean_set_size",
+          "value": 1.1369863013698631
+        },
+        {
+          "file": "data/clintox_repair_metrics.json",
+          "field": "conformal_95.by_true.class_1.coverage",
+          "value": 0.45454545454545453
+        },
+        {
+          "file": "data/clintox_repair_metrics.json",
+          "field": "conformal_95.by_true.class_1.n",
+          "value": 11
+        }
+      ],
+      "reason": "1-q=0.246; other values round as reported."
+    },
+    {
+      "id": "S19-C18",
+      "section": 19,
+      "report_lines": [
+        883
+      ],
+      "quote": "alpha=0.05 等价阈值0.246 接近 best-F1 0.30；0.612 高于扫描阈值",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/clintox_repair_metrics.json",
+          "field": "conformal_95.q",
+          "value": 0.754
+        },
+        {
+          "file": "data/clintox_repair_metrics.json",
+          "field": "arms.balanced.best_f1_threshold",
+          "value": 0.3
+        },
+        {
+          "file": "data/clintox_repair_metrics.json",
+          "field": "arms.balanced.thresholds[*].threshold",
+          "value": [
+            0.5,
+            0.3,
+            0.2,
+            0.1,
+            0.05
+          ]
+        }
+      ],
+      "reason": "0.246 and 0.612 derive from q; 0.612 exceeds the scanned maximum 0.5."
+    },
+    {
+      "id": "S19-C19",
+      "section": 19,
+      "report_lines": [
+        887
+      ],
+      "quote": "conformal 分位在 11 个阳性上不稳定",
+      "status": "missing",
+      "evidence": [
+        {
+          "file": "data/clintox_repair_metrics.json",
+          "field": "conformal_80.by_true.class_1.n",
+          "value": 11
+        }
+      ],
+      "reason": "JSON records n=11 and q values, but no instability verdict."
+    },
+    {
+      "id": "S19-C20",
+      "section": 19,
+      "report_lines": [
+        888
+      ],
+      "quote": "0.30 是 test 上扫出，不能写成已验证；需 train/calib 定阈值 test 验证",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/clintox_repair_metrics.json",
+          "field": "protocol.note",
+          "value": "threshold sweep evaluated on TEST for diagnosis only -- not a valid selection protocol; flagged as exploratory"
+        }
+      ],
+      "reason": "Warning matches."
+    },
+    {
+      "id": "S19-C21",
+      "section": 19,
+      "report_lines": [
+        889
+      ],
+      "quote": "三个独立失效信号，ClinTox 仍不可用",
+      "status": "missing",
+      "evidence": [],
+      "reason": "Negative-control signal absent from allowed JSON; endpoint verdict absent."
+    },
+    {
+      "id": "S19-C22",
+      "section": 19,
+      "report_lines": [
+        889
+      ],
+      "quote": "权重只消除 AUC 低这一项，覆盖问题未消除",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/clintox_repair_metrics.json",
+          "field": "arms.balanced_subsample.auc",
+          "value": 0.8229797979797981
+        },
+        {
+          "file": "data/clintox_repair_metrics.json",
+          "field": "conformal_80.by_true.class_1.coverage",
+          "value": 0.0
+        },
+        {
+          "file": "data/clintox_repair_metrics.json",
+          "field": "conformal_95.by_true.class_1.coverage",
+          "value": 0.45454545454545453
+        }
+      ],
+      "reason": "AUC improves while class_1 conformal coverage remains below reported gate."
+    },
+    {
+      "id": "S19-C23",
+      "section": 19,
+      "report_lines": [
+        890
+      ],
+      "quote": "13–15 轮定位到模型+样本量；需按类别分位且扩大阳性样本",
+      "status": "missing",
+      "evidence": [],
+      "reason": "Cross-round causal synthesis and remedy are not fields in the allowed JSON."
+    },
+    {
+      "id": "S19-C24",
+      "section": 19,
+      "report_lines": [
+        899
+      ],
+      "quote": "三类失效叠加诊断案例，不是成功端点",
+      "status": "missing",
+      "evidence": [],
+      "reason": "Portfolio-level framing is not recorded in the allowed JSON."
+    },
+    {
+      "id": "S20-C01",
+      "section": 20,
+      "report_lines": [
+        907
+      ],
+      "quote": "scaffold train1169 -> fit935/calib234; test292(pos22) untouched",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "protocol.split",
+          "value": "scaffold train(1169) -> fit(935)/calibration(234); scaffold test(292) untouched"
+        }
+      ],
+      "reason": "Split string matches."
+    },
+    {
+      "id": "S20-C02",
+      "section": 20,
+      "report_lines": [
+        907,
+        912
+      ],
+      "quote": "四类阈值只在 calibration 上算；no test peeking",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "protocol.no_test_peeking",
+          "value": true
+        },
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.f1.threshold_calib_selected",
+          "value": 0.46
+        },
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.mcc.threshold_calib_selected",
+          "value": 0.46
+        },
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.cost.threshold_calib_selected",
+          "value": 0.30000000000000004
+        },
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.prevalence.threshold_calib_selected",
+          "value": 0.1072961373390558
+        }
+      ],
+      "reason": "Threshold-source fields are calibration-selected; protocol.no_test_peeking=true."
+    },
+    {
+      "id": "S20-C03",
+      "section": 20,
+      "report_lines": [
+        911
+      ],
+      "quote": "balanced 模型 RF500 ECFP4-2048 class_weight=balanced，fit935 训练",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "protocol.model",
+          "value": "RF500 ECFP4-2048 class_weight='balanced' (round-16 best-AUC arm)"
+        },
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "protocol.split",
+          "value": "scaffold train(1169) -> fit(935)/calibration(234)"
+        }
+      ],
+      "reason": "Protocol fields match."
+    },
+    {
+      "id": "S20-C04",
+      "section": 20,
+      "report_lines": [
+        913,
+        914,
+        915
+      ],
+      "quote": "四条规则 f1/mcc/cost/prevalence",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "protocol.rules",
+          "value": [
+            "f1_calib",
+            "mcc_calib",
+            "cost_calib(FN=5*FP)",
+            "prevalence_calib"
+          ]
+        }
+      ],
+      "reason": "Rules match."
+    },
+    {
+      "id": "S20-C05",
+      "section": 20,
+      "report_lines": [
+        916
+      ],
+      "quote": "四条阈值都落在 [0.02,0.98] 且 F1 规则与患病率规则不同",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.f1.threshold_calib_selected",
+          "value": 0.46
+        },
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.mcc.threshold_calib_selected",
+          "value": 0.46
+        },
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.cost.threshold_calib_selected",
+          "value": 0.30000000000000004
+        },
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.prevalence.threshold_calib_selected",
+          "value": 0.1072961373390558
+        }
+      ],
+      "reason": "All four are in range; 0.46 != 0.1073."
+    },
+    {
+      "id": "S20-C06",
+      "section": 20,
+      "report_lines": [
+        916
+      ],
+      "quote": "selftest 验证四条规则",
+      "status": "missing",
+      "evidence": [],
+      "reason": "Selftest execution is not recorded in the allowed JSON."
+    },
+    {
+      "id": "S20-C07",
+      "section": 20,
+      "report_lines": [
+        920
+      ],
+      "quote": "test AUC=0.8384，无 test 信息泄漏",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "train_test_auc",
+          "value": 0.8383838383838385
+        },
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "protocol.no_test_peeking",
+          "value": true
+        }
+      ],
+      "reason": "AUC rounds to 0.8384; leakage flag is false."
+    },
+    {
+      "id": "S20-C08",
+      "section": 20,
+      "report_lines": [
+        924
+      ],
+      "quote": "legal-threshold rule row f1",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.f1.threshold_calib_selected",
+          "value": 0.46
+        },
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.f1.calib_metrics.f1",
+          "value": 0.7000000000000001
+        },
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.f1.calib_metrics.mcc",
+          "value": 0.7001179875023714
+        },
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.f1.test_diagnostic.hard_decision.pred_pos",
+          "value": 1
+        },
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.f1.test_diagnostic.hard_decision.recall",
+          "value": 0.09090909090909091
+        },
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.f1.test_diagnostic.hard_decision.precision",
+          "value": 1.0
+        },
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.f1.test_diagnostic.hard_decision.mcc",
+          "value": 0.29092868272585615
+        },
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.f1.test_diagnostic.set_class_coverage.class_1.coverage",
+          "value": 0.0
+        }
+      ],
+      "reason": "Row values are the JSON values rounded to displayed precision; this row corresponds to test_diagnostic.n_test=146."
+    },
+    {
+      "id": "S20-C09",
+      "section": 20,
+      "report_lines": [
+        925
+      ],
+      "quote": "legal-threshold rule row mcc",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.mcc.threshold_calib_selected",
+          "value": 0.46
+        },
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.mcc.calib_metrics.f1",
+          "value": 0.7000000000000001
+        },
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.mcc.calib_metrics.mcc",
+          "value": 0.7001179875023714
+        },
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.mcc.test_diagnostic.hard_decision.pred_pos",
+          "value": 1
+        },
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.mcc.test_diagnostic.hard_decision.recall",
+          "value": 0.09090909090909091
+        },
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.mcc.test_diagnostic.hard_decision.precision",
+          "value": 1.0
+        },
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.mcc.test_diagnostic.hard_decision.mcc",
+          "value": 0.29092868272585615
+        },
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.mcc.test_diagnostic.set_class_coverage.class_1.coverage",
+          "value": 0.0
+        }
+      ],
+      "reason": "Row values are the JSON values rounded to displayed precision; this row corresponds to test_diagnostic.n_test=146."
+    },
+    {
+      "id": "S20-C10",
+      "section": 20,
+      "report_lines": [
+        926
+      ],
+      "quote": "legal-threshold rule row cost",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.cost.threshold_calib_selected",
+          "value": 0.30000000000000004
+        },
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.cost.calib_metrics.f1",
+          "value": 0.6923076923076923
+        },
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.cost.calib_metrics.mcc",
+          "value": 0.6543379405194887
+        },
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.cost.test_diagnostic.hard_decision.pred_pos",
+          "value": 11
+        },
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.cost.test_diagnostic.hard_decision.recall",
+          "value": 0.36363636363636365
+        },
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.cost.test_diagnostic.hard_decision.precision",
+          "value": 0.36363636363636365
+        },
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.cost.test_diagnostic.hard_decision.mcc",
+          "value": 0.3117845117845118
+        },
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.cost.test_diagnostic.set_class_coverage.class_1.coverage",
+          "value": 0.0
+        }
+      ],
+      "reason": "Row values are the JSON values rounded to displayed precision; this row corresponds to test_diagnostic.n_test=146."
+    },
+    {
+      "id": "S20-C11",
+      "section": 20,
+      "report_lines": [
+        927
+      ],
+      "quote": "legal-threshold rule row prevalence",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.prevalence.threshold_calib_selected",
+          "value": 0.1072961373390558
+        },
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.prevalence.calib_metrics.f1",
+          "value": 0.36220472440944884
+        },
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.prevalence.calib_metrics.mcc",
+          "value": 0.33698792052110127
+        },
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.prevalence.test_diagnostic.hard_decision.pred_pos",
+          "value": 100
+        },
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.prevalence.test_diagnostic.hard_decision.recall",
+          "value": 0.9090909090909091
+        },
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.prevalence.test_diagnostic.hard_decision.precision",
+          "value": 0.1
+        },
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.prevalence.test_diagnostic.hard_decision.mcc",
+          "value": 0.13774008863003637
+        },
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.prevalence.test_diagnostic.set_class_coverage.class_1.coverage",
+          "value": 0.0
+        }
+      ],
+      "reason": "Row values are the JSON values rounded to displayed precision; this row corresponds to test_diagnostic.n_test=146."
+    },
+    {
+      "id": "S20-C12",
+      "section": 20,
+      "report_lines": [
+        929
+      ],
+      "quote": "四条规则 conformal class_1 覆盖全部 0.0000",
+      "status": "mismatch",
+      "evidence": [
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.*.test_diagnostic.set_class_coverage.class_1.coverage",
+          "value": "0.0 for all 4 rules"
+        },
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.*.test_diagnostic_95.set_class_coverage.class_1.coverage",
+          "value": "0.6363636363636364 for all 4 rules"
+        },
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.*.test_diagnostic.marginal_set_coverage",
+          "value": 0.8972602739726028
+        },
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.*.test_diagnostic_95.marginal_set_coverage",
+          "value": 0.9726027397260274
+        }
+      ],
+      "reason": "0.0000 is true only for the alpha=0.10 diagnostic; the JSON also records alpha=0.95 class_1 coverage 0.6364. The report's unqualified statement omits that scope.",
+      "fix": "Specify alpha=0.10 in the table/claim, or add the alpha=0.95 coverage 0.6364.",
+      "verifier": {
+        "report_lines": [
+          922,
+          929
+        ],
+        "json_fields": [
+          "arms.f1.test_diagnostic.set_class_coverage.class_1.coverage",
+          "arms.f1.test_diagnostic_95.set_class_coverage.class_1.coverage"
+        ],
+        "computation": "alpha=0.10 gives 0.0; alpha=0.95 gives 0.6363636363636364"
+      }
+    },
+    {
+      "id": "S20-C13",
+      "section": 20,
+      "report_lines": [
+        929
+      ],
+      "quote": "边际0.897、class_0 0.970，与阈值无关",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.*.test_diagnostic.marginal_set_coverage",
+          "value": 0.8972602739726028
+        },
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.*.test_diagnostic.set_class_coverage.class_0.coverage",
+          "value": 0.9703703703703703
+        }
+      ],
+      "reason": "At alpha=0.10 these values are invariant across the four thresholds and round as reported."
+    },
+    {
+      "id": "S20-C14",
+      "section": 20,
+      "report_lines": [
+        929,
+        940
+      ],
+      "quote": "决策阈值与 conformal 分位是两条独立轴",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.f1.threshold_calib_selected",
+          "value": 0.46
+        },
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.cost.threshold_calib_selected",
+          "value": 0.30000000000000004
+        },
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.prevalence.threshold_calib_selected",
+          "value": 0.1072961373390558
+        },
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.*.test_diagnostic.set_class_coverage.class_1.coverage",
+          "value": "0.0 for all thresholds"
+        }
+      ],
+      "reason": "Different decision thresholds correspond to identical conformal coverage within alpha=0.10."
+    },
+    {
+      "id": "S20-C15",
+      "section": 20,
+      "report_lines": [
+        933
+      ],
+      "quote": "第十六轮 best-F1 0.30；cost_calib 也是 0.300，非偷看",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/clintox_repair_metrics.json",
+          "field": "arms.balanced.best_f1_threshold",
+          "value": 0.3
+        },
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.cost.threshold_calib_selected",
+          "value": 0.30000000000000004
+        },
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "protocol.no_test_peeking",
+          "value": true
+        }
+      ],
+      "reason": "Values match; the legal-threshold source is calibration field."
+    },
+    {
+      "id": "S20-C16",
+      "section": 20,
+      "report_lines": [
+        934
+      ],
+      "quote": "cost_calib test recall0.364/precision0.364/MCC0.312 是盲评",
+      "status": "mismatch",
+      "evidence": [
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "protocol.split",
+          "value": "scaffold test(292) untouched"
+        },
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.cost.test_diagnostic.n_test",
+          "value": 146
+        },
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.cost.test_diagnostic.hard_decision.recall",
+          "value": 0.36363636363636365
+        },
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.cost.test_diagnostic.hard_decision.precision",
+          "value": 0.36363636363636365
+        },
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.cost.test_diagnostic.hard_decision.mcc",
+          "value": 0.3117845117845118
+        }
+      ],
+      "reason": "Metric values round correctly, but the JSON evaluates them on test_diagnostic.n_test=146, while the report frames the blind test as 292 examples.",
+      "fix": "Label these metrics as the 146-example conformal-evaluation split, or provide metrics over the full 292-example scaffold test.",
+      "verifier": {
+        "report_lines": [
+          907,
+          922,
+          934
+        ],
+        "json_fields": [
+          "protocol.split",
+          "arms.cost.test_diagnostic.n_test"
+        ],
+        "computation": "protocol.split test=292; table metrics come from test_diagnostic with n_test=146"
+      }
+    },
+    {
+      "id": "S20-C17",
+      "section": 20,
+      "report_lines": [
+        934
+      ],
+      "quote": "第十六轮 0.682 recall 没有合法来源",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/clintox_repair_metrics.json",
+          "field": "protocol.note",
+          "value": "threshold sweep evaluated on TEST for diagnosis only -- not a valid selection protocol; flagged as exploratory"
+        },
+        {
+          "file": "data/clintox_repair_metrics.json",
+          "field": "arms.balanced.thresholds[2].recall",
+          "value": 0.6818181818181818
+        }
+      ],
+      "reason": "The 0.20 threshold recall rounds to 0.682 and is flagged test-swept."
+    },
+    {
+      "id": "S20-C18",
+      "section": 20,
+      "report_lines": [
+        935
+      ],
+      "quote": "FN=5xFP 规则给 0.300 vs F1/MCC 0.460；MCC 0.312 vs 0.291",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "protocol.rules",
+          "value": [
+            "cost_calib(FN=5*FP)"
+          ]
+        },
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.cost.threshold_calib_selected",
+          "value": 0.30000000000000004
+        },
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.f1.threshold_calib_selected",
+          "value": 0.46
+        },
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.cost.test_diagnostic.hard_decision.mcc",
+          "value": 0.3117845117845118
+        },
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.f1.test_diagnostic.hard_decision.mcc",
+          "value": 0.29092868272585615
+        }
+      ],
+      "reason": "Thresholds and MCC values round as reported."
+    },
+    {
+      "id": "S20-C19",
+      "section": 20,
+      "report_lines": [
+        935
+      ],
+      "quote": "用哪个规则本身是建模决定，不能事后挑",
+      "status": "missing",
+      "evidence": [],
+      "reason": "Modeling-decision norm is not recorded in JSON."
+    },
+    {
+      "id": "S20-C20",
+      "section": 20,
+      "report_lines": [
+        939
+      ],
+      "quote": "最佳 MCC 0.312、recall 0.364 不构成可靠阳性识别",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.cost.test_diagnostic.hard_decision.mcc",
+          "value": 0.3117845117845118
+        },
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.cost.test_diagnostic.hard_decision.recall",
+          "value": 0.36363636363636365
+        }
+      ],
+      "reason": "Numbers round correctly; reliability threshold is not in JSON."
+    },
+    {
+      "id": "S20-C21",
+      "section": 20,
+      "report_lines": [
+        939
+      ],
+      "quote": "prevalence recall0.909 precision0.100，几乎全报阳性",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.prevalence.test_diagnostic.hard_decision.recall",
+          "value": 0.9090909090909091
+        },
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.prevalence.test_diagnostic.hard_decision.precision",
+          "value": 0.1
+        },
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.prevalence.test_diagnostic.hard_decision.pred_pos",
+          "value": 100
+        }
+      ],
+      "reason": "Values round correctly; 100/146 pred_pos supports 'mostly positive'."
+    },
+    {
+      "id": "S20-C22",
+      "section": 20,
+      "report_lines": [
+        939
+      ],
+      "quote": "临床价值有限",
+      "status": "missing",
+      "evidence": [],
+      "reason": "Clinical-value judgment is not a JSON field."
+    },
+    {
+      "id": "S20-C23",
+      "section": 20,
+      "report_lines": [
+        941
+      ],
+      "quote": "calibration 只有 234 例",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "protocol.split",
+          "value": "fit(935)/calibration(234)"
+        }
+      ],
+      "reason": "Protocol records calibration=234."
+    },
+    {
+      "id": "S20-C24",
+      "section": 20,
+      "report_lines": [
+        941
+      ],
+      "quote": "calibration 阳性约 19 例",
+      "status": "mismatch",
+      "evidence": [
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.f1.calib_metrics.tp",
+          "value": 14
+        },
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.f1.calib_metrics.fn",
+          "value": 11
+        },
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.cost.calib_metrics.tp",
+          "value": 18
+        },
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.cost.calib_metrics.fn",
+          "value": 7
+        },
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.prevalence.calib_metrics.tp",
+          "value": 23
+        },
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "arms.prevalence.calib_metrics.fn",
+          "value": 2
+        }
+      ],
+      "reason": "Every calibration confusion matrix has tp+fn=25 positives, not about 19.",
+      "fix": "Change to 'calibration 234 例、阳性 25 例' (or cite a separately stored split if 19 is intended).",
+      "verifier": {
+        "report_lines": [
+          941
+        ],
+        "json_fields": [
+          "arms.f1.calib_metrics.tp",
+          "arms.f1.calib_metrics.fn",
+          "arms.cost.calib_metrics.tp",
+          "arms.cost.calib_metrics.fn"
+        ],
+        "computation": "tp+fn=25 for f1/mcc/cost/prevalence calibration confusion matrices"
+      }
+    },
+    {
+      "id": "S20-C25",
+      "section": 20,
+      "report_lines": [
+        941
+      ],
+      "quote": "单一 seed42 切分、未做多seed、不写稳定区间",
+      "status": "missing",
+      "evidence": [],
+      "reason": "Legal-threshold JSON has no seed or multi-seed record."
+    },
+    {
+      "id": "S20-C26",
+      "section": 20,
+      "report_lines": [
+        942
+      ],
+      "quote": "AUC 合法做到 0.8384",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/clintox_legal_threshold_metrics.json",
+          "field": "train_test_auc",
+          "value": 0.8383838383838385
+        }
+      ],
+      "reason": "Rounds to 0.8384."
+    },
+    {
+      "id": "S20-C27",
+      "section": 20,
+      "report_lines": [
+        942
+      ],
+      "quote": "阳性决策与 conformal 覆盖两条路都未达标",
+      "status": "missing",
+      "evidence": [],
+      "reason": "Pass/fail criteria for 'reliable positive decision' are not recorded in JSON."
+    },
+    {
+      "id": "S20-C28",
+      "section": 20,
+      "report_lines": [
+        951
+      ],
+      "quote": "失败是结构性的，不是某一个超参数能补",
+      "status": "missing",
+      "evidence": [],
+      "reason": "Causal synthesis is not a JSON field."
+    }
+  ]
+}

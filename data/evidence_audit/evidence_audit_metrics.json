@@ -1,12 +1,12 @@
 {
   "experiment": "Round 11+12: evidence-chain and narrative-coherence audit of BME-DEEP-DIVE.md",
-  "created_at_utc": "2026-11-27T02:24:53.056832+00:00",
+  "created_at_utc": "2026-12-02T16:45:03.901271+00:00",
   "report": "BME-DEEP-DIVE.md",
-  "n_claims": 35,
-  "n_claims_pass": 35,
-  "n_narrative_rules": 6,
-  "n_narrative_pass": 6,
-  "n_pass": 41,
+  "n_claims": 64,
+  "n_claims_pass": 64,
+  "n_narrative_rules": 11,
+  "n_narrative_pass": 11,
+  "n_pass": 75,
   "n_fail": 0,
   "failures": [],
   "method": "each claim's report string must equal its JSON value rendered at the report's precision AND appear verbatim in the report; no fuzzy matching",
@@ -360,6 +360,296 @@
       "value_matches": true,
       "in_report": true,
       "pass": true
+    },
+    {
+      "claim": "cf.raddino.thr",
+      "report_shown": "0.9167",
+      "json_value": 0.9166666666666666,
+      "rendered": "0.9167",
+      "source": "data/conformal/conformal_metrics.json:arms[alpha_0.1].imaging_raddino.thr.coverage",
+      "value_matches": true,
+      "in_report": true,
+      "pass": true
+    },
+    {
+      "claim": "cf.raddino.size",
+      "report_shown": "1.051",
+      "json_value": 1.0512820512820513,
+      "rendered": "1.051",
+      "source": "data/conformal/conformal_metrics.json:arms[alpha_0.1].imaging_raddino.thr.mean_set_size",
+      "value_matches": true,
+      "in_report": true,
+      "pass": true
+    },
+    {
+      "claim": "cf.raddino.aps",
+      "report_shown": "0.9006",
+      "json_value": 0.9006410256410257,
+      "rendered": "0.9006",
+      "source": "data/conformal/conformal_metrics.json:arms[alpha_0.1].imaging_raddino.aps.coverage",
+      "value_matches": true,
+      "in_report": true,
+      "pass": true
+    },
+    {
+      "claim": "cf.resnet.thr",
+      "report_shown": "0.9167",
+      "json_value": 0.9166666666666666,
+      "rendered": "0.9167",
+      "source": "data/conformal/conformal_metrics.json:arms[alpha_0.1].imaging_resnet18.thr.coverage",
+      "value_matches": true,
+      "in_report": true,
+      "pass": true
+    },
+    {
+      "claim": "cf.dinov2.aps",
+      "report_shown": "0.9423",
+      "json_value": 0.9423076923076923,
+      "rendered": "0.9423",
+      "source": "data/conformal/conformal_metrics.json:arms[alpha_0.1].imaging_dinov2.aps.coverage",
+      "value_matches": true,
+      "in_report": true,
+      "pass": true
+    },
+    {
+      "claim": "cf.bbbp.aps",
+      "report_shown": "0.9141",
+      "json_value": 0.9141414141414141,
+      "rendered": "0.9141",
+      "source": "data/conformal/conformal_metrics.json:arms[alpha_0.1].mol_bbbp.aps.coverage",
+      "value_matches": true,
+      "in_report": true,
+      "pass": true
+    },
+    {
+      "claim": "cf.bace.thr",
+      "report_shown": "0.9007",
+      "json_value": 0.9006622516556292,
+      "rendered": "0.9007",
+      "source": "data/conformal/conformal_metrics.json:arms[alpha_0.1].mol_bace.thr.coverage",
+      "value_matches": true,
+      "in_report": true,
+      "pass": true
+    },
+    {
+      "claim": "cf.clintox.thr",
+      "report_shown": "0.8973",
+      "json_value": 0.8972602739726028,
+      "rendered": "0.8973",
+      "source": "data/conformal/conformal_metrics.json:arms[alpha_0.1].mol_clintox.thr.coverage",
+      "value_matches": true,
+      "in_report": true,
+      "pass": true
+    },
+    {
+      "claim": "cf05.raddino",
+      "report_shown": "0.9551",
+      "json_value": 0.9551282051282052,
+      "rendered": "0.9551",
+      "source": "data/conformal/conformal_metrics.json:arms[alpha_0.05].imaging_raddino.thr.coverage",
+      "value_matches": true,
+      "in_report": true,
+      "pass": true
+    },
+    {
+      "claim": "cf05.clintox",
+      "report_shown": "0.9452",
+      "json_value": 0.9452054794520548,
+      "rendered": "0.9452",
+      "source": "data/conformal/conformal_metrics.json:arms[alpha_0.05].mol_clintox.aps.coverage",
+      "value_matches": true,
+      "in_report": true,
+      "pass": true
+    },
+    {
+      "claim": "cond.raddino.c0",
+      "report_shown": "0.7664",
+      "json_value": 0.7663551401869159,
+      "rendered": "0.7664",
+      "source": "data/conformal/conditional_metrics.json:arms[alpha_0.1].imaging_raddino.thr.subgroups.class_0.coverage",
+      "value_matches": true,
+      "in_report": true,
+      "pass": true
+    },
+    {
+      "claim": "cond.raddino.c1",
+      "report_shown": "0.9951",
+      "json_value": 0.9951219512195122,
+      "rendered": "0.9951",
+      "source": "data/conformal/conditional_metrics.json:arms[alpha_0.1].imaging_raddino.thr.subgroups.class_1.coverage",
+      "value_matches": true,
+      "in_report": true,
+      "pass": true
+    },
+    {
+      "claim": "cond.bbbp.c0",
+      "report_shown": "0.4857",
+      "json_value": 0.4857142857142857,
+      "rendered": "0.4857",
+      "source": "data/conformal/conditional_metrics.json:arms[alpha_0.1].mol_bbbp.thr.subgroups.class_0.coverage",
+      "value_matches": true,
+      "in_report": true,
+      "pass": true
+    },
+    {
+      "claim": "cond.bace.c0",
+      "report_shown": "0.9394",
+      "json_value": 0.9393939393939394,
+      "rendered": "0.9394",
+      "source": "data/conformal/conditional_metrics.json:arms[alpha_0.1].mol_bace.thr.subgroups.class_0.coverage",
+      "value_matches": true,
+      "in_report": true,
+      "pass": true
+    },
+    {
+      "claim": "cond.clintox.c1",
+      "report_shown": "0.0000",
+      "json_value": 0.0,
+      "rendered": "0.0000",
+      "source": "data/conformal/conditional_metrics.json:arms[alpha_0.1].mol_clintox.thr.subgroups.class_1.coverage",
+      "value_matches": true,
+      "in_report": true,
+      "pass": true
+    },
+    {
+      "claim": "cond05.clintox.c1",
+      "report_shown": "0.4545",
+      "json_value": 0.45454545454545453,
+      "rendered": "0.4545",
+      "source": "data/conformal/conditional_metrics.json:arms[alpha_0.05].mol_clintox.thr.subgroups.class_1.coverage",
+      "value_matches": true,
+      "in_report": true,
+      "pass": true
+    },
+    {
+      "claim": "grp.clintox.pred.c1",
+      "report_shown": "0.0000",
+      "json_value": 0.0,
+      "rendered": "0.0000",
+      "source": "data/conformal/grouped_metrics.json:arms[alpha_0.1].mol_clintox.mondrian_pred.by_true_label.class_1.coverage",
+      "value_matches": true,
+      "in_report": true,
+      "pass": true
+    },
+    {
+      "claim": "grp.clintox.oracle.c1",
+      "report_shown": "0.7273",
+      "json_value": 0.7272727272727273,
+      "rendered": "0.7273",
+      "source": "data/conformal/grouped_metrics.json:arms[alpha_0.1].mol_clintox.mondrian_true_oracle.by_true_label.class_1.coverage",
+      "value_matches": true,
+      "in_report": true,
+      "pass": true
+    },
+    {
+      "claim": "grp.bbbp.pred.c0",
+      "report_shown": "0.457",
+      "json_value": 0.45714285714285713,
+      "rendered": "0.457",
+      "source": "data/conformal/grouped_metrics.json:arms[alpha_0.1].mol_bbbp.mondrian_pred.by_true_label.class_0.coverage",
+      "value_matches": true,
+      "in_report": true,
+      "pass": true
+    },
+    {
+      "claim": "rep.baseline.auc",
+      "report_shown": "0.7237",
+      "json_value": 0.7236531986531985,
+      "rendered": "0.7237",
+      "source": "data/clintox_repair_metrics.json:arms.baseline.auc",
+      "value_matches": true,
+      "in_report": true,
+      "pass": true
+    },
+    {
+      "claim": "rep.balanced.auc",
+      "report_shown": "0.8184",
+      "json_value": 0.8184343434343434,
+      "rendered": "0.8184",
+      "source": "data/clintox_repair_metrics.json:arms.balanced.auc",
+      "value_matches": true,
+      "in_report": true,
+      "pass": true
+    },
+    {
+      "claim": "rep.subs.auc",
+      "report_shown": "0.8230",
+      "json_value": 0.8229797979797981,
+      "rendered": "0.8230",
+      "source": "data/clintox_repair_metrics.json:arms.balanced_subsample.auc",
+      "value_matches": true,
+      "in_report": true,
+      "pass": true
+    },
+    {
+      "claim": "rep.c1_80",
+      "report_shown": "0.0000",
+      "json_value": 0.0,
+      "rendered": "0.0000",
+      "source": "data/clintox_repair_metrics.json:conformal_80.by_true.class_1.coverage",
+      "value_matches": true,
+      "in_report": true,
+      "pass": true
+    },
+    {
+      "claim": "rep.c1_95",
+      "report_shown": "0.4545",
+      "json_value": 0.45454545454545453,
+      "rendered": "0.4545",
+      "source": "data/clintox_repair_metrics.json:conformal_95.by_true.class_1.coverage",
+      "value_matches": true,
+      "in_report": true,
+      "pass": true
+    },
+    {
+      "claim": "legal.auc",
+      "report_shown": "0.8384",
+      "json_value": 0.8383838383838385,
+      "rendered": "0.8384",
+      "source": "data/clintox_legal_threshold_metrics.json:train_test_auc",
+      "value_matches": true,
+      "in_report": true,
+      "pass": true
+    },
+    {
+      "claim": "legal.cost.thr",
+      "report_shown": "0.300",
+      "json_value": 0.30000000000000004,
+      "rendered": "0.300",
+      "source": "data/clintox_legal_threshold_metrics.json:arms.cost.threshold_calib_selected",
+      "value_matches": true,
+      "in_report": true,
+      "pass": true
+    },
+    {
+      "claim": "legal.cost.recall",
+      "report_shown": "0.364",
+      "json_value": 0.36363636363636365,
+      "rendered": "0.364",
+      "source": "data/clintox_legal_threshold_metrics.json:arms.cost.test_diagnostic.hard_decision.recall",
+      "value_matches": true,
+      "in_report": true,
+      "pass": true
+    },
+    {
+      "claim": "legal.cost.mcc",
+      "report_shown": "0.312",
+      "json_value": 0.3117845117845118,
+      "rendered": "0.312",
+      "source": "data/clintox_legal_threshold_metrics.json:arms.cost.test_diagnostic.hard_decision.mcc",
+      "value_matches": true,
+      "in_report": true,
+      "pass": true
+    },
+    {
+      "claim": "legal.prev.recall",
+      "report_shown": "0.909",
+      "json_value": 0.9090909090909091,
+      "rendered": "0.909",
+      "source": "data/clintox_legal_threshold_metrics.json:arms.prevalence.test_diagnostic.hard_decision.recall",
+      "value_matches": true,
+      "in_report": true,
+      "pass": true
     }
   ],
   "narrative_rules": [
@@ -395,6 +685,36 @@
     },
     {
       "rule": "scope_five_directions",
+      "required_missing": [],
+      "forbidden_present": [],
+      "pass": true
+    },
+    {
+      "rule": "conformal_marginal",
+      "required_missing": [],
+      "forbidden_present": [],
+      "pass": true
+    },
+    {
+      "rule": "conditional_collapse",
+      "required_missing": [],
+      "forbidden_present": [],
+      "pass": true
+    },
+    {
+      "rule": "grouped_repair_boundary",
+      "required_missing": [],
+      "forbidden_present": [],
+      "pass": true
+    },
+    {
+      "rule": "clintox_unusable",
+      "required_missing": [],
+      "forbidden_present": [],
+      "pass": true
+    },
+    {
+      "rule": "legal_threshold_blind",
       "required_missing": [],
       "forbidden_present": [],
       "pass": true

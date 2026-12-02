@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -63,6 +64,40 @@ CLAIMS = [
     ("prereg.eeg.A_acc",     "0.5086", "data/prereg/prereg_eeg_metrics.json", "arms.A_csp.acc", 4),
     ("prereg.eeg.B_acc",     "0.4494", "data/prereg/prereg_eeg_metrics.json", "arms.B_tangent.acc", 4),
     ("prereg.eeg.diff",      "-0.0593", "data/prereg/prereg_eeg_metrics.json", "paired_diff_B_minus_A.point", 4),
+    # --- 第十三轮 conformal 边际覆盖（第十六节）---
+    ("cf.raddino.thr",       "0.9167", "data/conformal/conformal_metrics.json", "arms[alpha_0.1].imaging_raddino.thr.coverage", 4),
+    ("cf.raddino.size",      "1.051",  "data/conformal/conformal_metrics.json", "arms[alpha_0.1].imaging_raddino.thr.mean_set_size", 3),
+    ("cf.raddino.aps",       "0.9006", "data/conformal/conformal_metrics.json", "arms[alpha_0.1].imaging_raddino.aps.coverage", 4),
+    ("cf.resnet.thr",        "0.9167", "data/conformal/conformal_metrics.json", "arms[alpha_0.1].imaging_resnet18.thr.coverage", 4),
+    ("cf.dinov2.aps",        "0.9423", "data/conformal/conformal_metrics.json", "arms[alpha_0.1].imaging_dinov2.aps.coverage", 4),
+    ("cf.bbbp.aps",          "0.9141", "data/conformal/conformal_metrics.json", "arms[alpha_0.1].mol_bbbp.aps.coverage", 4),
+    ("cf.bace.thr",          "0.9007", "data/conformal/conformal_metrics.json", "arms[alpha_0.1].mol_bace.thr.coverage", 4),
+    ("cf.clintox.thr",       "0.8973", "data/conformal/conformal_metrics.json", "arms[alpha_0.1].mol_clintox.thr.coverage", 4),
+    ("cf05.raddino",         "0.9551", "data/conformal/conformal_metrics.json", "arms[alpha_0.05].imaging_raddino.thr.coverage", 4),
+    ("cf05.clintox",         "0.9452", "data/conformal/conformal_metrics.json", "arms[alpha_0.05].mol_clintox.aps.coverage", 4),
+    # --- 第十四轮条件覆盖（第十七节）---
+    ("cond.raddino.c0",      "0.7664", "data/conformal/conditional_metrics.json", "arms[alpha_0.1].imaging_raddino.thr.subgroups.class_0.coverage", 4),
+    ("cond.raddino.c1",      "0.9951", "data/conformal/conditional_metrics.json", "arms[alpha_0.1].imaging_raddino.thr.subgroups.class_1.coverage", 4),
+    ("cond.bbbp.c0",         "0.4857", "data/conformal/conditional_metrics.json", "arms[alpha_0.1].mol_bbbp.thr.subgroups.class_0.coverage", 4),
+    ("cond.bace.c0",         "0.9394", "data/conformal/conditional_metrics.json", "arms[alpha_0.1].mol_bace.thr.subgroups.class_0.coverage", 4),
+    ("cond.clintox.c1",      "0.0000", "data/conformal/conditional_metrics.json", "arms[alpha_0.1].mol_clintox.thr.subgroups.class_1.coverage", 4),
+    ("cond05.clintox.c1",    "0.4545", "data/conformal/conditional_metrics.json", "arms[alpha_0.05].mol_clintox.thr.subgroups.class_1.coverage", 4),
+    # --- 第十五轮分组校准（第十八节）---
+    ("grp.clintox.pred.c1",  "0.0000", "data/conformal/grouped_metrics.json", "arms[alpha_0.1].mol_clintox.mondrian_pred.by_true_label.class_1.coverage", 4),
+    ("grp.clintox.oracle.c1","0.7273", "data/conformal/grouped_metrics.json", "arms[alpha_0.1].mol_clintox.mondrian_true_oracle.by_true_label.class_1.coverage", 4),
+    ("grp.bbbp.pred.c0",     "0.457",  "data/conformal/grouped_metrics.json", "arms[alpha_0.1].mol_bbbp.mondrian_pred.by_true_label.class_0.coverage", 3),
+    # --- 第十六轮 ClinTox 模型层修复（第十九节）---
+    ("rep.baseline.auc",     "0.7237", "data/clintox_repair_metrics.json", "arms.baseline.auc", 4),
+    ("rep.balanced.auc",     "0.8184", "data/clintox_repair_metrics.json", "arms.balanced.auc", 4),
+    ("rep.subs.auc",         "0.8230", "data/clintox_repair_metrics.json", "arms.balanced_subsample.auc", 4),
+    ("rep.c1_80",            "0.0000", "data/clintox_repair_metrics.json", "conformal_80.by_true.class_1.coverage", 4),
+    ("rep.c1_95",            "0.4545", "data/clintox_repair_metrics.json", "conformal_95.by_true.class_1.coverage", 4),
+    # --- 第十七轮合法阈值（第二十节）---
+    ("legal.auc",            "0.8384", "data/clintox_legal_threshold_metrics.json", "train_test_auc", 4),
+    ("legal.cost.thr",       "0.300",  "data/clintox_legal_threshold_metrics.json", "arms.cost.threshold_calib_selected", 3),
+    ("legal.cost.recall",    "0.364",  "data/clintox_legal_threshold_metrics.json", "arms.cost.test_diagnostic.hard_decision.recall", 3),
+    ("legal.cost.mcc",       "0.312",  "data/clintox_legal_threshold_metrics.json", "arms.cost.test_diagnostic.hard_decision.mcc", 3),
+    ("legal.prev.recall",    "0.909",  "data/clintox_legal_threshold_metrics.json", "arms.prevalence.test_diagnostic.hard_decision.recall", 3),
 ]
 
 
@@ -74,13 +109,20 @@ NARRATIVE_RULES = [
     ("eeg_null_partial", ("完整 100 元素数组", "未伪造未打印的值"), ("negative_eeg_metrics.json | null 分布全量数组",)),
     ("no_pending_markers", (), ("含待落盘行", "置换进行中", "重跑落盘中")),
     ("scope_five_directions", ("五个方向",), ("六个方向所有",)),
+    # --- 第13-17轮新增口径 ---
+    ("conformal_marginal", ("12/12 arm", "可交换性"), ("边际覆盖没有达标",)),
+    ("conditional_collapse", ("边际 12/12 达标", "条件覆盖大面积塌陷"), ("条件覆盖同样达标", "子群覆盖全部达标")),
+    ("grouped_repair_boundary", ("预测分组修不动 ClinTox",), ("分组校准彻底修复", "分组校准修复了 ClinTox")),
+    ("clintox_unusable", ("不可用端点",), ("ClinTox 已可用", "ClinTox 可作为可靠端点")),
+    ("legal_threshold_blind", ("test 偷看", "盲评"), ("阈值 0.20 是合法选择",)),
 ]
 
 
 def get_path(obj: dict, dotted: str):
+    """Traverse dotted paths; a segment with a dot in the KEY uses [key.with.dot] syntax."""
     cur = obj
-    for part in dotted.split("."):
-        cur = cur[part]
+    for plain, bracket in re.findall(r"([^.\[\]]+)|\[([^\]]+)\]", dotted):
+        cur = cur[plain if plain else bracket]
     return cur
 
 
@@ -98,16 +140,18 @@ def audit_narrative(report: str) -> list[dict]:
 
 def selftest() -> None:
     assert get_path({"a": {"b": 1.23456}}, "a.b") == 1.23456
+    assert get_path({"a": {"alpha_0.1": {"c": 7}}}, "a[alpha_0.1].c") == 7
+    assert get_path({"arms": {"alpha_0.05": {"x": 2}}}, "arms[alpha_0.05].x") == 2
     assert round(1.23456, 4) == 1.2346
     assert f"{1.1995433:.2f}" == "1.20"
     assert f"{2873:.0f}" == "2873"
     assert "-0.0593" in "diff -0.0593 CI"
     assert "\u22120.0593".replace("\u2212", "-") == "-0.0593"
-    ok_text = "组合累计降幅为 **0.2366**；97.5% 是单切 split 的未配对观察比值；融合特征并非普适最优；ClinTox 上还显著劣于 MACCS；稳健优势未成立；冻成单次 fit 的预注册协议两臂均无优势证据；完整 100 元素数组；未伪造未打印的值；五个方向"
+    ok_text = "组合累计降幅为 **0.2366**；97.5% 是单切 split 的未配对观察比值；融合特征并非普适最优；ClinTox 上还显著劣于 MACCS；稳健优势未成立；冻成单次 fit 的预注册协议两臂均无优势证据；完整 100 元素数组；未伪造未打印的值；五个方向；12/12 arm；可交换性；边际 12/12 达标，条件覆盖大面积塌陷；预测分组修不动 ClinTox；不可用端点；test 偷看拿掉后做盲评"
     assert all(r["pass"] for r in audit_narrative(ok_text))
-    for bad in ("单因素切到 DeepChem 精确 split 一项就消掉", "切分实现能解释 97.5%", "融合特征在严格 scaffold split 下没有掉", "跨被试结论一直是", "含待落盘行", "六个方向所有"):
+    for bad in ("单因素切到 DeepChem 精确 split 一项就消掉", "切分实现能解释 97.5%", "融合特征在严格 scaffold split 下没有掉", "跨被试结论一直是", "含待落盘行", "六个方向所有", "边际覆盖没有达标", "条件覆盖同样达标", "分组校准彻底修复", "ClinTox 已可用", "阈值 0.20 是合法选择"):
         assert not all(r["pass"] for r in audit_narrative(ok_text + "；" + bad)), bad
-    print("SELFTEST PASS: path traversal / rounding / format widths / minus-sign normalization / narrative rules red+green")
+    print("SELFTEST PASS: path traversal / bracket keys / rounding / format widths / minus-sign normalization / narrative rules red+green (11 rules)")
 
 
 def main() -> None:
