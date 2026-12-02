@@ -1,4 +1,4 @@
-# BME 深挖作品集 · 封版清单（28 轮）
+# BME 深挖作品集 · 封版清单（29 轮）
 
 > 仓库：https://github.com/aidless/bme-zero-hardware （PUBLIC）
 > 主报告：BME-DEEP-DIVE.md（1401 行，31 节）
@@ -20,7 +20,7 @@
 
 ---
 
-## 二、28 轮增量（按方法学主题）
+## 二、29 轮增量（按方法学主题）
 
 | 轮次 | 新增量 | 结论方向 |
 |---|---|---|
@@ -34,15 +34,16 @@
 | 26 | 零上下文复核（第 3 次）+ 闸扩 92/17 | 3 条 mismatch（范围/方向/过宽），核心不变 |
 | 27 | 细胞通讯 BH-FDR + 置换负对照 | 126（未校正）与 83（BH-FDR）口径统一，负对照干净 |
 | 28 | 封版前过时陈述清理 | 日期行 + "无金标准" + 总表三处过时已修；章节编号错位已修 |
+| 29 | 封版清单计数实测复算 | JSON 36→40、图 29→28、预注册路径改根目录；补同步 bench_frontier_headtohead.py |
 
 ---
 
 ## 三、可复算产物清单
 
-- 脚本：52 个（bench_* / mini_project* / adv_* / build_portfolio.py）
-- 指标 JSON：36 个（`data/*metrics*.json`、`*sensitivity*.json`）
-- 图：29 张 PNG（`figures/`）
-- 预注册：2 份冻结 sha256（EEG 跨被试、Mol split 效应），`data/prereg/FREEZE.log`
+- 脚本：52 个作品集相关（bench_* 41 + mini_project* 6 + adv_* 4 + build_portfolio.py 1）；仓库 /tmp/bme-zero-hardware 实际 55 个 .py 含 3 个辅助脚本
+- 指标 JSON：40 个（`data/**` 中含 metric/sensitivity/audit/result 的文件；`data/**` 全部 JSON 共 232 个，含缓存与中间产物）
+- 图：28 张 PNG（`figures/`）
+- 预注册：2 份冻结 sha256（`PREREGISTRATION-1-EEG-crosssubject.md`、`PREREGISTRATION-2-Mol-split-effect.md`，仓库根目录），冻结记录 `data/prereg/FREEZE.log`
 - 文献核实 notes：`notes/2026-11-2*.md`
 - 零上下文审计：`data/claim_audit_round18.json`、`data/claim_audit_round26.json`
 - 证据闸：`bench_evidence_audit.py`（92/17 + 红绿 selftest）

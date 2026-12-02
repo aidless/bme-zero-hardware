@@ -55,7 +55,9 @@ python3 mini_project_eeg.py      # ③ EEG 解码（MNE 自动下载）
 
 ## 文档
 
-- [`BME-DEEP-DIVE.md`](BME-DEEP-DIVE.md) — 九轮 deep dive 总报告：文献核实 + bootstrap CI + scaffold split + 跨被试 + 概率校准 + P0 硬伤修复 + 跨数据集/跨组织验证 + 预注册与分析者自由度（第六轮）+ **前沿基础模型实测与同协议 head-to-head（第七轮）+ 同架构纯预训练域消融（第八轮）+ 标签置换阴性对照（第九轮）**
+- [`BME-DEEP-DIVE-EN.md`](BME-DEEP-DIVE-EN.md) — **English edition** of the deep-dive report (249 lines, 8 sections): five-direction final caliber table, method track record over 29 rounds, known boundaries. Numbers are gated by [`bench_translation_parity.py`](bench_translation_parity.py) — every number must exist at the stated precision in the Chinese canonical report / notes / metrics JSON, with self-tests that fail on an injected decimal and an injected integer
+- [`BME-RELEASE.md`](BME-RELEASE.md) — release checklist: final caliber per direction, 29-round increment table, reproducible artifact inventory, known boundaries, release criteria
+- [`BME-DEEP-DIVE.md`](BME-DEEP-DIVE.md) — 29 轮 deep dive 总报告（1401 行 / 31 节）：文献核实 + bootstrap CI + scaffold split + 跨被试 + 概率校准 + P0 硬伤修复 + 跨数据集/跨组织验证 + 预注册与分析者自由度（第六轮）+ **前沿基础模型实测与同协议 head-to-head（第七轮）+ 同架构纯预训练域消融（第八轮）+ 标签置换阴性对照（第九轮）**
 - [`PREREGISTRATION-1-EEG-crosssubject.md`](PREREGISTRATION-1-EEG-crosssubject.md) / [`PREREGISTRATION-2-Mol-split-effect.md`](PREREGISTRATION-2-Mol-split-effect.md) — 第六轮两份预注册，含冻结 sha256（`data/prereg/FREEZE.log`）；判定规则跑前写死、脚本运行时验签。结论：黎曼 ensemble 优势在冻成单次 fit 后消失；split 单因素差异 CI 跨 0（推翻此前"97.5% gap"归因）
 - [`docs/BME-PORTFOLIO.md`](docs/BME-PORTFOLIO.md) — 完整实测档案：每方向的脚本、数字、踩坑、下一步
 - [`docs/bme-zero-hardware-guide.md`](docs/bme-zero-hardware-guide.md) — 零硬件入门路径：工具栈 + 数据集 + 12 周路线

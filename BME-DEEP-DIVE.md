@@ -78,6 +78,11 @@ ECFP4-2048+desc        AUC=0.9172             AUC=0.9385
 ECFP4+MACCS+desc       AUC=0.9288 [0.895,0.956]  AUC=0.9413 [0.904,0.972]
 best random-vs-scaffold inflation: -0.0125 AUC  (scaffold 反而更高)
 5-seed scaffold 稳定性 (v1 口径): mean=0.9364 std=0.0015
+
+作品集原始口径（`adv_mol.py`，random split 1500/550、RF500，未去重未 scaffold）对照，
+用于说明"同一份数据换 split 协议，数字完全不同"：ECFP4-2048 AUC=0.9182；MACCS-167 AUC=0.9352；
+ECFP4+desc AUC=0.9283；ECFP4+MACCS+desc（2223 维）AUC=0.9405。上表 v2 严格口径下同样四组为
+0.9100 / 见 §2.3 / 0.9385 / 0.9413——**random 与 scaffold 不可混写，且 0.9405 与 0.9413 是两个协议下的两个数**。
 ```
 
 诚实结论：
@@ -1368,7 +1373,7 @@ bootstrap CI（等宽 15）：Rad−ResNet = −0.0459 [−0.0693, −0.0198] �
 
 ### 29.2 协议
 
-- 数据：`processed_advanced.h5ad`（2643 细胞，7 种注释类型），raw counts → CP10K → log1p，15 对 canonical LR。
+- 数据：PBMC3k 原始 2700 细胞 × 32738 基因 → QC 后 2643 细胞 × 13714 基因；`processed_advanced.h5ad`（2643 细胞，7 种注释类型），raw counts → CP10K → log1p，15 对 canonical LR。
 - 观测：sender 配体均值 × receiver 受体均值；1000 次标签置换建 null，逐单元 p = (null ≥ obs) 比例。
 - BH-FDR 跨全部 630 个非对角检验（selftest 验证单调性与均匀 null 下 ≤2 个发现）。
 - 负对照：把观测标签本身置换一次，走完全相同的 1000 次置换 + BH 流程，看 null 下是否造出显著对。
