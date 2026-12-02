@@ -84,3 +84,5 @@ data/negative/*
 !data/ece_crossdomain_probs.npz
 
 !data/claim_audit_round26.json
+
+!data/scrna_comm_rigorous_metrics.json

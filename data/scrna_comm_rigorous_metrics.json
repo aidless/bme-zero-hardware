@@ -1,0 +1,122 @@
+{
+  "protocol": "1000 label permutations, BH-FDR across all off-diagonal tests",
+  "real": {
+    "n_cells": 2643,
+    "n_types": 7,
+    "n_tests": 630,
+    "n_p05_raw": 126,
+    "n_q05": 83,
+    "min_p": 0.0,
+    "min_q": 0.0,
+    "top": [
+      [
+        6.08989998415808,
+        "B cells",
+        "cycling progenitors",
+        "CD74",
+        "MIF",
+        0.0,
+        0.0
+      ],
+      [
+        6.08989998415808,
+        "cycling progenitors",
+        "B cells",
+        "MIF",
+        "CD74",
+        0.0,
+        0.0
+      ],
+      [
+        4.933964436866631,
+        "CD14+ monocytes",
+        "cycling progenitors",
+        "CD74",
+        "MIF",
+        0.008,
+        0.0586046511627907
+      ],
+      [
+        4.933964436866631,
+        "cycling progenitors",
+        "CD14+ monocytes",
+        "MIF",
+        "CD74",
+        0.008,
+        0.0586046511627907
+      ],
+      [
+        4.508185521842165,
+        "NK cells",
+        "cycling progenitors",
+        "CD74",
+        "MIF",
+        0.025,
+        0.13815789473684212
+      ]
+    ]
+  },
+  "negative_control_permuted_labels": {
+    "n_cells": 2643,
+    "n_types": 7,
+    "n_tests": 630,
+    "n_p05_raw": 29,
+    "n_q05": 0,
+    "min_p": 0.002,
+    "min_q": 0.72,
+    "top": [
+      [
+        3.7638605015513065,
+        "platelets",
+        "cycling progenitors",
+        "LGALS1",
+        "CD69",
+        0.002,
+        0.72
+      ],
+      [
+        3.186770861149256,
+        "cycling progenitors",
+        "platelets",
+        "CD74",
+        "MIF",
+        0.18,
+        1.0
+      ],
+      [
+        3.186770861149256,
+        "platelets",
+        "cycling progenitors",
+        "MIF",
+        "CD74",
+        0.18,
+        1.0
+      ],
+      [
+        3.144235197070685,
+        "CD8 T cells",
+        "platelets",
+        "CD74",
+        "MIF",
+        0.184,
+        1.0
+      ],
+      [
+        3.144235197070685,
+        "platelets",
+        "CD8 T cells",
+        "MIF",
+        "CD74",
+        0.184,
+        1.0
+      ]
+    ]
+  },
+  "verdict": {
+    "real_min_q": 0.0,
+    "null_min_q": 0.72,
+    "real_n_q05": 83,
+    "null_n_q05": 0,
+    "pipeline_clean": true
+  }
+}
