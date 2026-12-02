@@ -98,6 +98,30 @@ CLAIMS = [
     ("legal.cost.recall",    "0.364",  "data/clintox_legal_threshold_metrics.json", "arms.cost.test_diagnostic.hard_decision.recall", 3),
     ("legal.cost.mcc",       "0.312",  "data/clintox_legal_threshold_metrics.json", "arms.cost.test_diagnostic.hard_decision.mcc", 3),
     ("legal.prev.recall",    "0.909",  "data/clintox_legal_threshold_metrics.json", "arms.prevalence.test_diagnostic.hard_decision.recall", 3),
+    # --- 第19轮集成（第二十二节）---
+    ("ens.oracle",           "0.9423", "data/ensemble_metrics.json", "oracle_ceiling_ge1_correct", 4),
+    ("ens.vote_acc",         "0.8862", "data/ensemble_metrics.json", "ensemble.majority_vote.acc", 4),
+    ("ens.best_acc",         "0.8910", "data/ensemble_metrics.json", "ensemble_vs_best.best_acc", 4),
+    ("ens.delta",            "-0.0048","data/ensemble_metrics.json", "ensemble_vs_best.delta_acc", 4),
+    ("ens.mcnemar",          "1.0",    "data/ensemble_metrics.json", "ensemble_vs_best.mcnemar_p", 1),
+    ("ens.decomp3",          "482",    "data/ensemble_metrics.json", "error_decomposition.3_correct", 0),
+    # --- 第20轮回归 conformal（第二十三节）---
+    ("reg.ridge.cov",        "0.8874", "data/conformal_regression_metrics.json", "arms.ridge[alpha_0.1].marginal_coverage", 4),
+    ("reg.rf.cov",           "0.8675", "data/conformal_regression_metrics.json", "arms.rf[alpha_0.1].marginal_coverage", 4),
+    ("reg.ridge.width",      "2.726",  "data/conformal_regression_metrics.json", "arms.ridge[alpha_0.1].mean_interval_width", 3),
+    ("reg.ridge.red",        "0.490",  "data/conformal_regression_metrics.json", "arms.ridge[alpha_0.1].red_team.label_permuted_coverage", 3),
+    # --- 第21轮 normalized 失败（第二十四节）---
+    ("norm.rf.const",        "0.8675", "data/conformal_normalized_metrics.json", "arms.rf[alpha_0.1].constant_baseline.marginal_coverage", 4),
+    ("norm.rf.norm",         "0.8477", "data/conformal_normalized_metrics.json", "arms.rf[alpha_0.1].normalized.marginal_coverage", 4),
+    ("norm.ridge.bands_before", "0.900", "data/conformal_normalized_metrics.json", "arms.ridge[alpha_0.1].constant_baseline.by_band.band_0.coverage", 3),
+    ("norm.ridge.bands_after",  "0.840", "data/conformal_normalized_metrics.json", "arms.ridge[alpha_0.1].normalized.by_band.band_0.coverage", 3),
+    # --- 第22轮尺度扫描 + 选择效应（第二十五节）---
+    ("scale.k10.cov",        "0.8940", "data/conformal_scales_metrics.json", "arms.ridge[alpha_0.1].knn_k10.marginal_coverage", 4),
+    ("scale.k50.cov",        "0.9007", "data/conformal_scales_metrics.json", "arms.ridge[alpha_0.1].knn_k50.marginal_coverage", 4),
+    ("scale.k50.band",       "0.8846", "data/conformal_scales_seed_stability.json", "seeds.42.min_band", 4),
+    ("scale.seed_pass",      "3",      "data/conformal_scales_seed_stability.json", "n_pass", 0),
+    ("scale.seed_total",     "6",      "data/conformal_scales_seed_stability.json", "n_seeds", 0),
+    ("scale.seed_fail",      "3",      "data/conformal_scales_seed_stability.json", "n_fail", 0),
 ]
 
 
@@ -115,6 +139,11 @@ NARRATIVE_RULES = [
     ("grouped_repair_boundary", ("预测分组修不动 ClinTox",), ("分组校准彻底修复", "分组校准修复了 ClinTox")),
     ("clintox_unusable", ("不可用端点",), ("ClinTox 已可用", "ClinTox 可作为可靠端点")),
     ("legal_threshold_blind", ("test 偷看", "盲评"), ("阈值 0.20 是合法选择",)),
+    # --- 第19-22轮新增口径 ---
+    ("ensemble_no_gain", ("互补不等于增益", "集成未超最强单模型"), ("集成显著提升", "集成增益稳定")),
+    ("regression_conformal", ("回归 Conformal", "等宽区间"), ("回归也有覆盖保证的类别集合",)),
+    ("normalized_failure", ("修复尝试失败", "Normalized conformal 在真实 BACE 上没有修复条件覆盖"), ("normalized 修复了条件覆盖",)),
+    ("selection_effect", ("选择效应", "3/6 PASS"), ("winner 稳定有效", "k=50 是稳健最优")),
 ]
 
 
@@ -147,11 +176,11 @@ def selftest() -> None:
     assert f"{2873:.0f}" == "2873"
     assert "-0.0593" in "diff -0.0593 CI"
     assert "\u22120.0593".replace("\u2212", "-") == "-0.0593"
-    ok_text = "组合累计降幅为 **0.2366**；97.5% 是单切 split 的未配对观察比值；融合特征并非普适最优；ClinTox 上还显著劣于 MACCS；稳健优势未成立；冻成单次 fit 的预注册协议两臂均无优势证据；完整 100 元素数组；未伪造未打印的值；五个方向；12/12 arm；可交换性；边际 12/12 达标，条件覆盖大面积塌陷；预测分组修不动 ClinTox；不可用端点；test 偷看拿掉后做盲评"
+    ok_text = "组合累计降幅为 **0.2366**；97.5% 是单切 split 的未配对观察比值；融合特征并非普适最优；ClinTox 上还显著劣于 MACCS；稳健优势未成立；冻成单次 fit 的预注册协议两臂均无优势证据；完整 100 元素数组；未伪造未打印的值；五个方向；12/12 arm；可交换性；边际 12/12 达标，条件覆盖大面积塌陷；预测分组修不动 ClinTox；不可用端点；test 偷看拿掉后做盲评；互补不等于增益；集成未超最强单模型；回归 Conformal；等宽区间；修复尝试失败；Normalized conformal 在真实 BACE 上没有修复条件覆盖；选择效应；3/6 PASS"
     assert all(r["pass"] for r in audit_narrative(ok_text))
-    for bad in ("单因素切到 DeepChem 精确 split 一项就消掉", "切分实现能解释 97.5%", "融合特征在严格 scaffold split 下没有掉", "跨被试结论一直是", "含待落盘行", "六个方向所有", "边际覆盖没有达标", "条件覆盖同样达标", "分组校准彻底修复", "ClinTox 已可用", "阈值 0.20 是合法选择"):
+    for bad in ("单因素切到 DeepChem 精确 split 一项就消掉", "切分实现能解释 97.5%", "融合特征在严格 scaffold split 下没有掉", "跨被试结论一直是", "含待落盘行", "六个方向所有", "边际覆盖没有达标", "条件覆盖同样达标", "分组校准彻底修复", "ClinTox 已可用", "阈值 0.20 是合法选择", "集成显著提升", "集成增益稳定", "回归也有覆盖保证的类别集合", "normalized 修复了条件覆盖", "winner 稳定有效", "k=50 是稳健最优"):
         assert not all(r["pass"] for r in audit_narrative(ok_text + "；" + bad)), bad
-    print("SELFTEST PASS: path traversal / bracket keys / rounding / format widths / minus-sign normalization / narrative rules red+green (11 rules)")
+    print("SELFTEST PASS: path traversal / bracket keys / rounding / format widths / minus-sign normalization / narrative rules red+green (15 rules)")
 
 
 def main() -> None:

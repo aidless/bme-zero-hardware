@@ -1,0 +1,2911 @@
+{
+  "audit_skill": "aris-paper-claim-audit",
+  "scope": {
+    "report": "BME-DEEP-DIVE.md",
+    "report_lines": "997-1198",
+    "sections": "二十二至二十五（第19-22轮）",
+    "evidence_files": [
+      "data/ensemble_metrics.json",
+      "data/conformal_regression_metrics.json",
+      "data/conformal_normalized_metrics.json",
+      "data/conformal_scales_metrics.json",
+      "data/conformal_scales_seed_stability.json"
+    ],
+    "statuses": [
+      "exact",
+      "rounding",
+      "mismatch",
+      "missing"
+    ],
+    "zero_context": true
+  },
+  "n_claim_units": 116,
+  "n_exact": 55,
+  "n_rounding": 33,
+  "n_mismatch": 3,
+  "n_missing": 25,
+  "focus_checks": [
+    {
+      "id": "F1",
+      "check": "winner seed42 PASS + 6-seed 3/6 PASS",
+      "status": "exact",
+      "evidence": "data/conformal_scales_seed_stability.json:seeds.42.pass=true; n_seeds=6; n_pass=3; n_fail=3"
+    },
+    {
+      "id": "F2",
+      "check": "ensemble delta_acc negative / 集成未超最强单模型",
+      "status": "exact",
+      "evidence": "data/ensemble_metrics.json:ensemble_vs_best.delta_acc=-0.004807692307692402; best_single_by_acc=raddino"
+    },
+    {
+      "id": "F3",
+      "check": "RF alpha0.10 cov=0.8675 FAIL truthfully reported",
+      "status": "exact",
+      "evidence": "data/conformal_regression_metrics.json:arms.rf.alpha_0.1.marginal_coverage=0.8675496688741722; coverage_ok=false"
+    },
+    {
+      "id": "F4",
+      "check": "normalized repair failed: RF marginal 0.8675 -> 0.8477",
+      "status": "exact",
+      "evidence": "data/conformal_normalized_metrics.json:arms.rf.alpha_0.1.constant_baseline.marginal_coverage=0.8675496688741722; arms.rf.alpha_0.1.normalized.marginal_coverage=0.847682119205298"
+    },
+    {
+      "id": "F5",
+      "check": "by_band table values match",
+      "status": "mixed",
+      "note": "数值本身匹配；但 line 1068 高档方向词错、line 1110/1120 汇总陈述错，见 S23-C20/S24-C10/S24-C22"
+    }
+  ],
+  "top_issues": [
+    {
+      "id": "S23-C20",
+      "severity": "high",
+      "summary": "把最高 pIC50 档 0.846 描述成“过覆盖”；实际过覆盖的是中间档 1.000。"
+    },
+    {
+      "id": "S24-C10",
+      "severity": "high",
+      "summary": "Ridge α0.10 constant baseline 边际 0.8874≥0.87，却写成“两法都边际 FAIL”；仅 normalized 边际 FAIL。"
+    },
+    {
+      "id": "S24-C22",
+      "severity": "medium",
+      "summary": "Ridge normalized 后写成“三档一起下移”；实际 band_2 从 0.8269 升到 0.8846。"
+    }
+  ],
+  "details": [
+    {
+      "id": "S22-C01",
+      "report_lines": [
+        1003
+      ],
+      "quote": "GPU 被外部进程占 3532MiB（余 2252MiB，77°C，util 95%），按机器资源红线避开 GPU 重活。本轮纯 CPU/numpy",
+      "status": "missing",
+      "evidence": [
+        {
+          "file": "data/ensemble_metrics.json",
+          "field": "NONE (no hardware/resource fields in ensemble_metrics.json)",
+          "value": "only n_test/error_decomposition/singles/ensemble/ensemble_vs_best exist"
+        }
+      ],
+      "reason": "GPU 占用、余量、温度、util 以及“纯 CPU/numpy”均未落在指定 JSON。"
+    },
+    {
+      "id": "S22-C02",
+      "report_lines": [
+        1007
+      ],
+      "quote": "三个 backbone：Rad-DINO、dinov2-base、ResNet18",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/ensemble_metrics.json",
+          "field": "singles.raddino / singles.dinov2 / singles.resnet18",
+          "value": "keys present"
+        }
+      ],
+      "reason": "三个单模型键与报告一致。"
+    },
+    {
+      "id": "S22-C03",
+      "report_lines": [
+        1007
+      ],
+      "quote": "均为冻结特征 + 线性探针，test 概率已落盘",
+      "status": "missing",
+      "evidence": [
+        {
+          "file": "data/ensemble_metrics.json",
+          "field": "NONE (no feature/probe/probability-array provenance fields)",
+          "value": "absent"
+        }
+      ],
+      "reason": "指定 JSON 只给指标，不记录冻结特征、线性探针或概率数组落盘。"
+    },
+    {
+      "id": "S22-C04",
+      "report_lines": [
+        1008
+      ],
+      "quote": "错误分解：每个样本数出三个模型判对几个，分 0/1/2/3 正确四档；oracle 上界 = 至少一个判对的比例。",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/ensemble_metrics.json",
+          "field": "error_decomposition.0_correct / 1_correct / 2_correct / 3_correct",
+          "value": "36 / 35 / 71 / 482"
+        },
+        {
+          "file": "data/ensemble_metrics.json",
+          "field": "oracle_ceiling_ge1_correct",
+          "value": 0.9423076923076923
+        }
+      ],
+      "reason": "四档定义与 oracle 字段直接对应。"
+    },
+    {
+      "id": "S22-C05",
+      "report_lines": [
+        1009
+      ],
+      "quote": "集成：多数投票（≥2 为正）、概率均值（0.5 阈值）",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/ensemble_metrics.json",
+          "field": "ensemble.majority_vote / ensemble.mean_prob",
+          "value": "keys present"
+        }
+      ],
+      "reason": "两种集成键与报告一致。"
+    },
+    {
+      "id": "S22-C06",
+      "report_lines": [
+        1010
+      ],
+      "quote": "单模型与集成的 acc/AUC 各给 2000×bootstrap CI",
+      "status": "missing",
+      "evidence": [
+        {
+          "file": "data/ensemble_metrics.json",
+          "field": "singles.*.acc_ci / singles.*.auc_ci / ensemble.*.acc_ci / ensemble.*.auc_ci",
+          "value": "CI arrays present"
+        },
+        {
+          "file": "data/ensemble_metrics.json",
+          "field": "NONE (bootstrap replicate count)",
+          "value": "2000 not recorded"
+        }
+      ],
+      "reason": "CI 数组存在，但 bootstrap 次数 2000 未落盘。"
+    },
+    {
+      "id": "S22-C07",
+      "report_lines": [
+        1010
+      ],
+      "quote": "selftest 验证“三相同模型无互补”和“互补模型 oracle=1.0”",
+      "status": "missing",
+      "evidence": [
+        {
+          "file": "data/ensemble_metrics.json",
+          "field": "NONE (no selftest fields)",
+          "value": "absent"
+        }
+      ],
+      "reason": "指定 JSON 未记录 selftest 结果。"
+    },
+    {
+      "id": "S22-C08",
+      "report_lines": [
+        1014
+      ],
+      "quote": "错误分解（n=624）",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/ensemble_metrics.json",
+          "field": "n_test",
+          "value": 624
+        }
+      ],
+      "reason": "n_test 与报告一致。"
+    },
+    {
+      "id": "S22-C09",
+      "report_lines": [
+        1014
+      ],
+      "quote": "3 正确 482、2 正确 71、1 正确 35、0 正确 36",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/ensemble_metrics.json",
+          "field": "error_decomposition.3_correct",
+          "value": 482
+        },
+        {
+          "file": "data/ensemble_metrics.json",
+          "field": "error_decomposition.2_correct",
+          "value": 71
+        },
+        {
+          "file": "data/ensemble_metrics.json",
+          "field": "error_decomposition.1_correct",
+          "value": 35
+        },
+        {
+          "file": "data/ensemble_metrics.json",
+          "field": "error_decomposition.0_correct",
+          "value": 36
+        }
+      ],
+      "reason": "四档计数逐项一致。"
+    },
+    {
+      "id": "S22-C10",
+      "report_lines": [
+        1014
+      ],
+      "quote": "oracle 上界（≥1 正确）= 0.9423",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/ensemble_metrics.json",
+          "field": "oracle_ceiling_ge1_correct",
+          "value": 0.9423076923076923
+        }
+      ],
+      "reason": "0.9423076923 按四位小数为 0.9423。"
+    },
+    {
+      "id": "S22-C11",
+      "report_lines": [
+        1014
+      ],
+      "quote": "36 例（5.8%）三个模型全错",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/ensemble_metrics.json",
+          "field": "error_decomposition.all_wrong",
+          "value": 36
+        },
+        {
+          "file": "data/ensemble_metrics.json",
+          "field": "n_test",
+          "value": 624
+        }
+      ],
+      "reason": "36/624=0.0576923，按一位小数为 5.8%。"
+    },
+    {
+      "id": "S22-C12",
+      "report_lines": [
+        1018
+      ],
+      "quote": "Rad-DINO | 0.8910 [0.8654, 0.9151] | 0.9735 [0.9633, 0.9827]",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/ensemble_metrics.json",
+          "field": "singles.raddino",
+          "value": {
+            "acc": 0.8910256410256411,
+            "acc_ci": [
+              0.8653846153846154,
+              0.9150641025641025
+            ],
+            "auc": 0.9735097523559061,
+            "auc_ci": [
+              0.9633083131243758,
+              0.9827299865504088
+            ]
+          }
+        }
+      ],
+      "reason": "六个展示值均为标准四舍五入。"
+    },
+    {
+      "id": "S22-C13",
+      "report_lines": [
+        1019
+      ],
+      "quote": "dinov2 | 0.8686 [0.8413, 0.8958] | 0.9511 [0.9346, 0.9661]",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/ensemble_metrics.json",
+          "field": "singles.dinov2",
+          "value": {
+            "acc": 0.8685897435897436,
+            "acc_ci": [
+              0.8413461538461539,
+              0.8958333333333334
+            ],
+            "auc": 0.9510957703265396,
+            "auc_ci": [
+              0.9346439746290738,
+              0.9661313146450947
+            ]
+          }
+        }
+      ],
+      "reason": "六个展示值均为标准四舍五入。"
+    },
+    {
+      "id": "S22-C14",
+      "report_lines": [
+        1020
+      ],
+      "quote": "ResNet18 | 0.8413 [0.8141, 0.8702] | 0.9242 [0.9001, 0.9457]",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/ensemble_metrics.json",
+          "field": "singles.resnet18",
+          "value": {
+            "acc": 0.8413461538461539,
+            "acc_ci": [
+              0.8141025641025641,
+              0.8701923076923077
+            ],
+            "auc": 0.9242274819197897,
+            "auc_ci": [
+              0.900096753409882,
+              0.9457077834112473
+            ]
+          }
+        }
+      ],
+      "reason": "六个展示值均为标准四舍五入。"
+    },
+    {
+      "id": "S22-C15",
+      "report_lines": [
+        1021
+      ],
+      "quote": "多数投票集成 | 0.8862 [0.8622, 0.9119]",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/ensemble_metrics.json",
+          "field": "ensemble.majority_vote.acc",
+          "value": 0.8862179487179487
+        },
+        {
+          "file": "data/ensemble_metrics.json",
+          "field": "ensemble.majority_vote.acc_ci",
+          "value": [
+            0.8621794871794872,
+            0.9118589743589743
+          ]
+        }
+      ],
+      "reason": "三个展示值均为标准四舍五入。"
+    },
+    {
+      "id": "S22-C16",
+      "report_lines": [
+        1022
+      ],
+      "quote": "概率均值集成 | 0.9709 [0.9590, 0.9812]",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/ensemble_metrics.json",
+          "field": "ensemble.mean_prob.auc",
+          "value": 0.9709292132369055
+        },
+        {
+          "file": "data/ensemble_metrics.json",
+          "field": "ensemble.mean_prob.auc_ci",
+          "value": [
+            0.9589632071979812,
+            0.9812120031216881
+          ]
+        }
+      ],
+      "reason": "三个展示值均为标准四舍五入。"
+    },
+    {
+      "id": "S22-C17",
+      "report_lines": [
+        1024
+      ],
+      "quote": "多数投票 acc 0.8862 vs 0.8910，delta = −0.0048；b01=18 / b10=19，p=1.0；概率均值 AUC 0.9709 略低于 0.9735",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/ensemble_metrics.json",
+          "field": "ensemble_vs_best.ensemble_acc",
+          "value": 0.8862179487179487
+        },
+        {
+          "file": "data/ensemble_metrics.json",
+          "field": "ensemble_vs_best.best_acc",
+          "value": 0.8910256410256411
+        },
+        {
+          "file": "data/ensemble_metrics.json",
+          "field": "ensemble_vs_best.delta_acc",
+          "value": -0.004807692307692402
+        },
+        {
+          "file": "data/ensemble_metrics.json",
+          "field": "ensemble_vs_best.discordant_best_right_ens_wrong",
+          "value": 18
+        },
+        {
+          "file": "data/ensemble_metrics.json",
+          "field": "ensemble_vs_best.discordant_best_wrong_ens_right",
+          "value": 19
+        },
+        {
+          "file": "data/ensemble_metrics.json",
+          "field": "ensemble_vs_best.mcnemar_p",
+          "value": 1.0
+        },
+        {
+          "file": "data/ensemble_metrics.json",
+          "field": "ensemble.mean_prob.auc",
+          "value": 0.9709292132369055
+        },
+        {
+          "file": "data/ensemble_metrics.json",
+          "field": "singles.raddino.auc",
+          "value": 0.9735097523559061
+        }
+      ],
+      "reason": "数值与“低于”方向均一致；展示值按四位小数舍入。"
+    },
+    {
+      "id": "S22-C18",
+      "report_lines": [
+        1028
+      ],
+      "quote": "错误互补但集成无增益",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/ensemble_metrics.json",
+          "field": "error_decomposition.1_correct",
+          "value": 35
+        },
+        {
+          "file": "data/ensemble_metrics.json",
+          "field": "error_decomposition.2_correct",
+          "value": 71
+        },
+        {
+          "file": "data/ensemble_metrics.json",
+          "field": "ensemble_vs_best.delta_acc",
+          "value": -0.004807692307692402
+        }
+      ],
+      "reason": "互补计数非零且 delta_acc 为负，报告方向一致。"
+    },
+    {
+      "id": "S22-C19",
+      "report_lines": [
+        1028
+      ],
+      "quote": "71 例恰好两个模型对、35 例恰好一个对",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/ensemble_metrics.json",
+          "field": "error_decomposition.2_correct",
+          "value": 71
+        },
+        {
+          "file": "data/ensemble_metrics.json",
+          "field": "error_decomposition.1_correct",
+          "value": 35
+        }
+      ],
+      "reason": "逐项一致。"
+    },
+    {
+      "id": "S22-C20",
+      "report_lines": [
+        1029
+      ],
+      "quote": "oracle 0.9423 是上界不是可达值",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/ensemble_metrics.json",
+          "field": "oracle_ceiling_ge1_correct",
+          "value": 0.9423076923076923
+        }
+      ],
+      "reason": "字段名 oracle_ceiling_ge1_correct 明确是上界。"
+    },
+    {
+      "id": "S22-C21",
+      "report_lines": [
+        1030
+      ],
+      "quote": "Acc 判据与 AUC 判据不同源；多数投票报 acc、概率均值报 AUC，二者不是同一个集成模型",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/ensemble_metrics.json",
+          "field": "ensemble.majority_vote",
+          "value": {
+            "acc": 0.8862179487179487
+          }
+        },
+        {
+          "file": "data/ensemble_metrics.json",
+          "field": "ensemble.mean_prob",
+          "value": {
+            "auc": 0.9709292132369055
+          }
+        }
+      ],
+      "reason": "JSON 把两种集成分列且指标不同。"
+    },
+    {
+      "id": "S22-C22",
+      "report_lines": [
+        1031
+      ],
+      "quote": "单一切分、单一 seed；三模型概率来自同一次 test split，未做多 seed 或跨数据集验证；结论限定在这 624 例",
+      "status": "missing",
+      "evidence": [
+        {
+          "file": "data/ensemble_metrics.json",
+          "field": "n_test",
+          "value": 624
+        },
+        {
+          "file": "data/ensemble_metrics.json",
+          "field": "NONE (seed/split/cross-dataset provenance)",
+          "value": "absent"
+        }
+      ],
+      "reason": "只有 n_test=624 有证据；切分/seed/跨数据集边界未落盘。"
+    },
+    {
+      "id": "S22-C23",
+      "report_lines": [
+        1040
+      ],
+      "quote": "得到明确负面结果——互补存在但集成未超最强单模型",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/ensemble_metrics.json",
+          "field": "error_decomposition.1_correct",
+          "value": 35
+        },
+        {
+          "file": "data/ensemble_metrics.json",
+          "field": "error_decomposition.2_correct",
+          "value": 71
+        },
+        {
+          "file": "data/ensemble_metrics.json",
+          "field": "ensemble_vs_best.delta_acc",
+          "value": -0.004807692307692402
+        },
+        {
+          "file": "data/ensemble_metrics.json",
+          "field": "ensemble_vs_best.best_single_by_acc",
+          "value": "raddino"
+        }
+      ],
+      "reason": "负面结论与 delta_acc<0 且 best_single_by_acc=raddino 一致。"
+    },
+    {
+      "id": "S23-C01",
+      "report_lines": [
+        1048
+      ],
+      "quote": "BACE 数据集自带 pIC50 列（1513 行）",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "protocol.n_unique",
+          "value": 1513
+        }
+      ],
+      "reason": "n_unique 与报告一致。"
+    },
+    {
+      "id": "S23-C02",
+      "report_lines": [
+        1048
+      ],
+      "quote": "范围 2.54–10.52",
+      "status": "missing",
+      "evidence": [
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "NONE (no y-range fields)",
+          "value": "absent"
+        }
+      ],
+      "reason": "指定 JSON 未记录 pIC50 取值范围。"
+    },
+    {
+      "id": "S23-C03",
+      "report_lines": [
+        1048
+      ],
+      "quote": "这是作品集里第一个回归 UQ 结果",
+      "status": "missing",
+      "evidence": [
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "protocol.task",
+          "value": "BACE pIC50 regression (first regression conformal in this portfolio)"
+        }
+      ],
+      "reason": "task 字符串确实写 first regression conformal，但“作品 portfolio 首个”是作者自述，不是独立证据字段；仍可映射到该字符串。"
+    },
+    {
+      "id": "S23-C04",
+      "report_lines": [
+        1052
+      ],
+      "quote": "ECFP4-2048 + 8 个 RDKit 描述符；StandardScaler 仅在描述符块上、只用 train 拟合",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "protocol.features",
+          "value": "ECFP4-2048 + 8 RDKit descriptors"
+        },
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "protocol.scaler",
+          "value": "StandardScaler fit on TRAIN ONLY (descriptor block)"
+        }
+      ],
+      "reason": "协议字段逐字一致。"
+    },
+    {
+      "id": "S23-C05",
+      "report_lines": [
+        1053
+      ],
+      "quote": "unique 1513 → train 1211 / test 302；test 再 50/50 切 calib 151 / eval 151（seed42）",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "protocol.n_unique",
+          "value": 1513
+        },
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "protocol.n_train",
+          "value": 1211
+        },
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "protocol.n_test",
+          "value": 302
+        },
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "protocol.n_calib",
+          "value": 151
+        },
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "protocol.n_eval",
+          "value": 151
+        },
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "protocol.split",
+          "value": "DeepChem-style scaffold, zero overlap; test split 50/50 into calib/eval (seed42)"
+        }
+      ],
+      "reason": "所有样本数与切分描述一致。"
+    },
+    {
+      "id": "S23-C06",
+      "report_lines": [
+        1054
+      ],
+      "quote": "Ridge(alpha=10)",
+      "status": "missing",
+      "evidence": [
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "NONE (Ridge alpha not recorded)",
+          "value": "protocol.method only names Ridge"
+        }
+      ],
+      "reason": "JSON 未记录 Ridge 正则 alpha=10。"
+    },
+    {
+      "id": "S23-C07",
+      "report_lines": [
+        1054
+      ],
+      "quote": "RandomForestRegressor(500 trees)",
+      "status": "missing",
+      "evidence": [
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "arms.rf",
+          "value": "RF arm present"
+        },
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "NONE (n_estimators / 500 trees)",
+          "value": "absent"
+        }
+      ],
+      "reason": "JSON 只确认 RF 臂存在，未记录 500 trees / n_estimators；报告中的树数无原始字段支撑。"
+    },
+    {
+      "id": "S23-C08",
+      "report_lines": [
+        1055
+      ],
+      "quote": "区间 [pred−q, pred+q]；q=(1−α) 分位 calibration 绝对残差",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "protocol.method",
+          "value": "split conformal regression, absolute-residual quantile"
+        },
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "arms.ridge.alpha_0.1.q_abs_residual",
+          "value": 1.3630079105760702
+        },
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "arms.rf.alpha_0.1.q_abs_residual",
+          "value": 1.3516450514666722
+        }
+      ],
+      "reason": "绝对残差分位 q 字段支持等宽区间机制。"
+    },
+    {
+      "id": "S23-C09",
+      "report_lines": [
+        1055
+      ],
+      "quote": "有限样本校正 ceil((n+1)(1−α))/n",
+      "status": "missing",
+      "evidence": [
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "NONE (finite-sample correction formula)",
+          "value": "absent"
+        }
+      ],
+      "reason": "JSON 只给 q_abs_residual 数值，不给校正公式。"
+    },
+    {
+      "id": "S23-C10",
+      "report_lines": [
+        1055
+      ],
+      "quote": "判定门 覆盖率 ≥ 1−α−0.03",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "arms.ridge.alpha_0.1.nominal",
+          "value": 0.9
+        },
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "arms.ridge.alpha_0.1.marginal_coverage",
+          "value": 0.8874172185430463
+        },
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "arms.ridge.alpha_0.1.coverage_ok",
+          "value": true
+        },
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "arms.rf.alpha_0.1.marginal_coverage",
+          "value": 0.8675496688741722
+        },
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "arms.rf.alpha_0.1.coverage_ok",
+          "value": false
+        }
+      ],
+      "reason": "0.8874≥0.87 判 true、0.8675<0.87 判 false，门限可由 coverage_ok 反算。"
+    },
+    {
+      "id": "S23-C11",
+      "report_lines": [
+        1056
+      ],
+      "quote": "红队：打乱 eval 标签后覆盖率必须塌（≥0.15 降幅）",
+      "status": "missing",
+      "evidence": [
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "protocol.red_team",
+          "value": "permute eval labels -> coverage must collapse"
+        },
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "arms.ridge.alpha_0.1.red_team.collapsed",
+          "value": true
+        },
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "NONE (0.15 threshold)",
+          "value": "absent"
+        }
+      ],
+      "reason": "置换协议和 collapsed 标志存在，但 0.15 数值门未记录。"
+    },
+    {
+      "id": "S23-C12",
+      "report_lines": [
+        1057
+      ],
+      "quote": "selftest：合成线性数据验证覆盖达标 + 置换塌陷；PASS",
+      "status": "missing",
+      "evidence": [
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "NONE (selftest fields)",
+          "value": "absent"
+        }
+      ],
+      "reason": "指定 JSON 未记录 selftest。"
+    },
+    {
+      "id": "S23-C13",
+      "report_lines": [
+        1063
+      ],
+      "quote": "Ridge α=0.10：0.8874 / 2.726 / 0.664 / 0.858 / 0.614 / PASS / 置换 0.490",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "arms.ridge.alpha_0.1",
+          "value": {
+            "marginal_coverage": 0.8874172185430463,
+            "mean_interval_width": 2.7260158211521404,
+            "mae": 0.664328489864873,
+            "rmse": 0.8581602258581441,
+            "r2_eval": 0.6139432136762311,
+            "coverage_ok": true,
+            "permuted_coverage": 0.4900662251655629
+          }
+        }
+      ],
+      "reason": "全部展示值为标准四舍五入，PASS 与 coverage_ok=true 一致。"
+    },
+    {
+      "id": "S23-C14",
+      "report_lines": [
+        1064
+      ],
+      "quote": "Ridge α=0.05：0.9735 / 3.600 / 0.664 / 0.858 / 0.614 / PASS / 置换 0.649",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "arms.ridge.alpha_0.05",
+          "value": {
+            "marginal_coverage": 0.9735099337748344,
+            "mean_interval_width": 3.599550393541074,
+            "mae": 0.664328489864873,
+            "rmse": 0.8581602258581441,
+            "r2_eval": 0.6139432136762311,
+            "coverage_ok": true,
+            "permuted_coverage": 0.6490066225165563
+          }
+        }
+      ],
+      "reason": "全部展示值为标准四舍五入。"
+    },
+    {
+      "id": "S23-C15",
+      "report_lines": [
+        1065
+      ],
+      "quote": "RF α=0.10：0.8675 / 2.703 / 0.663 / 0.858 / 0.614 / FAIL（差 0.0025）/ 置换 0.517",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "arms.rf.alpha_0.1",
+          "value": {
+            "marginal_coverage": 0.8675496688741722,
+            "mean_interval_width": 2.7032901029333445,
+            "mae": 0.6628850428486129,
+            "rmse": 0.857760332089277,
+            "r2_eval": 0.6143029267659136,
+            "coverage_ok": false,
+            "permuted_coverage": 0.5165562913907285
+          }
+        }
+      ],
+      "reason": "展示值舍入正确；0.87−0.8675496689=0.0024503→0.0025；FAIL 与 coverage_ok=false 一致。"
+    },
+    {
+      "id": "S23-C16",
+      "report_lines": [
+        1066
+      ],
+      "quote": "RF α=0.05：0.9536 / 3.473 / 0.663 / 0.858 / 0.614 / PASS / 置换 0.656",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "arms.rf.alpha_0.05",
+          "value": {
+            "marginal_coverage": 0.9536423841059603,
+            "mean_interval_width": 3.4729772158266563,
+            "mae": 0.6628850428486128,
+            "rmse": 0.857760332089277,
+            "r2_eval": 0.6143029267659137,
+            "coverage_ok": true,
+            "permuted_coverage": 0.6556291390728477
+          }
+        }
+      ],
+      "reason": "全部展示值为标准四舍五入。"
+    },
+    {
+      "id": "S23-C17",
+      "report_lines": [
+        1068
+      ],
+      "quote": "Ridge α=0.10 三档 0.900 / 0.939 / 0.827",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "arms.ridge.alpha_0.1.by_y_band.band_0.coverage",
+          "value": 0.9
+        },
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "arms.ridge.alpha_0.1.by_y_band.band_1.coverage",
+          "value": 0.9387755102040817
+        },
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "arms.ridge.alpha_0.1.by_y_band.band_2.coverage",
+          "value": 0.8269230769230769
+        }
+      ],
+      "reason": "三档舍入正确。"
+    },
+    {
+      "id": "S23-C18",
+      "report_lines": [
+        1068
+      ],
+      "quote": "RF α=0.10 三档 0.760 / 1.000 / 0.846",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "arms.rf.alpha_0.1.by_y_band.band_0.coverage",
+          "value": 0.76
+        },
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "arms.rf.alpha_0.1.by_y_band.band_1.coverage",
+          "value": 1.0
+        },
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "arms.rf.alpha_0.1.by_y_band.band_2.coverage",
+          "value": 0.8461538461538461
+        }
+      ],
+      "reason": "三档舍入正确。"
+    },
+    {
+      "id": "S23-C19",
+      "report_lines": [
+        1068
+      ],
+      "quote": "低 pIC50 档严重欠覆盖",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "arms.rf.alpha_0.1.by_y_band.band_0.y_mean",
+          "value": 4.722493114
+        },
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "arms.rf.alpha_0.1.by_y_band.band_0.coverage",
+          "value": 0.76
+        }
+      ],
+      "reason": "band_0 为最低 y_mean 且覆盖 0.76，明显低于 0.90。"
+    },
+    {
+      "id": "S23-C20",
+      "report_lines": [
+        1068
+      ],
+      "quote": "高 pIC50 档过覆盖",
+      "status": "mismatch",
+      "evidence": [
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "arms.rf.alpha_0.1.by_y_band.band_2.y_mean",
+          "value": 7.750242461538463
+        },
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "arms.rf.alpha_0.1.by_y_band.band_2.coverage",
+          "value": 0.8461538461538461
+        },
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "arms.rf.alpha_0.1.by_y_band.band_1.y_mean",
+          "value": 6.210012902040818
+        },
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "arms.rf.alpha_0.1.by_y_band.band_1.coverage",
+          "value": 1.0
+        }
+      ],
+      "reason": "最高 y 档 band_2 覆盖 0.846，低于名义 0.90，不是过覆盖；过覆盖的是中间档 band_1=1.000。",
+      "fix": "把“高 pIC50 档过覆盖”改为“高 pIC50 档仍欠覆盖（0.846），中间档过覆盖（1.000）”或“低/高档均欠覆盖，中档过覆盖”。",
+      "verifier": {
+        "report_lines": [
+          1068
+        ],
+        "json_fields": [
+          "arms.rf.alpha_0.1.by_y_band.band_0.y_mean",
+          "arms.rf.alpha_0.1.by_y_band.band_0.coverage",
+          "arms.rf.alpha_0.1.by_y_band.band_1.y_mean",
+          "arms.rf.alpha_0.1.by_y_band.band_1.coverage",
+          "arms.rf.alpha_0.1.by_y_band.band_2.y_mean",
+          "arms.rf.alpha_0.1.by_y_band.band_2.coverage"
+        ],
+        "computation": "按 y_mean 排序：band_0=4.722/0.760，band_1=6.210/1.000，band_2=7.750/0.846；最高档 0.846<0.90。"
+      }
+    },
+    {
+      "id": "S23-C21",
+      "report_lines": [
+        1070
+      ],
+      "quote": "MAE 0.6643 vs 0.6629，独立复算确认不同但极接近",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "arms.ridge.alpha_0.1.mae",
+          "value": 0.664328489864873
+        },
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "arms.rf.alpha_0.1.mae",
+          "value": 0.6628850428486129
+        }
+      ],
+      "reason": "两者舍入与“不同但接近”方向一致。"
+    },
+    {
+      "id": "S23-C22",
+      "report_lines": [
+        1070
+      ],
+      "quote": "覆盖率在 α=0.10 差了一个判定（0.8874 vs 0.8675）",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "arms.ridge.alpha_0.1.marginal_coverage",
+          "value": 0.8874172185430463
+        },
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "arms.ridge.alpha_0.1.coverage_ok",
+          "value": true
+        },
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "arms.rf.alpha_0.1.marginal_coverage",
+          "value": 0.8675496688741722
+        },
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "arms.rf.alpha_0.1.coverage_ok",
+          "value": false
+        }
+      ],
+      "reason": "舍入正确且 coverage_ok 一 true 一 false。"
+    },
+    {
+      "id": "S23-C23",
+      "report_lines": [
+        1070
+      ],
+      "quote": "差别来自残差分布尾部，不是点预测能力",
+      "status": "missing",
+      "evidence": [
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "arms.ridge.alpha_0.1.mae",
+          "value": 0.664328489864873
+        },
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "arms.rf.alpha_0.1.mae",
+          "value": 0.6628850428486129
+        },
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "NONE (residual tail attribution)",
+          "value": "absent"
+        }
+      ],
+      "reason": "JSON 无残差尾部诊断字段；只能看到点预测接近、覆盖判定不同。"
+    },
+    {
+      "id": "S23-C24",
+      "report_lines": [
+        1074
+      ],
+      "quote": "等宽区间 [pred−q, pred+q] 是 split conformal 的最简形式，不随输入异方差调整",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "protocol.method",
+          "value": "split conformal regression, absolute-residual quantile"
+        },
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "arms.ridge.alpha_0.1.q_abs_residual",
+          "value": 1.3630079105760702
+        },
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "arms.rf.alpha_0.1.q_abs_residual",
+          "value": 1.3516450514666722
+        }
+      ],
+      "reason": "单一 q_abs_residual 对应等宽区间。"
+    },
+    {
+      "id": "S23-C25",
+      "report_lines": [
+        1074
+      ],
+      "quote": "若要修需做 normalized conformal，本轮未做",
+      "status": "missing",
+      "evidence": [
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "NONE (normalized fields in regression JSON)",
+          "value": "absent"
+        }
+      ],
+      "reason": "本文件不含 normalized 结果；“未做”是跨产物否定，不能由该文件单独证明。"
+    },
+    {
+      "id": "S23-C26",
+      "report_lines": [
+        1075
+      ],
+      "quote": "RF α=0.10 的 0.8675 距门 0.8700 仅差 0.0025；原始 verdict 是 FAIL",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "arms.rf.alpha_0.1.marginal_coverage",
+          "value": 0.8675496688741722
+        },
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "arms.rf.alpha_0.1.coverage_ok",
+          "value": false
+        }
+      ],
+      "reason": "0.87−0.8675496689=0.0024503→0.0025；FAIL 一致。"
+    },
+    {
+      "id": "S23-C27",
+      "report_lines": [
+        1076
+      ],
+      "quote": "区间宽度 2.7–3.6 个 pIC50 单位",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "arms.ridge.alpha_0.1.mean_interval_width",
+          "value": 2.7260158211521404
+        },
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "arms.ridge.alpha_0.05.mean_interval_width",
+          "value": 3.599550393541074
+        },
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "arms.rf.alpha_0.1.mean_interval_width",
+          "value": 2.7032901029333445
+        },
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "arms.rf.alpha_0.05.mean_interval_width",
+          "value": 3.4729772158266563
+        }
+      ],
+      "reason": "范围舍入正确。"
+    },
+    {
+      "id": "S23-C28",
+      "report_lines": [
+        1076
+      ],
+      "quote": "相对于数据标准差约 1.4 偏宽",
+      "status": "missing",
+      "evidence": [
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "NONE (target standard deviation)",
+          "value": "absent"
+        }
+      ],
+      "reason": "回归 JSON 未记录 y 标准差或 sharpness 判定阈值。"
+    },
+    {
+      "id": "S23-C29",
+      "report_lines": [
+        1077
+      ],
+      "quote": "置换覆盖 0.49–0.66 远低于真实覆盖，证明判定门能红",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "arms.ridge.alpha_0.1.red_team.label_permuted_coverage",
+          "value": 0.4900662251655629
+        },
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "arms.ridge.alpha_0.05.red_team.label_permuted_coverage",
+          "value": 0.6490066225165563
+        },
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "arms.rf.alpha_0.1.red_team.label_permuted_coverage",
+          "value": 0.5165562913907285
+        },
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "arms.rf.alpha_0.05.red_team.label_permuted_coverage",
+          "value": 0.6556291390728477
+        }
+      ],
+      "reason": "四个置换覆盖舍入范围为 0.49–0.66，collapsed 均为 true。"
+    },
+    {
+      "id": "S23-C30",
+      "report_lines": [
+        1077
+      ],
+      "quote": "置换只打乱 eval 标签、未打乱 calib",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "protocol.red_team",
+          "value": "permute eval labels -> coverage must collapse"
+        }
+      ],
+      "reason": "协议字符串明确只置换 eval 标签。"
+    },
+    {
+      "id": "S23-C31",
+      "report_lines": [
+        1086
+      ],
+      "quote": "边际大多达标、条件覆盖仍塌、等宽区间是代价",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "arms.ridge.alpha_0.1.coverage_ok",
+          "value": true
+        },
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "arms.ridge.alpha_0.05.coverage_ok",
+          "value": true
+        },
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "arms.rf.alpha_0.1.coverage_ok",
+          "value": false
+        },
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "arms.rf.alpha_0.05.coverage_ok",
+          "value": true
+        },
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "arms.rf.alpha_0.1.by_y_band.band_0.coverage",
+          "value": 0.76
+        }
+      ],
+      "reason": "三臂边际 pass、RF α0.10 FAIL 且低档 0.76，支持总结。"
+    },
+    {
+      "id": "S24-C01",
+      "report_lines": [
+        1094
+      ],
+      "quote": "救回 RF α=0.10 的分档覆盖（0.760 / 1.000 / 0.846）",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "protocol.goal",
+          "value": "fix round-20 conditional collapse (RF alpha0.10 bands 0.760/1.000/0.846)"
+        },
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "arms.rf.alpha_0.1.constant_baseline.by_band.band_0.coverage",
+          "value": 0.76
+        },
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "arms.rf.alpha_0.1.constant_baseline.by_band.band_1.coverage",
+          "value": 1.0
+        },
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "arms.rf.alpha_0.1.constant_baseline.by_band.band_2.coverage",
+          "value": 0.8461538461538461
+        }
+      ],
+      "reason": "目标字符串与基线分档一致。"
+    },
+    {
+      "id": "S24-C02",
+      "report_lines": [
+        1098
+      ],
+      "quote": "尺度只用 train；8 维描述符 train 统计量标准化；kNN k=25；s(x)=中位数(|train残差| of 25 邻居)+1e−3",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "protocol.scale",
+          "value": "kNN(k=25) median |train residual| in StandardScaler-fitted 8-d descriptor space, eps=0.001"
+        }
+      ],
+      "reason": "协议字段逐项一致。"
+    },
+    {
+      "id": "S24-C03",
+      "report_lines": [
+        1099
+      ],
+      "quote": "score_i=|y_i−pred_i|/s(x_i)；区间 [pred−q·s(x), pred+q·s(x)]",
+      "status": "missing",
+      "evidence": [
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "protocol.task",
+          "value": "normalized conformal regression on BACE pIC50"
+        },
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "NONE (score/interval formula fields)",
+          "value": "absent"
+        }
+      ],
+      "reason": "JSON 确认任务为 normalized conformal regression，但未记录具体公式。"
+    },
+    {
+      "id": "S24-C04",
+      "report_lines": [
+        1100
+      ],
+      "quote": "与第二十轮同一 scaffold split、同一 seed42 calib/eval、同一 Ridge/RF",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "protocol.split",
+          "value": "same scaffold split + same seed42 test 50/50 calib/eval as round 20"
+        },
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "arms.ridge",
+          "value": "present"
+        },
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "arms.rf",
+          "value": "present"
+        }
+      ],
+      "reason": "split 字段与模型键一致。"
+    },
+    {
+      "id": "S24-C05",
+      "report_lines": [
+        1101
+      ],
+      "quote": "判定：边际 ≥1−α−0.03；每档 ≥0.85；置换红队塌陷",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "protocol.marginal_gate",
+          "value": ">= 1-alpha-0.03"
+        },
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "protocol.conditional_gate",
+          "value": "every pIC50 tercile >= 0.85"
+        },
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "protocol.red_team",
+          "value": "permute eval labels"
+        }
+      ],
+      "reason": "三个门字段一致。"
+    },
+    {
+      "id": "S24-C06",
+      "report_lines": [
+        1102
+      ],
+      "quote": "selftest 合成异方差数据验证 normalized 抬高最差分档覆盖；PASS",
+      "status": "missing",
+      "evidence": [
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "NONE (selftest fields)",
+          "value": "absent"
+        }
+      ],
+      "reason": "指定 JSON 未记录该 selftest。"
+    },
+    {
+      "id": "S24-C07",
+      "report_lines": [
+        1104
+      ],
+      "quote": "首版 evaluate 自我校准 bug；加 q_override 后 constant 数字与第二十轮一致",
+      "status": "missing",
+      "evidence": [
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "NONE (q_override/bug fields)",
+          "value": "absent"
+        },
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "arms.rf.alpha_0.1.constant_baseline.by_band",
+          "value": {
+            "band_0": 0.76,
+            "band_1": 1.0,
+            "band_2": 0.8461538461538461
+          }
+        }
+      ],
+      "reason": "constant 分档有证据，bug/q_override 叙事无字段。"
+    },
+    {
+      "id": "S24-C08",
+      "report_lines": [
+        1104
+      ],
+      "quote": "RF α=0.10 constant bands 0.760/1.000/0.846",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "arms.rf.alpha_0.1.constant_baseline.by_band.band_0.coverage",
+          "value": 0.76
+        },
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "arms.rf.alpha_0.1.constant_baseline.by_band.band_1.coverage",
+          "value": 1.0
+        },
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "arms.rf.alpha_0.1.constant_baseline.by_band.band_2.coverage",
+          "value": 0.8461538461538461
+        }
+      ],
+      "reason": "逐项一致。"
+    },
+    {
+      "id": "S24-C09",
+      "report_lines": [
+        1110
+      ],
+      "quote": "Ridge α0.10：0.8874/0.827 → 0.8675/0.840；2.726→2.724",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "arms.ridge.alpha_0.1.constant_baseline",
+          "value": {
+            "marginal_coverage": 0.8874172185430463,
+            "min_band": 0.8269230769230769,
+            "mean_interval_width": 2.7260158211521404
+          }
+        },
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "arms.ridge.alpha_0.1.normalized",
+          "value": {
+            "marginal_coverage": 0.8675496688741722,
+            "min_band_coverage": 0.84,
+            "mean_interval_width": 2.7238947838340155
+          }
+        }
+      ],
+      "reason": "数值均标准四舍五入。"
+    },
+    {
+      "id": "S24-C10",
+      "report_lines": [
+        1110
+      ],
+      "quote": "Ridge α0.10 两法都边际 FAIL",
+      "status": "mismatch",
+      "evidence": [
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "protocol.marginal_gate",
+          "value": ">= 1-alpha-0.03"
+        },
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "arms.ridge.alpha_0.1.constant_baseline.marginal_coverage",
+          "value": 0.8874172185430463
+        },
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "arms.ridge.alpha_0.1.coverage_ok",
+          "value": true
+        },
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "arms.ridge.alpha_0.1.normalized.marginal_ok",
+          "value": false
+        },
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "arms.ridge.alpha_0.1.normalized.marginal_coverage",
+          "value": 0.8675496688741722
+        }
+      ],
+      "reason": "α=0.10 边际门为 0.87；constant baseline 0.8874≥0.87，在第二十轮 coverage_ok=true。只有 normalized 0.8675<0.87 是边际 FAIL；constant 的问题是条件覆盖 0.827<0.85。",
+      "fix": "把“两法都边际 FAIL”改为“constant 边际 PASS 但条件 FAIL；normalized 边际 FAIL 且条件 FAIL”，或简写为“两法整体 FAIL”。",
+      "verifier": {
+        "report_lines": [
+          1110
+        ],
+        "json_fields": [
+          "protocol.marginal_gate",
+          "arms.ridge.alpha_0.1.constant_baseline.marginal_coverage",
+          "arms.ridge.alpha_0.1.normalized.marginal_coverage",
+          "arms.ridge.alpha_0.1.normalized.marginal_ok",
+          "arms.ridge.alpha_0.1.normalized.by_band.band_0.coverage"
+        ],
+        "computation": "1−0.10−0.03=0.87；0.887417>0.87，0.8675497<0.87；constant min_band=0.826923<0.85。"
+      }
+    },
+    {
+      "id": "S24-C11",
+      "report_lines": [
+        1111
+      ],
+      "quote": "Ridge α0.05：0.9735/0.962 → 0.9536/0.923；3.600→3.527；两法都 PASS",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "arms.ridge.alpha_0.05.constant_baseline",
+          "value": {
+            "marginal_coverage": 0.9735099337748344,
+            "min_band": 0.9615384615384616,
+            "mean_interval_width": 3.599550393541074
+          }
+        },
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "arms.ridge.alpha_0.05.normalized",
+          "value": {
+            "marginal_coverage": 0.9536423841059603,
+            "min_band_coverage": 0.9230769230769231,
+            "mean_interval_width": 3.5269784151093746,
+            "marginal_ok": true,
+            "conditional_ok": true
+          }
+        }
+      ],
+      "reason": "数值舍入正确；normalized 两门 true，constant 数值也达门。"
+    },
+    {
+      "id": "S24-C12",
+      "report_lines": [
+        1112
+      ],
+      "quote": "RF α0.10：0.8675/0.760 → 0.8477/0.800；2.703→2.732；两法都 FAIL",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "arms.rf.alpha_0.1.constant_baseline",
+          "value": {
+            "marginal_coverage": 0.8675496688741722,
+            "min_band": 0.76,
+            "mean_interval_width": 2.703290102933341
+          }
+        },
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "arms.rf.alpha_0.1.normalized",
+          "value": {
+            "marginal_coverage": 0.847682119205298,
+            "min_band_coverage": 0.8,
+            "mean_interval_width": 2.732399227318825,
+            "marginal_ok": false,
+            "conditional_ok": false
+          }
+        }
+      ],
+      "reason": "数值舍入正确；两法边际均<0.87。"
+    },
+    {
+      "id": "S24-C13",
+      "report_lines": [
+        1113
+      ],
+      "quote": "RF α0.05：0.9536/0.923 → 0.9669/0.920；3.473→3.932；两法都 PASS",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "arms.rf.alpha_0.05.constant_baseline",
+          "value": {
+            "marginal_coverage": 0.9536423841059603,
+            "min_band": 0.9230769230769231,
+            "mean_interval_width": 3.47297721582666
+          }
+        },
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "arms.rf.alpha_0.05.normalized",
+          "value": {
+            "marginal_coverage": 0.9668874172185431,
+            "min_band_coverage": 0.92,
+            "mean_interval_width": 3.931540194252863,
+            "marginal_ok": true,
+            "conditional_ok": true
+          }
+        }
+      ],
+      "reason": "数值舍入正确；两法达门。"
+    },
+    {
+      "id": "S24-C14",
+      "report_lines": [
+        1115
+      ],
+      "quote": "RF α0.10 等宽 0.760/1.000/0.846 → normalized 0.800/0.939/0.808",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "arms.rf.alpha_0.1.constant_baseline.by_band",
+          "value": {
+            "band_0": 0.76,
+            "band_1": 1.0,
+            "band_2": 0.8461538461538461
+          }
+        },
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "arms.rf.alpha_0.1.normalized.by_band",
+          "value": {
+            "band_0": 0.8,
+            "band_1": 0.9387755102040817,
+            "band_2": 0.8076923076923077
+          }
+        }
+      ],
+      "reason": "六个展示值逐项一致（三位舍入）。"
+    },
+    {
+      "id": "S24-C15",
+      "report_lines": [
+        1115
+      ],
+      "quote": "最低档 0.760→0.800；最高档 0.846→0.808；边际 0.8675→0.8477",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "arms.rf.alpha_0.1.constant_baseline.by_band.band_0.coverage",
+          "value": 0.76
+        },
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "arms.rf.alpha_0.1.normalized.by_band.band_0.coverage",
+          "value": 0.8
+        },
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "arms.rf.alpha_0.1.constant_baseline.by_band.band_2.coverage",
+          "value": 0.8461538461538461
+        },
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "arms.rf.alpha_0.1.normalized.by_band.band_2.coverage",
+          "value": 0.8076923076923077
+        },
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "arms.rf.alpha_0.1.constant_baseline.marginal_coverage",
+          "value": 0.8675496688741722
+        },
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "arms.rf.alpha_0.1.normalized.marginal_coverage",
+          "value": 0.847682119205298
+        }
+      ],
+      "reason": "方向与数值舍入正确。"
+    },
+    {
+      "id": "S24-C16",
+      "report_lines": [
+        1115
+      ],
+      "quote": "Ridge α0.10 三档 0.900/0.939/0.827 → 0.840/0.878/0.885",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "arms.ridge.alpha_0.1.constant_baseline.by_band",
+          "value": {
+            "band_0": 0.9,
+            "band_1": 0.9387755102040817,
+            "band_2": 0.8269230769230769
+          }
+        },
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "arms.ridge.alpha_0.1.normalized.by_band",
+          "value": {
+            "band_0": 0.84,
+            "band_1": 0.8775510204081632,
+            "band_2": 0.8846153846153846
+          }
+        }
+      ],
+      "reason": "六个展示值逐项一致（三位舍入）。"
+    },
+    {
+      "id": "S24-C17",
+      "report_lines": [
+        1119
+      ],
+      "quote": "Normalized conformal 在真实 BACE 上没有修复条件覆盖，反而拉低边际覆盖",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "arms.ridge.alpha_0.1.normalized",
+          "value": {
+            "marginal_coverage": 0.8675496688741722,
+            "conditional_ok": false
+          }
+        },
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "arms.rf.alpha_0.1.normalized",
+          "value": {
+            "marginal_coverage": 0.847682119205298,
+            "conditional_ok": false
+          }
+        },
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "arms.rf.alpha_0.1.constant_baseline.marginal_coverage",
+          "value": 0.8675496688741722
+        }
+      ],
+      "reason": "α0.10 两个 normalized 臂 conditional_ok=false，RF 边际从 0.8675 降到 0.8477。"
+    },
+    {
+      "id": "S24-C18",
+      "report_lines": [
+        1119
+      ],
+      "quote": "kNN 描述符空间残差尺度估计没抓住 pIC50 误差的异方差结构；描述符相似不等于预测误差相似",
+      "status": "missing",
+      "evidence": [
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "NONE (heteroscedasticity diagnostic)",
+          "value": "absent"
+        }
+      ],
+      "reason": "JSON 只有覆盖结果，无机制诊断。"
+    },
+    {
+      "id": "S24-C19",
+      "report_lines": [
+        1119
+      ],
+      "quote": "selftest 的合成异方差数据上它有效",
+      "status": "missing",
+      "evidence": [
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "NONE (selftest fields)",
+          "value": "absent"
+        }
+      ],
+      "reason": "指定 JSON 不含合成 selftest。"
+    },
+    {
+      "id": "S24-C20",
+      "report_lines": [
+        1120
+      ],
+      "quote": "Ridge 极差 0.112→0.045",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "arms.ridge.alpha_0.1.constant_baseline.by_band",
+          "value": {
+            "band_0": 0.9,
+            "band_1": 0.9387755102040817,
+            "band_2": 0.8269230769230769
+          }
+        },
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "arms.ridge.alpha_0.1.normalized.by_band",
+          "value": {
+            "band_0": 0.84,
+            "band_1": 0.8775510204081632,
+            "band_2": 0.8846153846153846
+          }
+        }
+      ],
+      "reason": "0.9387755−0.8269231=0.1118524→0.112；0.8846154−0.84=0.0446154→0.045。"
+    },
+    {
+      "id": "S24-C21",
+      "report_lines": [
+        1120
+      ],
+      "quote": "uniformity 不是 coverage",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "arms.ridge.alpha_0.1.normalized.min_band_coverage",
+          "value": 0.84
+        },
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "arms.ridge.alpha_0.1.normalized.marginal_coverage",
+          "value": 0.8675496688741722
+        },
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "arms.ridge.alpha_0.1.normalized.marginal_ok",
+          "value": false
+        }
+      ],
+      "reason": "区间更均匀但 normalized 边际 <0.87，确实说明均匀度不等于覆盖达标。"
+    },
+    {
+      "id": "S24-C22",
+      "report_lines": [
+        1120
+      ],
+      "quote": "三档一起下移导致边际 FAIL",
+      "status": "mismatch",
+      "evidence": [
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "arms.ridge.alpha_0.1.constant_baseline.by_band.band_0.coverage",
+          "value": 0.9
+        },
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "arms.ridge.alpha_0.1.normalized.by_band.band_0.coverage",
+          "value": 0.84
+        },
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "arms.ridge.alpha_0.1.constant_baseline.by_band.band_1.coverage",
+          "value": 0.9387755102040817
+        },
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "arms.ridge.alpha_0.1.normalized.by_band.band_1.coverage",
+          "value": 0.8775510204081632
+        },
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "arms.ridge.alpha_0.1.constant_baseline.by_band.band_2.coverage",
+          "value": 0.8269230769230769
+        },
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "arms.ridge.alpha_0.1.normalized.by_band.band_2.coverage",
+          "value": 0.8846153846153846
+        }
+      ],
+      "reason": "band_0 和 band_1 下移，但 band_2 从 0.8269 升到 0.8846，并非三档一起下移。",
+      "fix": "把“三档一起下移”改为“低/中档下移、高档上升但不足以补偿，导致边际下降并 FAIL”。",
+      "verifier": {
+        "report_lines": [
+          1120
+        ],
+        "json_fields": [
+          "arms.ridge.alpha_0.1.constant_baseline.by_band.band_0.coverage",
+          "arms.ridge.alpha_0.1.normalized.by_band.band_0.coverage",
+          "arms.ridge.alpha_0.1.constant_baseline.by_band.band_1.coverage",
+          "arms.ridge.alpha_0.1.normalized.by_band.band_1.coverage",
+          "arms.ridge.alpha_0.1.constant_baseline.by_band.band_2.coverage",
+          "arms.ridge.alpha_0.1.normalized.by_band.band_2.coverage"
+        ],
+        "computation": "Δband0=-0.06，Δband1=-0.0612245，Δband2=+0.0576923；非全负。"
+      }
+    },
+    {
+      "id": "S24-C23",
+      "report_lines": [
+        1121
+      ],
+      "quote": "α=0.05 两法都达标",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "arms.ridge.alpha_0.05.normalized",
+          "value": {
+            "marginal_ok": true,
+            "conditional_ok": true
+          }
+        },
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "arms.rf.alpha_0.05.normalized",
+          "value": {
+            "marginal_ok": true,
+            "conditional_ok": true
+          }
+        },
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "arms.ridge.alpha_0.05.coverage_ok",
+          "value": true
+        },
+        {
+          "file": "data/conformal_regression_metrics.json",
+          "field": "arms.rf.alpha_0.05.coverage_ok",
+          "value": true
+        }
+      ],
+      "reason": "两模型两法在 α0.05 均达门。"
+    },
+    {
+      "id": "S24-C24",
+      "report_lines": [
+        1121
+      ],
+      "quote": "问题是 α=0.10 下区间太窄时尺度估计的噪声被放大，不是方法本身完全无效",
+      "status": "missing",
+      "evidence": [
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "NONE (noise-amplification mechanism)",
+          "value": "absent"
+        }
+      ],
+      "reason": "机制解释未落盘；只观察到 α0.10 FAIL、α0.05 PASS。"
+    },
+    {
+      "id": "S24-C25",
+      "report_lines": [
+        1122
+      ],
+      "quote": "红队置换覆盖 0.52–0.67",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "arms.ridge.alpha_0.1.normalized.red_team.permuted_coverage",
+          "value": 0.5231788079470199
+        },
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "arms.ridge.alpha_0.05.normalized.red_team.permuted_coverage",
+          "value": 0.6556291390728477
+        },
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "arms.rf.alpha_0.1.normalized.red_team.permuted_coverage",
+          "value": 0.5894039735099338
+        },
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "arms.rf.alpha_0.05.normalized.red_team.permuted_coverage",
+          "value": 0.6688741721854304
+        }
+      ],
+      "reason": "四个值舍入范围为 0.52–0.67。"
+    },
+    {
+      "id": "S24-C26",
+      "report_lines": [
+        1122
+      ],
+      "quote": "判定门能红",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "arms.ridge.alpha_0.1.normalized.red_team.collapsed",
+          "value": true
+        },
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "arms.ridge.alpha_0.05.normalized.red_team.collapsed",
+          "value": true
+        },
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "arms.rf.alpha_0.1.normalized.red_team.collapsed",
+          "value": true
+        },
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "arms.rf.alpha_0.05.normalized.red_team.collapsed",
+          "value": true
+        }
+      ],
+      "reason": "四个 collapsed 均为 true。"
+    },
+    {
+      "id": "S24-C27",
+      "report_lines": [
+        1126
+      ],
+      "quote": "k=25 是单一超参，未扫 k∈{10,25,50,100}；结论限于 k=25",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "protocol.scale",
+          "value": "kNN(k=25) median |train residual| in StandardScaler-fitted 8-d descriptor space, eps=0.001"
+        }
+      ],
+      "reason": "本文件只固定 k=25，无 k 扫描字段。"
+    },
+    {
+      "id": "S24-C28",
+      "report_lines": [
+        1127
+      ],
+      "quote": "尺度只用 8 个描述符，未用 ECFP4 指纹或 RF 树间方差",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "protocol.scale",
+          "value": "kNN(k=25) median |train residual| in StandardScaler-fitted 8-d descriptor space, eps=0.001"
+        }
+      ],
+      "reason": "本文件只使用 8-d descriptor scale。"
+    },
+    {
+      "id": "S24-C29",
+      "report_lines": [
+        1128
+      ],
+      "quote": "单一 seed42 切分、单一 scaffold split",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "protocol.split",
+          "value": "same scaffold split + same seed42 test 50/50 calib/eval as round 20"
+        }
+      ],
+      "reason": "协议字段明确单一 split/seed。"
+    },
+    {
+      "id": "S24-C30",
+      "report_lines": [
+        1128
+      ],
+      "quote": "未做多切分稳定性",
+      "status": "missing",
+      "evidence": [
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "NONE (multi-split stability fields)",
+          "value": "absent"
+        }
+      ],
+      "reason": "指定文件不含多切分稳定性结果。"
+    },
+    {
+      "id": "S24-C31",
+      "report_lines": [
+        1138
+      ],
+      "quote": "修复不动，且拉低边际",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "arms.ridge.alpha_0.1.normalized.marginal_coverage",
+          "value": 0.8675496688741722
+        },
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "arms.rf.alpha_0.1.normalized.marginal_coverage",
+          "value": 0.847682119205298
+        },
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "arms.rf.alpha_0.1.constant_baseline.marginal_coverage",
+          "value": 0.8675496688741722
+        },
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "arms.ridge.alpha_0.1.normalized.conditional_ok",
+          "value": false
+        },
+        {
+          "file": "data/conformal_normalized_metrics.json",
+          "field": "arms.rf.alpha_0.1.normalized.conditional_ok",
+          "value": false
+        }
+      ],
+      "reason": "α0.10 两臂条件失败，RF 边际下降，支持总结。"
+    },
+    {
+      "id": "S25-C01",
+      "report_lines": [
+        1146
+      ],
+      "quote": "扫 k 选最优本身就是在同一 eval 上挑，是选择效应检验",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/conformal_scales_seed_stability.json",
+          "field": "protocol.note",
+          "value": "k=50 was selected on seed42 eval; this checks 5 other calib/eval seeds on the SAME scaffold test"
+        },
+        {
+          "file": "data/conformal_scales_seed_stability.json",
+          "field": "protocol.purpose",
+          "value": "seed-stability check for round-22 knn_k50 winner (selection-effect probe)"
+        }
+      ],
+      "reason": "协议 note/purpose 逐字支持。"
+    },
+    {
+      "id": "S25-C02",
+      "report_lines": [
+        1150
+      ],
+      "quote": "尺度集合：constant / kNN k∈{10,25,50,100} / RF 树间预测标准差（仅 RF 臂）",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/conformal_scales_metrics.json",
+          "field": "protocol.scales",
+          "value": [
+            "constant",
+            "knn_k10",
+            "knn_k25",
+            "knn_k50",
+            "knn_k100",
+            "rf_tree_std"
+          ]
+        },
+        {
+          "file": "data/conformal_scales_metrics.json",
+          "field": "arms.ridge.alpha_0.1",
+          "value": "no rf_tree_std key"
+        },
+        {
+          "file": "data/conformal_scales_metrics.json",
+          "field": "arms.rf.alpha_0.1.rf_tree_std",
+          "value": "present"
+        }
+      ],
+      "reason": "尺度列表与 RF-only 树间方差一致。"
+    },
+    {
+      "id": "S25-C03",
+      "report_lines": [
+        1151
+      ],
+      "quote": "同一 scaffold split、同一 seed42 calib/eval、同一 Ridge/RF",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/conformal_scales_metrics.json",
+          "field": "protocol.split",
+          "value": "same scaffold + same seed42 calib/eval as rounds 20-21"
+        },
+        {
+          "file": "data/conformal_scales_metrics.json",
+          "field": "arms.ridge",
+          "value": "present"
+        },
+        {
+          "file": "data/conformal_scales_metrics.json",
+          "field": "arms.rf",
+          "value": "present"
+        }
+      ],
+      "reason": "字段一致。"
+    },
+    {
+      "id": "S25-C04",
+      "report_lines": [
+        1152
+      ],
+      "quote": "判定：边际 ≥1−α−0.03 且三档均 ≥0.85 且置换红队塌陷",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/conformal_scales_metrics.json",
+          "field": "protocol.gate",
+          "value": "marginal >= 1-alpha-0.03 AND all three pIC50 terciles >= 0.85 AND permutation red team collapses"
+        }
+      ],
+      "reason": "gate 字符串一致。"
+    },
+    {
+      "id": "S25-C05",
+      "report_lines": [
+        1153
+      ],
+      "quote": "winner（Ridge + k=50 + α=0.10）在另外 5 个 calib/eval seed（0,1,2,3,4）上重跑",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/conformal_scales_seed_stability.json",
+          "field": "protocol.note",
+          "value": "k=50 was selected on seed42 eval; this checks 5 other calib/eval seeds on the SAME scaffold test"
+        },
+        {
+          "file": "data/conformal_scales_seed_stability.json",
+          "field": "seeds.0",
+          "value": "present"
+        },
+        {
+          "file": "data/conformal_scales_seed_stability.json",
+          "field": "seeds.1",
+          "value": "present"
+        },
+        {
+          "file": "data/conformal_scales_seed_stability.json",
+          "field": "seeds.2",
+          "value": "present"
+        },
+        {
+          "file": "data/conformal_scales_seed_stability.json",
+          "field": "seeds.3",
+          "value": "present"
+        },
+        {
+          "file": "data/conformal_scales_seed_stability.json",
+          "field": "seeds.4",
+          "value": "present"
+        }
+      ],
+      "reason": "winner 说明与五个 seed 键一致。"
+    },
+    {
+      "id": "S25-C06",
+      "report_lines": [
+        1159
+      ],
+      "quote": "Ridge α0.10 constant：0.8874 / 0.827 / 2.726 / FAIL",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal_scales_metrics.json",
+          "field": "arms.ridge.alpha_0.1.constant",
+          "value": {
+            "marginal_coverage": 0.8874172185430463,
+            "min_band_coverage": 0.8269230769230769,
+            "mean_interval_width": 2.7260158211521404,
+            "marginal_ok": true,
+            "conditional_ok": false
+          }
+        }
+      ],
+      "reason": "数值舍入正确；条件 FAIL，故整体 FAIL。"
+    },
+    {
+      "id": "S25-C07",
+      "report_lines": [
+        1160
+      ],
+      "quote": "Ridge α0.10 k=10：0.8940 / 0.860 / 3.362 / PASS",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal_scales_metrics.json",
+          "field": "arms.ridge.alpha_0.1.knn_k10",
+          "value": {
+            "marginal_coverage": 0.8940397350993378,
+            "min_band_coverage": 0.86,
+            "mean_interval_width": 3.3623599479617163,
+            "marginal_ok": true,
+            "conditional_ok": true,
+            "red_team.collapsed": true
+          }
+        }
+      ],
+      "reason": "数值舍入正确且三门均达标。"
+    },
+    {
+      "id": "S25-C08",
+      "report_lines": [
+        1161
+      ],
+      "quote": "Ridge α0.10 k=50：0.9007 / 0.885 / 2.819 / PASS",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal_scales_metrics.json",
+          "field": "arms.ridge.alpha_0.1.knn_k50",
+          "value": {
+            "marginal_coverage": 0.9006622516556292,
+            "min_band_coverage": 0.8846153846153846,
+            "mean_interval_width": 2.8187931560941464,
+            "marginal_ok": true,
+            "conditional_ok": true,
+            "red_team.collapsed": true
+          }
+        }
+      ],
+      "reason": "数值舍入正确且三门均达标。"
+    },
+    {
+      "id": "S25-C09",
+      "report_lines": [
+        1162
+      ],
+      "quote": "Ridge α0.10 k25/k100：0.8675/0.840 与 0.8609/0.820，FAIL",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal_scales_metrics.json",
+          "field": "arms.ridge.alpha_0.1.knn_k25",
+          "value": {
+            "marginal_coverage": 0.8675496688741722,
+            "min_band_coverage": 0.84,
+            "marginal_ok": false,
+            "conditional_ok": false
+          }
+        },
+        {
+          "file": "data/conformal_scales_metrics.json",
+          "field": "arms.ridge.alpha_0.1.knn_k100",
+          "value": {
+            "marginal_coverage": 0.8609271523178808,
+            "min_band_coverage": 0.82,
+            "marginal_ok": false,
+            "conditional_ok": false
+          }
+        }
+      ],
+      "reason": "数值舍入正确且两臂 FAIL。"
+    },
+    {
+      "id": "S25-C10",
+      "report_lines": [
+        1163
+      ],
+      "quote": "RF α0.10 全尺度覆盖 0.8411–0.8675、最差分档 0.720–0.800、宽度 2.3–2.8，全 FAIL",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal_scales_metrics.json",
+          "field": "arms.rf.alpha_0.1",
+          "value": "marginal_coverage values: 0.8675,0.8411,0.8477,0.8411,0.8543,0.8411; min_band values: 0.76,0.74,0.80,0.72,0.74,0.74; widths: 2.7033,2.8377,2.7324,2.6098,2.5822,2.3207; all marginal_ok=false and conditional_ok=false"
+        }
+      ],
+      "reason": "范围与全 FAIL 方向一致，展示值为舍入/宽区间。"
+    },
+    {
+      "id": "S25-C11",
+      "report_lines": [
+        1164
+      ],
+      "quote": "α0.05 除 RF+k100 外：0.927–0.980、≥0.840、3.0–4.7、大多 PASS",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal_scales_metrics.json",
+          "field": "arms.ridge.alpha_0.05",
+          "value": "marginal 0.9536-0.9801, min_band 0.9231-0.9615, all pass"
+        },
+        {
+          "file": "data/conformal_scales_metrics.json",
+          "field": "arms.rf.alpha_0.05",
+          "value": "marginal 0.9272-0.9735 except no exclusions needed for marginal; RF knn_k100 min_band=0.84 conditional_ok=false; widths 3.0125-4.7141"
+        }
+      ],
+      "reason": "数值范围与“除 RF+k100 外大多 PASS”一致；RF+k100 因 conditional_ok=false 失败。"
+    },
+    {
+      "id": "S25-C12",
+      "report_lines": [
+        1166
+      ],
+      "quote": "RF 树间方差 α0.10：0.8411 / 0.740 / 宽度 2.321",
+      "status": "rounding",
+      "evidence": [
+        {
+          "file": "data/conformal_scales_metrics.json",
+          "field": "arms.rf.alpha_0.1.rf_tree_std",
+          "value": {
+            "marginal_coverage": 0.8410596026490066,
+            "min_band_coverage": 0.74,
+            "mean_interval_width": 2.320739668647455
+          }
+        }
+      ],
+      "reason": "三个展示值舍入正确。"
+    },
+    {
+      "id": "S25-C13",
+      "report_lines": [
+        1166
+      ],
+      "quote": "树间方差比 kNN 更差，2.321 最窄但覆盖不够",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/conformal_scales_metrics.json",
+          "field": "arms.rf.alpha_0.1.rf_tree_std",
+          "value": {
+            "marginal_coverage": 0.8410596026490066,
+            "mean_interval_width": 2.320739668647455,
+            "marginal_ok": false
+          }
+        },
+        {
+          "file": "data/conformal_scales_metrics.json",
+          "field": "arms.rf.alpha_0.1.knn_k100",
+          "value": {
+            "marginal_coverage": 0.8543046357615894,
+            "mean_interval_width": 2.5822093986396495
+          }
+        },
+        {
+          "file": "data/conformal_scales_metrics.json",
+          "field": "arms.rf.alpha_0.1.knn_k25",
+          "value": {
+            "marginal_coverage": 0.847682119205298
+          }
+        }
+      ],
+      "reason": "树间方差边际低于所有 kNN 臂且宽度最小，覆盖判定 false。"
+    },
+    {
+      "id": "S25-C14",
+      "report_lines": [
+        1166
+      ],
+      "quote": "α0.05 所有尺度（除 RF+k100）都达标",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/conformal_scales_metrics.json",
+          "field": "arms.ridge.alpha_0.05",
+          "value": "all five arms marginal_ok=true and conditional_ok=true"
+        },
+        {
+          "file": "data/conformal_scales_metrics.json",
+          "field": "arms.rf.alpha_0.05",
+          "value": "constant/knn_k10/knn_k25/knn_k50/rf_tree_std true; knn_k100 conditional_ok=false"
+        }
+      ],
+      "reason": "门字段支持该范围陈述。"
+    },
+    {
+      "id": "S25-C15",
+      "report_lines": [
+        1166
+      ],
+      "quote": "α0.10 下区间过窄是根本约束",
+      "status": "missing",
+      "evidence": [
+        {
+          "file": "data/conformal_scales_metrics.json",
+          "field": "NONE (root-cause diagnostic)",
+          "value": "absent"
+        }
+      ],
+      "reason": "JSON 只显示 α0.10 普遍失败、α0.05 多达标，不记录“根本约束”机制诊断。"
+    },
+    {
+      "id": "S25-C16",
+      "report_lines": [
+        1174
+      ],
+      "quote": "seed 0：0.9338 / 0.900 / PASS",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/conformal_scales_seed_stability.json",
+          "field": "seeds.0",
+          "value": {
+            "marginal": 0.9338,
+            "min_band": 0.9,
+            "pass": true
+          }
+        }
+      ],
+      "reason": "逐项一致。"
+    },
+    {
+      "id": "S25-C17",
+      "report_lines": [
+        1175
+      ],
+      "quote": "seed 1：0.9338 / 0.8824 / PASS",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/conformal_scales_seed_stability.json",
+          "field": "seeds.1",
+          "value": {
+            "marginal": 0.9338,
+            "min_band": 0.8824,
+            "pass": true
+          }
+        }
+      ],
+      "reason": "逐项一致。"
+    },
+    {
+      "id": "S25-C18",
+      "report_lines": [
+        1176
+      ],
+      "quote": "seed 2：0.8477 / 0.7843 / FAIL",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/conformal_scales_seed_stability.json",
+          "field": "seeds.2",
+          "value": {
+            "marginal": 0.8477,
+            "min_band": 0.7843,
+            "pass": false
+          }
+        }
+      ],
+      "reason": "逐项一致。"
+    },
+    {
+      "id": "S25-C19",
+      "report_lines": [
+        1177
+      ],
+      "quote": "seed 3：0.8278 / 0.760 / FAIL",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/conformal_scales_seed_stability.json",
+          "field": "seeds.3",
+          "value": {
+            "marginal": 0.8278,
+            "min_band": 0.76,
+            "pass": false
+          }
+        }
+      ],
+      "reason": "逐项一致。"
+    },
+    {
+      "id": "S25-C20",
+      "report_lines": [
+        1178
+      ],
+      "quote": "seed 4：0.8609 / 0.840 / FAIL",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/conformal_scales_seed_stability.json",
+          "field": "seeds.4",
+          "value": {
+            "marginal": 0.8609,
+            "min_band": 0.84,
+            "pass": false
+          }
+        }
+      ],
+      "reason": "逐项一致。"
+    },
+    {
+      "id": "S25-C21",
+      "report_lines": [
+        1179
+      ],
+      "quote": "seed 42：0.9007 / 0.8846 / PASS",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/conformal_scales_seed_stability.json",
+          "field": "seeds.42",
+          "value": {
+            "marginal": 0.9007,
+            "min_band": 0.8846,
+            "pass": true
+          }
+        }
+      ],
+      "reason": "逐项一致。"
+    },
+    {
+      "id": "S25-C22",
+      "report_lines": [
+        1181
+      ],
+      "quote": "6 个 seed 只有 3 个 PASS",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/conformal_scales_seed_stability.json",
+          "field": "n_seeds",
+          "value": 6
+        },
+        {
+          "file": "data/conformal_scales_seed_stability.json",
+          "field": "n_pass",
+          "value": 3
+        },
+        {
+          "file": "data/conformal_scales_seed_stability.json",
+          "field": "n_fail",
+          "value": 3
+        }
+      ],
+      "reason": "n_pass/n_seeds/n_fail 与报告一致。"
+    },
+    {
+      "id": "S25-C23",
+      "report_lines": [
+        1181
+      ],
+      "quote": "k=50 在 seed42 上的 PASS 是选择效应",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/conformal_scales_seed_stability.json",
+          "field": "protocol.note",
+          "value": "k=50 was selected on seed42 eval; this checks 5 other calib/eval seeds on the SAME scaffold test"
+        },
+        {
+          "file": "data/conformal_scales_seed_stability.json",
+          "field": "protocol.purpose",
+          "value": "seed-stability check for round-22 knn_k50 winner (selection-effect probe)"
+        },
+        {
+          "file": "data/conformal_scales_seed_stability.json",
+          "field": "n_pass",
+          "value": 3
+        }
+      ],
+      "reason": "选择效应目的与 3/6 稳定性结果一致。"
+    },
+    {
+      "id": "S25-C24",
+      "report_lines": [
+        1185
+      ],
+      "quote": "k=10 / k=50 在 seed42 过门",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/conformal_scales_metrics.json",
+          "field": "arms.ridge.alpha_0.1.knn_k10",
+          "value": {
+            "marginal_ok": true,
+            "conditional_ok": true,
+            "red_team.collapsed": true
+          }
+        },
+        {
+          "file": "data/conformal_scales_metrics.json",
+          "field": "arms.ridge.alpha_0.1.knn_k50",
+          "value": {
+            "marginal_ok": true,
+            "conditional_ok": true,
+            "red_team.collapsed": true
+          }
+        }
+      ],
+      "reason": "两臂三门均达标。"
+    },
+    {
+      "id": "S25-C25",
+      "report_lines": [
+        1185
+      ],
+      "quote": "换 seed 后不稳（3/6），不能写成 normalized conformal 有效",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/conformal_scales_seed_stability.json",
+          "field": "n_pass",
+          "value": 3
+        },
+        {
+          "file": "data/conformal_scales_seed_stability.json",
+          "field": "n_seeds",
+          "value": 6
+        },
+        {
+          "file": "data/conformal_scales_seed_stability.json",
+          "field": "n_fail",
+          "value": 3
+        }
+      ],
+      "reason": "3/6 支持“不稳”，不支持普遍有效。"
+    },
+    {
+      "id": "S25-C26",
+      "report_lines": [
+        1186
+      ],
+      "quote": "RF 臂所有尺度在 α=0.10 全 FAIL",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/conformal_scales_metrics.json",
+          "field": "arms.rf.alpha_0.1",
+          "value": "all six scale arms have marginal_ok=false and conditional_ok=false"
+        }
+      ],
+      "reason": "六个 RF α0.10 尺度均失败。"
+    },
+    {
+      "id": "S25-C27",
+      "report_lines": [
+        1186
+      ],
+      "quote": "树间方差也未救回 RF",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/conformal_scales_metrics.json",
+          "field": "arms.rf.alpha_0.1.rf_tree_std",
+          "value": {
+            "marginal_ok": false,
+            "conditional_ok": false
+          }
+        }
+      ],
+      "reason": "rf_tree_std 两门均 false。"
+    },
+    {
+      "id": "S25-C28",
+      "report_lines": [
+        1187
+      ],
+      "quote": "α0.05 两模型大多达标",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/conformal_scales_metrics.json",
+          "field": "arms.ridge.alpha_0.05",
+          "value": "all five pass"
+        },
+        {
+          "file": "data/conformal_scales_metrics.json",
+          "field": "arms.rf.alpha_0.05",
+          "value": "five of six pass; knn_k100 conditional_ok=false"
+        }
+      ],
+      "reason": "11/12 组合达标，支持“大多”。"
+    },
+    {
+      "id": "S25-C29",
+      "report_lines": [
+        1187
+      ],
+      "quote": "问题是窄区间的覆盖-锐度权衡",
+      "status": "missing",
+      "evidence": [
+        {
+          "file": "data/conformal_scales_metrics.json",
+          "field": "NONE (coverage-sharpness tradeoff diagnostic)",
+          "value": "absent"
+        }
+      ],
+      "reason": "JSON 有覆盖和宽度，但未把宽度窄判定为“根本权衡”。"
+    },
+    {
+      "id": "S25-C30",
+      "report_lines": [
+        1188
+      ],
+      "quote": "正确下一步是在 train 内部嵌套选 k，本轮未做",
+      "status": "missing",
+      "evidence": [
+        {
+          "file": "data/conformal_scales_metrics.json",
+          "field": "NONE (nested-k procedure)",
+          "value": "absent"
+        }
+      ],
+      "reason": "这是改进建议，不是落盘结果。"
+    },
+    {
+      "id": "S25-C31",
+      "report_lines": [
+        1198
+      ],
+      "quote": "在评估集上扫超参选出的配置，不能在同一评估集上报喜讯",
+      "status": "exact",
+      "evidence": [
+        {
+          "file": "data/conformal_scales_seed_stability.json",
+          "field": "protocol.note",
+          "value": "k=50 was selected on seed42 eval; this checks 5 other calib/eval seeds on the SAME scaffold test"
+        },
+        {
+          "file": "data/conformal_scales_seed_stability.json",
+          "field": "n_pass",
+          "value": 3
+        },
+        {
+          "file": "data/conformal_scales_seed_stability.json",
+          "field": "n_seeds",
+          "value": 6
+        }
+      ],
+      "reason": "选择效应检验与 3/6 支持该纪律总结。"
+    }
+  ]
+}

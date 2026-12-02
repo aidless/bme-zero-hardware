@@ -1,12 +1,12 @@
 {
   "experiment": "Round 11+12: evidence-chain and narrative-coherence audit of BME-DEEP-DIVE.md",
-  "created_at_utc": "2026-12-02T16:45:03.901271+00:00",
+  "created_at_utc": "2026-12-02T17:16:02.276733+00:00",
   "report": "BME-DEEP-DIVE.md",
-  "n_claims": 64,
-  "n_claims_pass": 64,
-  "n_narrative_rules": 11,
-  "n_narrative_pass": 11,
-  "n_pass": 75,
+  "n_claims": 84,
+  "n_claims_pass": 84,
+  "n_narrative_rules": 15,
+  "n_narrative_pass": 15,
+  "n_pass": 99,
   "n_fail": 0,
   "failures": [],
   "method": "each claim's report string must equal its JSON value rendered at the report's precision AND appear verbatim in the report; no fuzzy matching",
@@ -650,6 +650,206 @@
       "value_matches": true,
       "in_report": true,
       "pass": true
+    },
+    {
+      "claim": "ens.oracle",
+      "report_shown": "0.9423",
+      "json_value": 0.9423076923076923,
+      "rendered": "0.9423",
+      "source": "data/ensemble_metrics.json:oracle_ceiling_ge1_correct",
+      "value_matches": true,
+      "in_report": true,
+      "pass": true
+    },
+    {
+      "claim": "ens.vote_acc",
+      "report_shown": "0.8862",
+      "json_value": 0.8862179487179487,
+      "rendered": "0.8862",
+      "source": "data/ensemble_metrics.json:ensemble.majority_vote.acc",
+      "value_matches": true,
+      "in_report": true,
+      "pass": true
+    },
+    {
+      "claim": "ens.best_acc",
+      "report_shown": "0.8910",
+      "json_value": 0.8910256410256411,
+      "rendered": "0.8910",
+      "source": "data/ensemble_metrics.json:ensemble_vs_best.best_acc",
+      "value_matches": true,
+      "in_report": true,
+      "pass": true
+    },
+    {
+      "claim": "ens.delta",
+      "report_shown": "-0.0048",
+      "json_value": -0.004807692307692402,
+      "rendered": "-0.0048",
+      "source": "data/ensemble_metrics.json:ensemble_vs_best.delta_acc",
+      "value_matches": true,
+      "in_report": true,
+      "pass": true
+    },
+    {
+      "claim": "ens.mcnemar",
+      "report_shown": "1.0",
+      "json_value": 1.0,
+      "rendered": "1.0",
+      "source": "data/ensemble_metrics.json:ensemble_vs_best.mcnemar_p",
+      "value_matches": true,
+      "in_report": true,
+      "pass": true
+    },
+    {
+      "claim": "ens.decomp3",
+      "report_shown": "482",
+      "json_value": 482,
+      "rendered": "482",
+      "source": "data/ensemble_metrics.json:error_decomposition.3_correct",
+      "value_matches": true,
+      "in_report": true,
+      "pass": true
+    },
+    {
+      "claim": "reg.ridge.cov",
+      "report_shown": "0.8874",
+      "json_value": 0.8874172185430463,
+      "rendered": "0.8874",
+      "source": "data/conformal_regression_metrics.json:arms.ridge[alpha_0.1].marginal_coverage",
+      "value_matches": true,
+      "in_report": true,
+      "pass": true
+    },
+    {
+      "claim": "reg.rf.cov",
+      "report_shown": "0.8675",
+      "json_value": 0.8675496688741722,
+      "rendered": "0.8675",
+      "source": "data/conformal_regression_metrics.json:arms.rf[alpha_0.1].marginal_coverage",
+      "value_matches": true,
+      "in_report": true,
+      "pass": true
+    },
+    {
+      "claim": "reg.ridge.width",
+      "report_shown": "2.726",
+      "json_value": 2.7260158211521404,
+      "rendered": "2.726",
+      "source": "data/conformal_regression_metrics.json:arms.ridge[alpha_0.1].mean_interval_width",
+      "value_matches": true,
+      "in_report": true,
+      "pass": true
+    },
+    {
+      "claim": "reg.ridge.red",
+      "report_shown": "0.490",
+      "json_value": 0.4900662251655629,
+      "rendered": "0.490",
+      "source": "data/conformal_regression_metrics.json:arms.ridge[alpha_0.1].red_team.label_permuted_coverage",
+      "value_matches": true,
+      "in_report": true,
+      "pass": true
+    },
+    {
+      "claim": "norm.rf.const",
+      "report_shown": "0.8675",
+      "json_value": 0.8675496688741722,
+      "rendered": "0.8675",
+      "source": "data/conformal_normalized_metrics.json:arms.rf[alpha_0.1].constant_baseline.marginal_coverage",
+      "value_matches": true,
+      "in_report": true,
+      "pass": true
+    },
+    {
+      "claim": "norm.rf.norm",
+      "report_shown": "0.8477",
+      "json_value": 0.847682119205298,
+      "rendered": "0.8477",
+      "source": "data/conformal_normalized_metrics.json:arms.rf[alpha_0.1].normalized.marginal_coverage",
+      "value_matches": true,
+      "in_report": true,
+      "pass": true
+    },
+    {
+      "claim": "norm.ridge.bands_before",
+      "report_shown": "0.900",
+      "json_value": 0.9,
+      "rendered": "0.900",
+      "source": "data/conformal_normalized_metrics.json:arms.ridge[alpha_0.1].constant_baseline.by_band.band_0.coverage",
+      "value_matches": true,
+      "in_report": true,
+      "pass": true
+    },
+    {
+      "claim": "norm.ridge.bands_after",
+      "report_shown": "0.840",
+      "json_value": 0.84,
+      "rendered": "0.840",
+      "source": "data/conformal_normalized_metrics.json:arms.ridge[alpha_0.1].normalized.by_band.band_0.coverage",
+      "value_matches": true,
+      "in_report": true,
+      "pass": true
+    },
+    {
+      "claim": "scale.k10.cov",
+      "report_shown": "0.8940",
+      "json_value": 0.8940397350993378,
+      "rendered": "0.8940",
+      "source": "data/conformal_scales_metrics.json:arms.ridge[alpha_0.1].knn_k10.marginal_coverage",
+      "value_matches": true,
+      "in_report": true,
+      "pass": true
+    },
+    {
+      "claim": "scale.k50.cov",
+      "report_shown": "0.9007",
+      "json_value": 0.9006622516556292,
+      "rendered": "0.9007",
+      "source": "data/conformal_scales_metrics.json:arms.ridge[alpha_0.1].knn_k50.marginal_coverage",
+      "value_matches": true,
+      "in_report": true,
+      "pass": true
+    },
+    {
+      "claim": "scale.k50.band",
+      "report_shown": "0.8846",
+      "json_value": 0.8846,
+      "rendered": "0.8846",
+      "source": "data/conformal_scales_seed_stability.json:seeds.42.min_band",
+      "value_matches": true,
+      "in_report": true,
+      "pass": true
+    },
+    {
+      "claim": "scale.seed_pass",
+      "report_shown": "3",
+      "json_value": 3,
+      "rendered": "3",
+      "source": "data/conformal_scales_seed_stability.json:n_pass",
+      "value_matches": true,
+      "in_report": true,
+      "pass": true
+    },
+    {
+      "claim": "scale.seed_total",
+      "report_shown": "6",
+      "json_value": 6,
+      "rendered": "6",
+      "source": "data/conformal_scales_seed_stability.json:n_seeds",
+      "value_matches": true,
+      "in_report": true,
+      "pass": true
+    },
+    {
+      "claim": "scale.seed_fail",
+      "report_shown": "3",
+      "json_value": 3,
+      "rendered": "3",
+      "source": "data/conformal_scales_seed_stability.json:n_fail",
+      "value_matches": true,
+      "in_report": true,
+      "pass": true
     }
   ],
   "narrative_rules": [
@@ -715,6 +915,30 @@
     },
     {
       "rule": "legal_threshold_blind",
+      "required_missing": [],
+      "forbidden_present": [],
+      "pass": true
+    },
+    {
+      "rule": "ensemble_no_gain",
+      "required_missing": [],
+      "forbidden_present": [],
+      "pass": true
+    },
+    {
+      "rule": "regression_conformal",
+      "required_missing": [],
+      "forbidden_present": [],
+      "pass": true
+    },
+    {
+      "rule": "normalized_failure",
+      "required_missing": [],
+      "forbidden_present": [],
+      "pass": true
+    },
+    {
+      "rule": "selection_effect",
       "required_missing": [],
       "forbidden_present": [],
       "pass": true

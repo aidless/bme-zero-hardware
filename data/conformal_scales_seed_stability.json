@@ -35,5 +35,8 @@
       "min_band": 0.8846,
       "pass": true
     }
-  }
+  },
+  "n_seeds": 6,
+  "n_pass": 3,
+  "n_fail": 3
 }
