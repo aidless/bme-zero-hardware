@@ -1,0 +1,161 @@
+{
+  "protocol": {
+    "task": "BACE pIC50 regression (first regression conformal in this portfolio)",
+    "n_unique": 1513,
+    "n_train": 1211,
+    "n_test": 302,
+    "n_calib": 151,
+    "n_eval": 151,
+    "features": "ECFP4-2048 + 8 RDKit descriptors",
+    "scaler": "StandardScaler fit on TRAIN ONLY (descriptor block)",
+    "split": "DeepChem-style scaffold, zero overlap; test split 50/50 into calib/eval (seed42)",
+    "method": "split conformal regression, absolute-residual quantile",
+    "red_team": "permute eval labels -> coverage must collapse"
+  },
+  "arms": {
+    "ridge": {
+      "alpha_0.1": {
+        "alpha": 0.1,
+        "nominal": 0.9,
+        "n_calib": 151,
+        "n_eval": 151,
+        "q_abs_residual": 1.3630079105760702,
+        "mean_interval_width": 2.7260158211521404,
+        "marginal_coverage": 0.8874172185430463,
+        "coverage_ok": true,
+        "mae": 0.664328489864873,
+        "rmse": 0.8581602258581441,
+        "r2_eval": 0.6139432136762311,
+        "by_y_band": {
+          "band_0": {
+            "n": 50,
+            "coverage": 0.9,
+            "y_mean": 4.722493114
+          },
+          "band_1": {
+            "n": 49,
+            "coverage": 0.9387755102040817,
+            "y_mean": 6.210012902040818
+          },
+          "band_2": {
+            "n": 52,
+            "coverage": 0.8269230769230769,
+            "y_mean": 7.750242461538463
+          }
+        },
+        "red_team": {
+          "label_permuted_coverage": 0.4900662251655629,
+          "q": 1.3630079105760702,
+          "collapsed": true
+        }
+      },
+      "alpha_0.05": {
+        "alpha": 0.05,
+        "nominal": 0.95,
+        "n_calib": 151,
+        "n_eval": 151,
+        "q_abs_residual": 1.799775196770537,
+        "mean_interval_width": 3.599550393541074,
+        "marginal_coverage": 0.9735099337748344,
+        "coverage_ok": true,
+        "mae": 0.664328489864873,
+        "rmse": 0.8581602258581441,
+        "r2_eval": 0.6139432136762311,
+        "by_y_band": {
+          "band_0": {
+            "n": 50,
+            "coverage": 0.98,
+            "y_mean": 4.722493114
+          },
+          "band_1": {
+            "n": 49,
+            "coverage": 0.9795918367346939,
+            "y_mean": 6.210012902040818
+          },
+          "band_2": {
+            "n": 52,
+            "coverage": 0.9615384615384616,
+            "y_mean": 7.750242461538463
+          }
+        },
+        "red_team": {
+          "label_permuted_coverage": 0.6490066225165563,
+          "q": 1.799775196770537,
+          "collapsed": true
+        }
+      }
+    },
+    "rf": {
+      "alpha_0.1": {
+        "alpha": 0.1,
+        "nominal": 0.9,
+        "n_calib": 151,
+        "n_eval": 151,
+        "q_abs_residual": 1.3516450514666722,
+        "mean_interval_width": 2.7032901029333445,
+        "marginal_coverage": 0.8675496688741722,
+        "coverage_ok": false,
+        "mae": 0.6628850428486129,
+        "rmse": 0.857760332089277,
+        "r2_eval": 0.6143029267659136,
+        "by_y_band": {
+          "band_0": {
+            "n": 50,
+            "coverage": 0.76,
+            "y_mean": 4.722493114
+          },
+          "band_1": {
+            "n": 49,
+            "coverage": 1.0,
+            "y_mean": 6.210012902040818
+          },
+          "band_2": {
+            "n": 52,
+            "coverage": 0.8461538461538461,
+            "y_mean": 7.750242461538463
+          }
+        },
+        "red_team": {
+          "label_permuted_coverage": 0.5165562913907285,
+          "q": 1.3516450514666714,
+          "collapsed": true
+        }
+      },
+      "alpha_0.05": {
+        "alpha": 0.05,
+        "nominal": 0.95,
+        "n_calib": 151,
+        "n_eval": 151,
+        "q_abs_residual": 1.7364886079133282,
+        "mean_interval_width": 3.4729772158266563,
+        "marginal_coverage": 0.9536423841059603,
+        "coverage_ok": true,
+        "mae": 0.6628850428486128,
+        "rmse": 0.857760332089277,
+        "r2_eval": 0.6143029267659137,
+        "by_y_band": {
+          "band_0": {
+            "n": 50,
+            "coverage": 0.94,
+            "y_mean": 4.722493114
+          },
+          "band_1": {
+            "n": 49,
+            "coverage": 1.0,
+            "y_mean": 6.210012902040818
+          },
+          "band_2": {
+            "n": 52,
+            "coverage": 0.9230769230769231,
+            "y_mean": 7.750242461538463
+          }
+        },
+        "red_team": {
+          "label_permuted_coverage": 0.6556291390728477,
+          "q": 1.736488607913329,
+          "collapsed": true
+        }
+      }
+    }
+  }
+}
