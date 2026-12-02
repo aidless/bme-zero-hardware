@@ -4,6 +4,12 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
+## 口径总览图
+
+![caliber overview](figures/bme_caliber_overview.png)
+
+每个数字都不是手抄的：`make_caliber_figure.py` 从 `data/**.json` 逐字段读取，并与证据闸已核验的值逐字断言，不一致就拒绝出图（`--selftest` 证明错值/错字段都会中止）。这张图同时说明项目的核心结论——三个方向的数字在原口径下都低于早期宣传，而在严格口径下各有明确边界。
+
 ## 一句话
 
 生物医学工程里**哪些方向不靠硬件也能做**？这个项目用五个跑得通的实验回答：医学影像 AI、细胞显微图像、EEG 解码、AI 制药、单细胞组学——每个方向都给出真实数据集、可复现脚本、实测数字和一张能放进作品集的图，并说清"能做什么 / 不能做什么"。
