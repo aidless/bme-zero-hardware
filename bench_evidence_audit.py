@@ -122,6 +122,15 @@ CLAIMS = [
     ("scale.seed_pass",      "3",      "data/conformal_scales_seed_stability.json", "n_pass", 0),
     ("scale.seed_total",     "6",      "data/conformal_scales_seed_stability.json", "n_seeds", 0),
     ("scale.seed_fail",      "3",      "data/conformal_scales_seed_stability.json", "n_fail", 0),
+    # --- 第24-25轮新增口径 ---
+    ("bin.raddino.ew15",     "0.1015", "data/ece_bin_sensitivity.json", "schemes.ew15.ece.raddino", 4),
+    ("bin.delta.rad_dinov2", "-0.0167","data/ece_bin_sensitivity.json", "bootstrap_ci_ew15.raddino_minus_dinov2.point", 4),
+    ("xd.bbbp.ew15",         "0.0409", "data/ece_crossdomain.json", "schemes.ew15.ece.bbbp", 4),
+    ("xd.csp.ew15",          "0.1555", "data/ece_crossdomain.json", "schemes.ew15.ece.eeg_csp", 4),
+    ("xd.tangent.ew15",      "0.0971", "data/ece_crossdomain.json", "schemes.ew15.ece.eeg_tangent", 4),
+    ("ens.oracle",           "0.9423", "data/ensemble_metrics.json", "oracle_ceiling_ge1_correct", 4),
+    ("ens.three_correct",    "482",    "data/ensemble_metrics.json", "error_decomposition.3_correct", 0),
+    ("ens.delta",            "-0.0048","data/ensemble_metrics.json", "ensemble_vs_best.delta_acc", 4),
 ]
 
 
@@ -144,6 +153,9 @@ NARRATIVE_RULES = [
     ("regression_conformal", ("回归 Conformal", "等宽区间"), ("回归也有覆盖保证的类别集合",)),
     ("normalized_failure", ("修复尝试失败", "Normalized conformal 在真实 BACE 上没有修复条件覆盖"), ("normalized 修复了条件覆盖",)),
     ("selection_effect", ("选择效应", "3/6 PASS"), ("winner 稳定有效", "k=50 是稳健最优")),
+    # --- 第24-25轮新增口径 ---
+    ("ece_bin_stable", ("六种 bin 方案", "排序完全一致"), ("排序随 bin 数翻转",)),
+    ("eeg_caliber_protocol", ("协议依赖", "黎曼 TangentSpace+LR 只要 0.0971"), ("EEG 校准差是数据属性",)),
 ]
 
 
@@ -176,7 +188,7 @@ def selftest() -> None:
     assert f"{2873:.0f}" == "2873"
     assert "-0.0593" in "diff -0.0593 CI"
     assert "\u22120.0593".replace("\u2212", "-") == "-0.0593"
-    ok_text = "组合累计降幅为 **0.2366**；97.5% 是单切 split 的未配对观察比值；融合特征并非普适最优；ClinTox 上还显著劣于 MACCS；稳健优势未成立；冻成单次 fit 的预注册协议两臂均无优势证据；完整 100 元素数组；未伪造未打印的值；五个方向；12/12 arm；可交换性；边际 12/12 达标，条件覆盖大面积塌陷；预测分组修不动 ClinTox；不可用端点；test 偷看拿掉后做盲评；互补不等于增益；集成未超最强单模型；回归 Conformal；等宽区间；修复尝试失败；Normalized conformal 在真实 BACE 上没有修复条件覆盖；选择效应；3/6 PASS"
+    ok_text = ("组合累计降幅为 **0.2366**；97.5% 是单切 split 的未配对观察比值；融合特征并非普适最优；ClinTox 上还显著劣于 MACCS；稳健优势未成立；冻成单次 fit 的预注册协议两臂均无优势证据；完整 100 元素数组；未伪造未打印的值；五个方向；12/12 arm；可交换性；边际 12/12 达标，条件覆盖大面积塌陷；预测分组修不动 ClinTox；不可用端点；test 偷看拿掉后做盲评；互补不等于增益；集成未超最强单模型；回归 Conformal；等宽区间；修复尝试失败；Normalized conformal 在真实 BACE 上没有修复条件覆盖；选择效应；3/6 PASS；六种 bin 方案下排序完全一致；EEG 校准差是协议依赖，黎曼 TangentSpace+LR 只要 0.0971")
     assert all(r["pass"] for r in audit_narrative(ok_text))
     for bad in ("单因素切到 DeepChem 精确 split 一项就消掉", "切分实现能解释 97.5%", "融合特征在严格 scaffold split 下没有掉", "跨被试结论一直是", "含待落盘行", "六个方向所有", "边际覆盖没有达标", "条件覆盖同样达标", "分组校准彻底修复", "ClinTox 已可用", "阈值 0.20 是合法选择", "集成显著提升", "集成增益稳定", "回归也有覆盖保证的类别集合", "normalized 修复了条件覆盖", "winner 稳定有效", "k=50 是稳健最优"):
         assert not all(r["pass"] for r in audit_narrative(ok_text + "；" + bad)), bad
