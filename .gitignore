@@ -66,3 +66,5 @@ data/negative/*
 !data/clintox_legal_threshold_metrics.json
 
 !data/claim_audit_round18.json
+
+!data/ensemble_metrics.json
