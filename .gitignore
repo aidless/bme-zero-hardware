@@ -79,3 +79,6 @@ data/negative/*
 !data/claim_audit_round23.json
 
 !data/ece_bin_sensitivity.json
+
+!data/ece_crossdomain.json
+!data/ece_crossdomain_probs.npz

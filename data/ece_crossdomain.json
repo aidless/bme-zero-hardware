@@ -1,0 +1,119 @@
+{
+  "n": {
+    "bbbp": 2039,
+    "eeg_csp": 405,
+    "eeg_tangent": 405
+  },
+  "schemes": {
+    "ew5": {
+      "scheme": [
+        "w",
+        5
+      ],
+      "ece": {
+        "bbbp": 0.036503,
+        "eeg_csp": 0.148824,
+        "eeg_tangent": 0.07626
+      },
+      "ranking_best_to_worst": [
+        "bbbp",
+        "eeg_tangent",
+        "eeg_csp"
+      ]
+    },
+    "ew10": {
+      "scheme": [
+        "w",
+        10
+      ],
+      "ece": {
+        "bbbp": 0.040887,
+        "eeg_csp": 0.164112,
+        "eeg_tangent": 0.089252
+      },
+      "ranking_best_to_worst": [
+        "bbbp",
+        "eeg_tangent",
+        "eeg_csp"
+      ]
+    },
+    "ew15": {
+      "scheme": [
+        "w",
+        15
+      ],
+      "ece": {
+        "bbbp": 0.040873,
+        "eeg_csp": 0.155469,
+        "eeg_tangent": 0.097102
+      },
+      "ranking_best_to_worst": [
+        "bbbp",
+        "eeg_tangent",
+        "eeg_csp"
+      ]
+    },
+    "ew20": {
+      "scheme": [
+        "w",
+        20
+      ],
+      "ece": {
+        "bbbp": 0.047104,
+        "eeg_csp": 0.170036,
+        "eeg_tangent": 0.095491
+      },
+      "ranking_best_to_worst": [
+        "bbbp",
+        "eeg_tangent",
+        "eeg_csp"
+      ]
+    },
+    "ew50": {
+      "scheme": [
+        "w",
+        50
+      ],
+      "ece": {
+        "bbbp": 0.056117,
+        "eeg_csp": 0.201826,
+        "eeg_tangent": 0.118669
+      },
+      "ranking_best_to_worst": [
+        "bbbp",
+        "eeg_tangent",
+        "eeg_csp"
+      ]
+    },
+    "freq10": {
+      "scheme": [
+        "f",
+        10
+      ],
+      "ece": {
+        "bbbp": 0.040072,
+        "eeg_csp": 0.158199,
+        "eeg_tangent": 0.087968
+      },
+      "ranking_best_to_worst": [
+        "bbbp",
+        "eeg_tangent",
+        "eeg_csp"
+      ]
+    }
+  },
+  "ranking_at_ew15": [
+    "bbbp",
+    "eeg_tangent",
+    "eeg_csp"
+  ],
+  "ranking_stable": true,
+  "distinct_rankings": [
+    [
+      "bbbp",
+      "eeg_tangent",
+      "eeg_csp"
+    ]
+  ],
+  "caliber_note": "BBBP full-fit 5-fold OOF (as round 4), NOT scaffold split; EEG tangent-space+LR OOF on 9 subjects, NOT the CSP protocol."
+}
