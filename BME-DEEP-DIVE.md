@@ -681,3 +681,56 @@ Rad-DINO vs dinov2-base 在 0.5 阈值下 McNemar b=39 / c=25，**p=0.1034（不
 | data/evidence_audit/evidence_audit_metrics.json | 数值 35/35、叙事 6/6、total_fail=0、verdict=PASS |
 
 **十二轮收口**：前十一轮把数字、协议、泛化、阴性对照与转录逐层做实；第十二轮用零上下文复核把"机器验真"的边界讲清楚，并修正四处口径硬伤。最终纪律是：**数字可复算 ≠ 因果归因成立；一次 PASS ≠ 全域覆盖；原始 verdict 不能被事后解释覆盖**。
+
+---
+
+## 十六、第十三轮：Conformal Prediction——输出带覆盖保证的预测集（2026-12-01）
+
+### 16.1 为什么是新增量
+
+前十二轮只做点概率与 ECE/温度/isotonic 校准，输出始终是「一个分数」。Conformal prediction 输出一组标签，在可交换性（exchangeability）假设下给出**有限样本边际覆盖率保证**：标称 90% 的预测集在重复抽样中覆盖率不低于 0.90−O(1/n)。对医学决策，「这组里有没有可能恶性」比「概率 0.87」更直接可用。
+
+### 16.2 协议
+
+- 方法：split conformal；held-out test 随机 50/50 切成 calibration / evaluation（seed=42）。
+- 两种 nonconformity score，越小越 conforming：
+  - **THR**：s = 1 − p_true；阈值取 calibration 的 `(1−α)` 上分位，预测集 `{y : 1−p_y ≤ q}`。
+  - **APS**（Romano et al. 2020）：s = cum_before_y + U·p_y，U~Uniform(0,1) 每样本独立；预测集 `{y : s_y ≤ q}`。
+- 有限样本修正分位：q = `quantile(scores, ceil((n_calib+1)(1−α))/n_calib, method='higher')`。
+- 判定门：经验覆盖率 ≥ `1−α−0.03`。
+- 红队：`--selftest` 造一次可交换性破坏（calibration 高置信、test 拉回均匀），覆盖率必须显著塌掉；否则闸是装饰。
+
+### 16.3 实测结果
+
+| α | arm | THR coverage | THR 平均集大小 | APS coverage | APS 平均集大小 | calib/test | 达标 |
+|---|---|---|---|---|---|---|---|
+| 0.10 | imaging_raddino | 0.9167 | 1.051 | 0.9006 | 1.045 | 312/312 | 是 |
+| 0.10 | imaging_resnet18 | 0.9167 | 1.163 | 0.9263 | 1.189 | 312/312 | 是 |
+| 0.10 | imaging_dinov2 | 0.9423 | 1.125 | 0.9423 | 1.138 | 312/312 | 是 |
+| 0.10 | mol_bbbp | 0.9040 | 1.136 | 0.9141 | 1.263 | 197/198 | 是 |
+| 0.10 | mol_bace | 0.9007 | 1.185 | 0.9007 | 1.318 | 151/151 | 是 |
+| 0.10 | mol_clintox | 0.8973 | 0.952 | 0.8904 | 1.048 | 146/146 | 是 |
+| 0.05 | imaging_raddino | 0.9551 | 1.189 | 0.9615 | 1.221 | 312/312 | 是 |
+| 0.05 | imaging_resnet18 | 0.9423 | 1.276 | 0.9455 | 1.279 | 312/312 | 是 |
+| 0.05 | imaging_dinov2 | 0.9615 | 1.247 | 0.9583 | 1.266 | 312/312 | 是 |
+| 0.05 | mol_bbbp | 0.9747 | 1.480 | 0.9697 | 1.606 | 197/198 | 是 |
+| 0.05 | mol_bace | 0.9536 | 1.490 | 0.9536 | 1.576 | 151/151 | 是 |
+| 0.05 | mol_clintox | 0.9589 | 1.274 | 0.9452 | 1.315 | 146/146 | 是 |
+
+12/12 arm、两种评分器全部达到 `1−α−0.03` 门。α 从 0.10 收到 0.05 时代价可见：平均集大小从约 1.05–1.19 涨到 1.19–1.61，这就是 sharpness 与覆盖率的显式权衡。
+
+### 16.4 诚实边界
+
+- **可交换性**：影像臂在官方 test 内随机切分，可交换性最自然；分子臂是 scaffold split 之后再随机切 calibration/evaluation，scaffold 间的分布漂移使保证**只能作经验近似**，不能当严格理论承诺。
+- **复用概率**：影像三臂用的是第八/九轮已落盘的冻结 backbone test 概率，未重新训练；这保证与前面口径一致，也意味着误差不会随本轮重训而变。
+- **APS 实现陷阱**：初版把 APS 当 conformity score（越大越 conforming）配上分位，标称 95% 实得 0.87–0.94；改成标准 nonconformity + 上分位 `≤` 后全部达标。这个 bug 被 selftest 的绿例直接抓住，没有写进结论。
+- **小样本抖动**：ClinTox 的 α=0.10 THR 平均集大小 0.952 < 1，说明存在空集（模型对部分样本的最高概率仍低于阈值）；空集在临床语境需要回退到人工复核，报告集大小时必须一并报空集率（JSON 已含 `empty_rate`）。
+
+### 16.5 产物
+
+| 文件 | 内容 |
+|---|---|
+| bench_conformal.py | split conformal，THR/APS 双评分器，有限样本分位，selftest 红绿 |
+| data/conformal/conformal_metrics.json | 2 个 α × 6 臂 × 2 评分器的 coverage / 集大小 / 空集率 / 分位 |
+
+**十三轮收口**：前十二轮回答「分数是多少、能不能复算、口径是否成立」；第十三轮回答「给出的集合能不能承诺覆盖率」。结论是 12/12 达标，但承诺范围严格限定在可交换性近似成立的 scaffold split 后 test 内切分。

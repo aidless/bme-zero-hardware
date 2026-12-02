@@ -1,0 +1,307 @@
+{
+  "protocol": {
+    "method": "split conformal prediction",
+    "scoring": [
+      "THR: 1-p_true threshold",
+      "APS: cumulative-probability adaptive prediction sets"
+    ],
+    "split": "random 50/50 of held-out test set -> calibration / evaluation",
+    "coverage_gate": "empirical coverage >= 1-alpha-0.03 under exchangeability",
+    "assumption": "exchangeability of calibration and test samples; molecular split is scaffold (weaker)",
+    "red_team": "label-flip selftest must break coverage"
+  },
+  "arms": {
+    "alpha_0.1": {
+      "imaging_raddino": {
+        "alpha": 0.1,
+        "nominal_coverage": 0.9,
+        "n_calib": 312,
+        "n_test": 312,
+        "q_thr": 0.7981499433517456,
+        "q_aps": 0.9782260306929214,
+        "thr": {
+          "coverage": 0.9166666666666666,
+          "mean_set_size": 1.0512820512820513,
+          "singleton_rate": 0.9487179487179487,
+          "empty_rate": 0.0,
+          "full_rate": 0.05128205128205128
+        },
+        "aps": {
+          "coverage": 0.9006410256410257,
+          "mean_set_size": 1.044871794871795,
+          "singleton_rate": 0.8910256410256411,
+          "empty_rate": 0.03205128205128205,
+          "full_rate": 0.07692307692307693
+        },
+        "coverage_ok_thr": true,
+        "coverage_ok_aps": true
+      },
+      "imaging_resnet18": {
+        "alpha": 0.1,
+        "nominal_coverage": 0.9,
+        "n_calib": 312,
+        "n_test": 312,
+        "q_thr": 0.9903027415275574,
+        "q_aps": 0.9976647312728262,
+        "thr": {
+          "coverage": 0.9166666666666666,
+          "mean_set_size": 1.1634615384615385,
+          "singleton_rate": 0.8365384615384616,
+          "empty_rate": 0.0,
+          "full_rate": 0.16346153846153846
+        },
+        "aps": {
+          "coverage": 0.9262820512820513,
+          "mean_set_size": 1.189102564102564,
+          "singleton_rate": 0.8108974358974359,
+          "empty_rate": 0.0,
+          "full_rate": 0.1891025641025641
+        },
+        "coverage_ok_thr": true,
+        "coverage_ok_aps": true
+      },
+      "imaging_dinov2": {
+        "alpha": 0.1,
+        "nominal_coverage": 0.9,
+        "n_calib": 312,
+        "n_test": 312,
+        "q_thr": 0.9745683670043945,
+        "q_aps": 0.9938654723638357,
+        "thr": {
+          "coverage": 0.9423076923076923,
+          "mean_set_size": 1.125,
+          "singleton_rate": 0.875,
+          "empty_rate": 0.0,
+          "full_rate": 0.125
+        },
+        "aps": {
+          "coverage": 0.9423076923076923,
+          "mean_set_size": 1.1378205128205128,
+          "singleton_rate": 0.8621794871794872,
+          "empty_rate": 0.0,
+          "full_rate": 0.13782051282051283
+        },
+        "coverage_ok_thr": true,
+        "coverage_ok_aps": true
+      },
+      "mol_bbbp": {
+        "alpha": 0.1,
+        "nominal_coverage": 0.9,
+        "n_calib": 197,
+        "n_test": 198,
+        "q_thr": 0.722,
+        "q_aps": 0.905787366232948,
+        "thr": {
+          "coverage": 0.9040404040404041,
+          "mean_set_size": 1.1363636363636365,
+          "singleton_rate": 0.8636363636363636,
+          "empty_rate": 0.0,
+          "full_rate": 0.13636363636363635
+        },
+        "aps": {
+          "coverage": 0.9141414141414141,
+          "mean_set_size": 1.2626262626262625,
+          "singleton_rate": 0.7272727272727273,
+          "empty_rate": 0.005050505050505051,
+          "full_rate": 0.2676767676767677
+        },
+        "coverage_ok_thr": true,
+        "coverage_ok_aps": true
+      },
+      "mol_bace": {
+        "alpha": 0.1,
+        "nominal_coverage": 0.9,
+        "n_calib": 151,
+        "n_test": 151,
+        "q_thr": 0.6646666666666666,
+        "q_aps": 0.889601681284052,
+        "thr": {
+          "coverage": 0.9006622516556292,
+          "mean_set_size": 1.185430463576159,
+          "singleton_rate": 0.8145695364238411,
+          "empty_rate": 0.0,
+          "full_rate": 0.18543046357615894
+        },
+        "aps": {
+          "coverage": 0.9006622516556292,
+          "mean_set_size": 1.3178807947019868,
+          "singleton_rate": 0.6556291390728477,
+          "empty_rate": 0.013245033112582781,
+          "full_rate": 0.33112582781456956
+        },
+        "coverage_ok_thr": true,
+        "coverage_ok_aps": true
+      },
+      "mol_clintox": {
+        "alpha": 0.1,
+        "nominal_coverage": 0.9,
+        "n_calib": 146,
+        "n_test": 146,
+        "q_thr": 0.20799999999999996,
+        "q_aps": 0.9124967107250066,
+        "thr": {
+          "coverage": 0.8972602739726028,
+          "mean_set_size": 0.952054794520548,
+          "singleton_rate": 0.952054794520548,
+          "empty_rate": 0.04794520547945205,
+          "full_rate": 0.0
+        },
+        "aps": {
+          "coverage": 0.8904109589041096,
+          "mean_set_size": 1.047945205479452,
+          "singleton_rate": 0.8698630136986302,
+          "empty_rate": 0.0410958904109589,
+          "full_rate": 0.08904109589041095
+        },
+        "coverage_ok_thr": true,
+        "coverage_ok_aps": true
+      }
+    },
+    "alpha_0.05": {
+      "imaging_raddino": {
+        "alpha": 0.05,
+        "nominal_coverage": 0.95,
+        "n_calib": 312,
+        "n_test": 312,
+        "q_thr": 0.9908484220504761,
+        "q_aps": 0.9985693646256532,
+        "thr": {
+          "coverage": 0.9551282051282052,
+          "mean_set_size": 1.189102564102564,
+          "singleton_rate": 0.8108974358974359,
+          "empty_rate": 0.0,
+          "full_rate": 0.1891025641025641
+        },
+        "aps": {
+          "coverage": 0.9615384615384616,
+          "mean_set_size": 1.2211538461538463,
+          "singleton_rate": 0.7788461538461539,
+          "empty_rate": 0.0,
+          "full_rate": 0.22115384615384615
+        },
+        "coverage_ok_thr": true,
+        "coverage_ok_aps": true
+      },
+      "imaging_resnet18": {
+        "alpha": 0.05,
+        "nominal_coverage": 0.95,
+        "n_calib": 312,
+        "n_test": 312,
+        "q_thr": 0.9995037317276001,
+        "q_aps": 0.9998077508075752,
+        "thr": {
+          "coverage": 0.9423076923076923,
+          "mean_set_size": 1.2756410256410255,
+          "singleton_rate": 0.7243589743589743,
+          "empty_rate": 0.0,
+          "full_rate": 0.27564102564102566
+        },
+        "aps": {
+          "coverage": 0.9455128205128205,
+          "mean_set_size": 1.2788461538461537,
+          "singleton_rate": 0.7211538461538461,
+          "empty_rate": 0.0,
+          "full_rate": 0.27884615384615385
+        },
+        "coverage_ok_thr": true,
+        "coverage_ok_aps": true
+      },
+      "imaging_dinov2": {
+        "alpha": 0.05,
+        "nominal_coverage": 0.95,
+        "n_calib": 312,
+        "n_test": 312,
+        "q_thr": 0.9993574023246765,
+        "q_aps": 0.9998106153584239,
+        "thr": {
+          "coverage": 0.9615384615384616,
+          "mean_set_size": 1.2467948717948718,
+          "singleton_rate": 0.7532051282051282,
+          "empty_rate": 0.0,
+          "full_rate": 0.2467948717948718
+        },
+        "aps": {
+          "coverage": 0.9583333333333334,
+          "mean_set_size": 1.266025641025641,
+          "singleton_rate": 0.7339743589743589,
+          "empty_rate": 0.0,
+          "full_rate": 0.266025641025641
+        },
+        "coverage_ok_thr": true,
+        "coverage_ok_aps": true
+      },
+      "mol_bbbp": {
+        "alpha": 0.05,
+        "nominal_coverage": 0.95,
+        "n_calib": 197,
+        "n_test": 198,
+        "q_thr": 0.863,
+        "q_aps": 0.9606633897422552,
+        "thr": {
+          "coverage": 0.9747474747474747,
+          "mean_set_size": 1.47979797979798,
+          "singleton_rate": 0.5202020202020202,
+          "empty_rate": 0.0,
+          "full_rate": 0.4797979797979798
+        },
+        "aps": {
+          "coverage": 0.9696969696969697,
+          "mean_set_size": 1.606060606060606,
+          "singleton_rate": 0.3939393939393939,
+          "empty_rate": 0.0,
+          "full_rate": 0.6060606060606061
+        },
+        "coverage_ok_thr": true,
+        "coverage_ok_aps": true
+      },
+      "mol_bace": {
+        "alpha": 0.05,
+        "nominal_coverage": 0.95,
+        "n_calib": 151,
+        "n_test": 151,
+        "q_thr": 0.8183571428571429,
+        "q_aps": 0.9423766596108416,
+        "thr": {
+          "coverage": 0.9536423841059603,
+          "mean_set_size": 1.490066225165563,
+          "singleton_rate": 0.5099337748344371,
+          "empty_rate": 0.0,
+          "full_rate": 0.4900662251655629
+        },
+        "aps": {
+          "coverage": 0.9536423841059603,
+          "mean_set_size": 1.576158940397351,
+          "singleton_rate": 0.423841059602649,
+          "empty_rate": 0.0,
+          "full_rate": 0.5761589403973509
+        },
+        "coverage_ok_thr": true,
+        "coverage_ok_aps": true
+      },
+      "mol_clintox": {
+        "alpha": 0.05,
+        "nominal_coverage": 0.95,
+        "n_calib": 146,
+        "n_test": 146,
+        "q_thr": 0.92,
+        "q_aps": 0.9602680377058292,
+        "thr": {
+          "coverage": 0.958904109589041,
+          "mean_set_size": 1.273972602739726,
+          "singleton_rate": 0.726027397260274,
+          "empty_rate": 0.0,
+          "full_rate": 0.273972602739726
+        },
+        "aps": {
+          "coverage": 0.9452054794520548,
+          "mean_set_size": 1.3150684931506849,
+          "singleton_rate": 0.6438356164383562,
+          "empty_rate": 0.02054794520547945,
+          "full_rate": 0.3356164383561644
+        },
+        "coverage_ok_thr": true,
+        "coverage_ok_aps": true
+      }
+    }
+  }
+}

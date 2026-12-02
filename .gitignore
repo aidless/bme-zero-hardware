@@ -52,3 +52,7 @@ data/negative/*
 !data/negative/negative_eeg_metrics.json
 
 !data/negative/negative_eeg_metrics_recovered.json
+
+# Round 13 conformal prediction metrics
+!data/conformal/
+!data/conformal/conformal_metrics.json
